@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from enum import Enum
+from operator import mul
 from typing import Hashable, Iterable
 
 from transintelligence.prediction import Prediction, Transition
@@ -84,14 +85,10 @@ class ProbabilisticDynamicsModel:
         sse, dof = 0.0, 0
         p = form.n_parameters
         for action in list(point.coefficients):
-            gram = [[0.0] * p for _ in range(p)]
-            action_sse = 0.0
-            for t in by_action[action]:
-                x = form.features(t.state)
-                for i in range(p):
-                    for j in range(p):
-                        gram[i][j] += x[i] * x[j]
-                action_sse += (t.next_state - point.predict(t.state, action)) ** 2
+            columns = list(zip(*(form.features(t.state) for t in by_action[action])))
+            gram = [[sum(map(mul, a, b)) for b in columns] for a in columns]
+            b = point.coefficients[action]
+            action_sse = sum((t.next_state - sum(map(mul, b, x))) ** 2 for t, x in zip(by_action[action], zip(*columns)))
             inv = _invert(gram)
             if inv is None:
                 del point.coefficients[action]
@@ -113,7 +110,10 @@ class ProbabilisticDynamicsModel:
 
     def predict_distribution(self, state: float, action: Hashable, model_id: str = "") -> Prediction:
         mean = self.point_model.predict(state, action)
-        x = self.form.features(state)
         inv = self._inverse_gram[action]
-        leverage = sum(xi * sum(v * xj for v, xj in zip(row, x)) for xi, row in zip(x, inv))
+        # x' (X'X)^-1 x written out: this runs for every action at every step.
+        leverage = inv[0][0] + 2 * inv[0][1] * state + inv[1][1] * state * state
+        if self.form is FunctionalForm.SIGNED_QUADRATIC:
+            q = state * abs(state)
+            leverage += 2 * (inv[0][2] + inv[1][2] * state) * q + inv[2][2] * q * q
         return Prediction(action, mean, self.noise_sigma, self.noise_sigma * math.sqrt(max(leverage, 0.0)), model_id)

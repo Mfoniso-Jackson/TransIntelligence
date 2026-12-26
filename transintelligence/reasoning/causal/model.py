@@ -97,6 +97,7 @@ import itertools
 import math
 import statistics
 from dataclasses import dataclass
+from operator import mul
 
 
 @dataclass(frozen=True)
@@ -219,8 +220,9 @@ def ordinary_least_squares(features: list[list[float]], targets: list[float]) ->
     if len(targets) != n_rows:
         raise ValueError("features and targets must have the same number of rows")
 
-    xtx = [[sum(features[k][i] * features[k][j] for k in range(n_rows)) for j in range(n_cols)] for i in range(n_cols)]
-    xty = [sum(features[k][i] * targets[k] for k in range(n_rows)) for i in range(n_cols)]
+    columns = list(zip(*features))
+    xtx = [[sum(map(mul, a, b)) for b in columns] for a in columns]
+    xty = [sum(map(mul, a, targets)) for a in columns]
 
     augmented = [row[:] + [xty[i]] for i, row in enumerate(xtx)]
     for col in range(n_cols):

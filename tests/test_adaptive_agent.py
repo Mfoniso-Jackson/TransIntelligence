@@ -131,6 +131,7 @@ def test_multi_step_planning_uses_the_existing_planner():
 def test_an_investigator_can_override_exploitation():
     class AlwaysProbe:
         def propose(self, state, models, actions, time): return Probe("tiny_up", "check tiny_up")
+        def observe(self, prediction, transition): pass
     decision = make_agent(models=trained_manager(), investigator=AlwaysProbe()).step(level(4.0)).decision
     assert (decision.action, decision.kind) == ("tiny_up", "investigate")
 

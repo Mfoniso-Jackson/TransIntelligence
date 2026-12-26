@@ -196,7 +196,10 @@ class AdaptiveAgent:
         for observation in observations:
             self.observations.add(observation)
         error = observed_value - decision.prediction.mean if decision.prediction is not None else None
-        update = self.models.observe(Transition(decision.state_value, decision.action, observed_value, decision.time))
+        transition = Transition(decision.state_value, decision.action, observed_value, decision.time)
+        if self.investigator is not None:
+            self.investigator.observe(decision.prediction, transition)
+        update = self.models.observe(transition)
         outcome = Outcome(decision.id, observed_value, error, update)
         self.memory.store(outcome, tags=("outcome",))
         if update.changed:

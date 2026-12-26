@@ -1,0 +1,26 @@
+"""Phase 8: monitoring, diagnosing and revising the system's own models."""
+from .controller import AdaptiveModelGovernor, GovernorConfig, action_counts
+from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics, estimate_onset, structure_p_value
+from .interfaces import GovernanceDecision, ModelSpec, RevisionAction
+from .investigation import (
+    InvestigationKind, InvestigationOption, PeriodicInvestigator, RandomInvestigator, UncertaintyInvestigator,
+    ValueOfInformationInvestigator, choose_investigation, expected_value_of_probing,
+)
+from .model_registry import DataReference, Evaluation, ModelRecord, ModelRegistry, ModelStatus
+from .monitor import (
+    Assumption, AssumptionCheck, AssumptionMonitor, AssumptionStatus, Belief, BeliefMonitor, BeliefRevision,
+    ValidityCondition, combine_evidence,
+)
+from .uncertainty import ResidualRecord, UncertaintyReport, assess_uncertainty
+
+__all__ = [
+    "AdaptiveModelGovernor", "GovernorConfig", "action_counts",
+    "Diagnosis", "ErrorPattern", "ModelDiagnostics", "estimate_onset", "structure_p_value",
+    "GovernanceDecision", "ModelSpec", "RevisionAction",
+    "InvestigationKind", "InvestigationOption", "PeriodicInvestigator", "RandomInvestigator",
+    "UncertaintyInvestigator", "ValueOfInformationInvestigator", "choose_investigation", "expected_value_of_probing",
+    "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
+    "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
+    "BeliefRevision", "ValidityCondition", "combine_evidence",
+    "ResidualRecord", "UncertaintyReport", "assess_uncertainty",
+]
