@@ -1,0 +1,115 @@
+
+calibration, linear, price 0.5: mean total loss by setting
+  never       0: 8451   -> 0
+  random      0.1: 3358  0.2: 2865  0.4: 1451  0.8: 1199  1: 1227   -> 0.8
+  periodic    20: 3941  10: 3241  5: 1283  2: 1375  1: 1599   -> 5
+  uncertainty 0.1: 1280  0.2: 1084  0.3: 1103  0.5: 1245  0.8: 2189   -> 0.2
+  voi         0.00025: 948  0.0005: 802  0.001: 887  0.002: 949  0.005: 1042   -> 0.0005
+
+calibration, nonlinear, price 0.5: mean total loss by setting
+  never       0: 1501   -> 0
+  random      0.1: 1086  0.2: 846  0.4: 555  0.8: 728  1: 847   -> 0.4
+  periodic    20: 1059  10: 872  5: 611  2: 557  1: 838   -> 2
+  uncertainty 0.1: 890  0.2: 783  0.3: 585  0.5: 676  0.8: 623   -> 0.3
+  voi         0.00025: 566  0.0005: 597  0.001: 760  0.002: 685  0.005: 888   -> 0.00025
+
+calibration, linear, price 2.0: mean total loss by setting
+  never       0: 8451   -> 0
+  random      0.1: 3580  0.2: 3310  0.4: 2348  0.8: 2968  1: 3447   -> 0.4
+  periodic    20: 4052  10: 3463  5: 1727  2: 2485  1: 3819   -> 5
+  uncertainty 0.1: 3498  0.2: 2781  0.3: 2393  0.5: 2059  0.8: 2493   -> 0.5
+  voi         0.00025: 2762  0.0005: 2149  0.001: 1964  0.002: 1978  0.005: 2590   -> 0.001
+
+=== linear, price 0.5, settings tuned there ===
+scenario       policy               total loss [95% CI]   regret  probes  info/nats  pred rmse  identified   time  regret saved/probe
+stationary     never                  2          [1, 2]        2       0        0.0       0.10        0.00    nan                 nan
+stationary     random               592      [588, 596]        0    1183      899.3       0.05        0.00    nan                0.00
+stationary     periodic             149      [149, 149]        1     296      306.0       0.08        0.00    nan                0.00
+stationary     uncertainty          555      [520, 594]        0    1110      744.7       0.05        0.00    nan                0.00
+stationary     voi                  245      [155, 348]        1     488      532.8       0.08        0.00    nan                0.00
+abrupt_mild    never                 74        [70, 79]       74       0        0.0       0.65        0.00    nan                 nan
+abrupt_mild    random               629      [605, 657]       37    1183      649.0       0.17        1.00     52                0.03
+abrupt_mild    periodic             183      [172, 195]       35     296      256.9       0.32        1.00    195                0.13
+abrupt_mild    uncertainty          610      [586, 640]       42    1136      658.4       0.18        1.00     24                0.03
+abrupt_mild    voi                  257      [210, 307]       26     463      428.7       0.22        1.00     40                0.11
+abrupt_severe  never              19047  [18873, 19240]    19047       0        0.0       2.14        0.00    nan                 nan
+abrupt_severe  random              1330    [1143, 1517]      738    1183      567.7       0.32        1.00     40               15.47
+abrupt_severe  periodic            3573    [2284, 5058]     3425     296      206.1       0.62        1.00    136               52.78
+abrupt_severe  uncertainty         1280    [1173, 1396]      703    1154      746.9       0.36        1.00     18               15.90
+abrupt_severe  voi                 1059     [893, 1252]      844     430      375.1       0.42        1.00     32               42.37
+recurring      never              15193  [15063, 15322]    15193       0        0.0       1.92        0.00    nan                 nan
+recurring      random              2057    [1687, 2431]     1465    1183      422.3       0.47        1.00     37               11.60
+recurring      periodic            6043    [4124, 8114]     5895     296      175.6       0.80        1.00    131               31.41
+recurring      uncertainty         1762    [1578, 1954]     1204    1116      629.1       0.48        1.00     17               12.54
+recurring      voi                 2378    [1974, 2829]     2188     381      309.2       0.68        1.00     24               34.15
+
+=== nonlinear, price 0.5, settings tuned there ===
+scenario       policy               total loss [95% CI]   regret  probes  info/nats  pred rmse  identified   time  regret saved/probe
+stationary     never                 15        [10, 21]       15       0        0.0       0.14        0.00    nan                 nan
+stationary     random               303      [299, 307]        5     596      518.5       0.08        0.00    nan                0.02
+stationary     periodic             374      [373, 374]        4     740      595.7       0.07        0.00    nan                0.01
+stationary     uncertainty          487      [412, 559]        3     969     1001.3       0.07        0.00    nan                0.01
+stationary     voi                  201      [140, 276]        4     394      385.5       0.09        0.00    nan                0.03
+abrupt_mild    never                136      [128, 146]      136       0        0.0       0.66        0.00    nan                 nan
+abrupt_mild    random               336      [328, 345]       38     596      396.4       0.25        1.00     92                0.17
+abrupt_mild    periodic             406      [400, 412]       36     740      490.7       0.24        1.00     86                0.14
+abrupt_mild    uncertainty          455      [415, 499]       40     829      735.8       1.44        1.00     35                0.12
+abrupt_mild    voi                  400      [327, 478]       52     696      684.1       0.41        0.85    180                0.12
+abrupt_severe  never               3311    [3214, 3393]     3311       0        0.0       2.15        0.00    nan                 nan
+abrupt_severe  random               664      [590, 777]      366     596      363.9       0.46        1.00     84                4.94
+abrupt_severe  periodic             837     [632, 1082]      467     740      446.1       0.38        1.00     74                3.84
+abrupt_severe  uncertainty          675      [587, 778]      248     854      742.1       0.97        1.00     27                3.58
+abrupt_severe  voi                  548      [483, 623]      317     464      351.3       0.67        1.00     34                6.46
+recurring      never               2652    [2588, 2714]     2652       0        0.0       1.92        0.00    nan                 nan
+recurring      random              1266     [961, 1630]      967     596      327.6       0.73        1.00     75                2.82
+recurring      periodic             955     [649, 1387]      585     740      389.1       0.48        1.00     66                2.79
+recurring      uncertainty          813      [719, 914]      425     775      537.0       0.72        1.00     24                2.88
+recurring      voi                 1119     [908, 1362]      827     582      409.9       1.03        1.00     31                3.13
+
+=== H1: VOI minus each other policy, total loss, paired by seed (Holm over all lines) ===
+linear     stationary     never              243  [154, 347]        p=0.0006  WORSE
+linear     stationary     random            -347  [-436, -245]      p=0.0008  better
+linear     stationary     periodic            96  [6, 199]          p=0.6521  inconclusive
+linear     stationary     uncertainty       -310  [-390, -215]      p=0.0008  better
+linear     abrupt_mild    never              183  [136, 233]        p=0.0006  WORSE
+linear     abrupt_mild    random            -371  [-427, -313]      p=0.0006  better
+linear     abrupt_mild    periodic            75  [25, 129]         p=0.1380  inconclusive
+linear     abrupt_mild    uncertainty       -353  [-404, -295]      p=0.0006  better
+linear     abrupt_severe  never           -17988  [-18268, -17691]  p=0.0006  better
+linear     abrupt_severe  random            -271  [-527, 3]         p=0.6521  inconclusive
+linear     abrupt_severe  periodic         -2514  [-3937, -1257]    p=0.0006  better
+linear     abrupt_severe  uncertainty       -222  [-421, -4]        p=0.6521  inconclusive
+linear     recurring      never           -12814  [-13277, -12318]  p=0.0006  better
+linear     recurring      random             322  [-340, 1008]      p=1.0000  inconclusive
+linear     recurring      periodic         -3664  [-5737, -1698]    p=0.0104  better
+linear     recurring      uncertainty        617  [132, 1130]       p=0.3778  inconclusive
+nonlinear  stationary     never              186  [126, 260]        p=0.0006  WORSE
+nonlinear  stationary     random            -102  [-162, -29]       p=0.2176  inconclusive
+nonlinear  stationary     periodic          -173  [-234, -98]       p=0.0119  better
+nonlinear  stationary     uncertainty       -287  [-371, -205]      p=0.0006  better
+nonlinear  abrupt_mild    never              264  [189, 343]        p=0.0006  WORSE
+nonlinear  abrupt_mild    random              64  [-12, 142]        p=0.8827  inconclusive
+nonlinear  abrupt_mild    periodic            -6  [-80, 75]         p=1.0000  inconclusive
+nonlinear  abrupt_mild    uncertainty        -54  [-139, 32]        p=1.0000  inconclusive
+nonlinear  abrupt_severe  never            -2762  [-2849, -2674]    p=0.0006  better
+nonlinear  abrupt_severe  random            -116  [-252, -5]        p=0.6521  inconclusive
+nonlinear  abrupt_severe  periodic          -289  [-551, -86]       p=0.1043  inconclusive
+nonlinear  abrupt_severe  uncertainty       -127  [-258, -10]       p=0.6521  inconclusive
+nonlinear  recurring      never            -1534  [-1725, -1324]    p=0.0006  better
+nonlinear  recurring      random            -147  [-631, 292]       p=1.0000  inconclusive
+nonlinear  recurring      periodic           163  [-338, 588]       p=1.0000  inconclusive
+nonlinear  recurring      uncertainty        306  [71, 571]         p=0.2933  inconclusive
+
+=== H2: extra loss from keeping settings tuned on (linear, price 0.5), mean over scenarios ===
+nonlinear  price 0.5  random       kept 0.8     loss     739   retuned 0.4     loss     642   extra     97 [7, 178]
+nonlinear  price 0.5  periodic     kept 5       loss     616   retuned 2       loss     643   extra    -27 [-215, 183]
+nonlinear  price 0.5  uncertainty  kept 0.2     loss     754   retuned 0.3     loss     607   extra    147 [101, 192]
+nonlinear  price 0.5  voi          kept 0.0005  loss     675   retuned 0.00025 loss     567   extra    108 [-35, 275]
+linear     price 2.0  random       kept 0.8     loss    2927   retuned 0.4     loss    2619   extra    307 [-110, 707]
+linear     price 2.0  periodic     kept 5       loss    2931   retuned 5       loss    2931   extra      0 [0, 0]
+linear     price 2.0  uncertainty  kept 0.2     loss    2745   retuned 0.5     loss    2040   extra    705 [427, 968]
+linear     price 2.0  voi          kept 0.0005  loss    1940   retuned 0.001   loss    1859   extra     82 [-293, 554]
+
+real	9m51.582s
+user	38m40.217s
+sys	0m0.562s

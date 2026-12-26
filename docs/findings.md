@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty experiments in
+A standalone summary of what the first twenty-three experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty `RESULTS.md` files and the
+who wants the result without reading twenty-three `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -230,7 +230,7 @@ same session, sharpened exactly how much harder:
 
 ## The meta-finding
 
-Across the twenty experiments, the same discipline applied every time: build
+Across the first twenty experiments, the same discipline applied every time: build
 the control that could kill the result, then run it, and don't stop at the
 first configuration that looks clean. Every single result got a real
 qualifier once that happened. Three times the headline *number* shrank —
@@ -983,7 +983,54 @@ run.
 
 → [experiments/exp20_noise_sweep_compounding_error/RESULTS.md](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md)
 
+## Experiment 21 — Can an agent govern the revision of its own models?
+
+**Partly. It is much safer, not reliably better.** The governor keeps its
+current model serving while challengers, including retired models, must
+out-predict it. It beat never adapting, sliding windows and plain
+parallel challengers in most settings with a real change. Against a hard
+reset whose detector was first calibrated properly it won 6 of 20
+comparisons, lost 2 and was inconclusive in 12. Under mild change, never
+adapting was better in the linear environment.
+
+**What survives:** almost no false revisions in noise bursts (0 to 0.05
+per run against about 1.1 for the calibrated reset), and recall of old
+models when a regime returns. **What does not:** the sequential evidence
+test cut false revisions but bought no measurable regret, and suspending
+a failing model helps after severe change but hurts in noise bursts.
+
+**It also explains experiment 19's missed detections.** The first
+explanation tried (opposite-sign errors cancelling) was refuted. The
+detector had set its threshold on the errors of the first, barely
+determined fits. Calibrated on settled errors, it missed none.
+
+→ [experiments/exp21_adaptive_model_revision/RESULTS.md](../experiments/exp21_adaptive_model_revision/RESULTS.md)
+
+## Experiment 22 — When looking costs something, when is it worth looking?
+
+**Weighing the value of an answer was never significantly worse than
+probing at random, on a schedule or when uncertain** (8 better, 16
+inconclusive of 24). But when nothing changed, or only mildly, never
+looking beat every policy, and the value-based one failed to notice. The
+predicted advantage in needing less retuning was not supported.
+
+→ [experiments/exp22_active_model_investigation/RESULTS.md](../experiments/exp22_active_model_investigation/RESULTS.md)
+
+## Experiment 23 — Do the parts help each other once assembled?
+
+**Yes, and each looks useless without the other.** Inferring hidden
+structure alone did not help, and governing models alone gave no
+significant benefit. Together they cut regret by 56%, with a clear
+interaction (p = .004). Being told the structure is still better than
+inferring it.
+
+→ [experiments/exp23_integrated_agency/RESULTS.md](../experiments/exp23_integrated_agency/RESULTS.md)
+
 ## What isn't tested yet
+
+- Governance when only one action's effect changes, when a wrong switch
+  is expensive, or outside one family of synthetic environments. Whether
+  investigation reduces unnecessary model updates (RQ4).
 
 - A learned-embedding baseline that matches prior art's actual mechanism
   more closely than either the hard-EM mixture or the vanilla RNN built
@@ -1079,7 +1126,6 @@ run.
   13's dramatic sign-flip, reused rather than re-derived); combining
   regime-adaptation with the nonlinear dynamics model (experiment 15)
   remains untested.
-- The master context's remaining later phases (agency; meta-intelligence;
-  strange loops; cross-domain transfer) — all still pre-formalization,
-  per `research-agenda.md`'s own sequencing. World models (Phase 6) has
-  now started (experiments 11-16).
+- The master context's remaining later phases: strange loops (Phase 9)
+  still has no agreed measurement, and cross-domain transfer of the
+  assembled architecture (Phase 10) has not been tested.

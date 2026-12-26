@@ -238,3 +238,15 @@ earning its complexity over the simpler recency heuristic here.
 - **Not combined with multi-step planning or beam search** (experiments
   12/14/16) — whether this cold-start cost compounds further with
   multi-step lookahead is untested.
+
+---
+
+**Later addendum (nothing above was changed).** The open question about
+missed detections was taken up in
+`experiments/exp21_adaptive_model_revision/monitoring_signal.py`, which
+replays this experiment's agents and seeds. The likely cause is that
+CUSUM's threshold was calibrated on the first 30 residuals, from the
+first barely determined fits (spread 4.66 where the noise is 0.30).
+Calibrated on 200 settled residuals, it detects 14/15 sign flips instead
+of 9/15, with none missed and one false alarm. See
+[that write-up](../exp21_adaptive_model_revision/RESULTS.md).

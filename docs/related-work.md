@@ -703,7 +703,42 @@ the master context §15–16 is currently pure motivation, not a hypothesis —
 there is no proposed measurement. Before it can be labeled even
 "hypothesis," it needs a Rabinowitz-style operationalization: what
 observable agent behavior would differ if self-modeling were present vs.
-absent? Do not build Phase 8-9 code before that operationalization exists.**
+absent? Do not build Phase 9 code before that operationalization exists.** (This
+note once covered Phase 8 too. Phase 8 now has its measurement: model
+revision scored by regret, false revisions and latency against simple
+baselines. Phase 9 still has none.)
+
+## 7a. Governing competing models (Experiments 21-23, Phase 8)
+
+- **Closest prior art: multiple-model reinforcement learning.** Doya,
+  Samejima, Katagiri, Kawato, *Multiple Model-Based Reinforcement
+  Learning*, Neural Computation 14, 2002, weights several
+  predictor-controller pairs by how well each predicts. Da Silva, Basso,
+  Bazzan, Engel, *Dealing with Non-Stationary Environments Using Context
+  Detection*, ICML 2006 (RL-CD), keeps one partial model per context,
+  switches by prediction quality and adds a model when none fits. The
+  governor's keep, recall and add behaviour is a variant of this idea.
+- **Concept drift.** Gama, Žliobaitė, Bifet, Pechenizkiy, Bouchachia, *A
+  Survey on Concept Drift Adaptation*, ACM Computing Surveys 46(4), 2014.
+  Windowing, detect-and-reset and the abrupt/gradual distinction are
+  standard there.
+- **Sequential evidence.** Wald, *Sequential Tests of Statistical
+  Hypotheses*, Annals of Mathematical Statistics 16(2), 1945; Ville,
+  *Étude critique de la notion de collectif*, 1939, for the inequality
+  behind looking at any time; Dawid, *Present Position and Potential
+  Developments: Some Personal Views. Statistical Theory: The Prequential
+  Approach*, JRSS A 147(2), 1984, for judging models by successive
+  forecasts.
+- **Value of information.** Howard, *Information Value Theory*, IEEE
+  Trans. Systems Science and Cybernetics 2(1), 1966.
+- **Multiple comparisons.** Holm, *A Simple Sequentially Rejective
+  Multiple Test Procedure*, Scandinavian Journal of Statistics 6(2), 1979.
+
+**Classification: established theory for every mechanism. Our synthesis
+is the way they are combined behind one interface: diagnosis that can
+only open a challenge, a likelihood test for promotion, and recall of
+retired models. RL-CD was not implemented as a baseline, so no claim is
+made against it. The experimental findings are the contribution.**
 
 ## 8. Frame semantics (linguistics) — motivating analogy only
 
@@ -779,6 +814,7 @@ methods."**
 | `CalibrationVerifier` / testing experiment 16's compounding-error hypothesis (Experiment 18, Phase 6 closing) | Dawid 1982 (calibration); Kupiec 1995 (unconditional-coverage LR test) | Established theory in full — a new hypothesis test, not a validation: rules out a self-steered-training-distribution alternative explanation for experiment 16's persistent gap, leaving the original chaining hypothesis the more plausible remaining one, still unconfirmed |
 | Nonlinear dynamics + regime-adaptation (Experiment 19, Phase 6) | Page 1954; Pearl, Glymour & Jewell 2016 (both already cited) — no new citation, a synthesis | Established theory in full for every component — the contribution is a mechanistically-explained negative-under-mild-shift finding (a nonlinear model's cold-start cost) and a measured, only-partly-explained detection-reliability degradation, neither predictable from experiments 13 or 15 alone |
 | Noise sweep confirming experiment 16's compounding hypothesis (Experiment 20, Phase 6) | No new citation — a direct manipulation of experiment 16's own already-stated mechanism | Not new theory — the contribution is the first direct, positive confirmation of experiment 16's central hypothesis (the persistent multi-step-planning gap scales ~17-21x with environment noise), with detection reliability tracked as a confound control |
+| Competing-model governance, priced investigation (Experiments 21-23, Phase 8) | Doya et al. 2002; da Silva et al. 2006; Gama et al. 2014; Wald 1945; Ville 1939; Dawid 1984; Howard 1966 | Established theory for every mechanism — the combination is our synthesis, the mixed experimental results are the contribution |
 | Frame-dependence detection | Arjovsky et al. 2019; arXiv:2010.05761; Zhou et al. 2023; Wang et al. 2022 | Established theory; current `sensitivity()` is a naive baseline against it |
 | Geometric reasoning over non-physical spaces | Bronstein et al. 2021 | Established theory, directly prior art |
 | Cross-domain structural transfer | Gentner 1983; Lake & Baroni 2018/2023 | Established distinctions; TransIntelligence's specific transfer claim is a hypothesis |
@@ -879,7 +915,7 @@ literature rather than everyone using the simplest version everywhere.**
   Gentner's systematicity criterion explicitly (shared, interconnected
   relational structure; deliberately differing attributes) so that a
   reviewer can't dismiss it as relabeling.
-- Phase 8-9 (meta-intelligence, strange loops) should not get engineering
+- Phase 9 (strange loops) should not get engineering
   time until there's a Rabinowitz-style operationalization: a concrete,
   observable behavioral difference a self-model would need to produce.
   Right now there isn't one, so there's nothing to build yet.

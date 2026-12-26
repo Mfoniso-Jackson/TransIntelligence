@@ -1,0 +1,18 @@
+condition                 regret [95% CI]  prediction_rmse         regime_1         regime_2         regime_3         regime_4         switches        rollbacks f_correct_before ef_correct_after
+neither              14522 [13228, 16047]             1.15           653.96          7398.65           780.02          5689.71                -                -                -                -
+structure_only       15505 [14334, 17020]             1.15           537.31          8336.38          1236.87          5394.26                -                -             0.92             0.57
+governance_only      11496  [9211, 14046]             1.48           644.76          5293.26          2239.53          3318.26             3.55             2.10                -                -
+both                  6437   [5623, 7247]             1.38           537.80          2962.91          1193.71          1742.61             3.25             2.60             0.83             0.54
+told_structure        4439   [3665, 5285]             0.98           441.10          2007.07           890.56          1099.83             2.30             2.20                -                -
+
+effect on regret (negative is better)    difference  95% CI              Holm p
+H1 structure alone                              982  [-468, 2643]        0.2551
+H1 governance alone                           -3027  [-6169, 183]        0.1742
+structure, given governance                   -5059  [-7320, -3066]      0.0002
+governance, given structure                   -9068  [-10769, -7716]     0.0001
+H2 interaction                                -6041  [-8998, -3049]      0.0039
+inference vs. being told                       1998  [973, 3007]         0.0056
+
+real	0m14.245s
+user	0m47.639s
+sys	0m0.433s

@@ -1,5 +1,5 @@
 # Intelligence Model
 
-The kernel treats intelligence as the construction and navigation of structured representations of reality. The initial stack supports representation, geometric reasoning, relative reasoning, evidence linkage, simple memory, and a simulated agent loop.
+The kernel treats intelligence as the construction and navigation of structured representations of reality. Implemented, each as a replaceable module: representation; geometric, relative, temporal, causal and counterfactual reasoning; world models, planning and simulation; verification; memory; a closed-loop agent ([phase7-agency.md](phase7-agency.md)); and monitoring and revision of the system's own models ([phase8-meta-intelligence.md](phase8-meta-intelligence.md)).
 
-More advanced temporal, causal, counterfactual, predictive, simulation, planning, verification, uncertainty, and transfer capabilities are planned as replaceable modules.
+Not implemented: recursive self-modelling (Phase 9) and tested transfer across domains (Phase 10).

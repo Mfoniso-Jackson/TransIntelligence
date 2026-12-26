@@ -1,0 +1,106 @@
+# Adaptive model governance
+
+> Can an agent govern the reliability and revision of its own models
+> while balancing stability, adaptation cost and decision quality?
+
+**Short answer: partly.** In the synthetic environments tested, governed
+models are far more stable than the alternatives and recover old regimes
+cheaply. They are not reliably better than a simple reset whose detector
+is well calibrated, and under mild change they are worse than doing
+nothing.
+
+Mechanism: `transintelligence/meta_intelligence/controller.py`.
+Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.md),
+[22](../experiments/exp22_active_model_investigation/RESULTS.md) and
+[23](../experiments/exp23_integrated_agency/RESULTS.md).
+
+## The mechanism
+
+```
+                    every few outcomes
+                           |
+                           v
+                       diagnose
+       healthy, random, /     \ gradual, abrupt,
+       transient       /       \ misspecification
+                      v         v
+            keep, or refit     OPEN A CHALLENGE
+            on this regime     the incumbent keeps serving (DEGRADED)
+                               challengers: a model of the data since onset
+                                            recalled retired models
+                                            other functional forms, if allowed
+                                      |
+                   every model predicts each outcome before learning from it
+                                      |
+          evidence > log(K / alpha)   |   no winner in 150 outcomes
+                 v                    |                v
+       switch, or roll back <---------+------> reinstate the incumbent,
+       old model RETIRED, not deleted          then wait before re-testing
+
+  Meanwhile, if errors are grossly outside the claimed range:
+  suspend exploitation and explore.
+```
+
+1. **Alarm is not diagnosis, and diagnosis is not replacement.** Each
+   step needs more evidence than the last.
+2. **Nothing is destroyed.** A replaced model stays available, and its
+   predictions still cover actions the new one has not learned.
+3. **Evidence is sequential.** The log likelihood ratio of challenger to
+   incumbent accumulates over outcomes neither had seen. Under ideal
+   conditions the chance of ever promoting a wrong challenger is at most
+   `alpha`, however often one looks. The conditions hold only
+   approximately, so measured false-revision rates are what to rely on.
+
+The parts are established theory. The combination is this project's
+synthesis, close to existing multiple-model reinforcement learning and
+concept-drift work (`docs/related-work.md` section 7a). No part is
+claimed as new.
+
+## What the experiments say
+
+| Question | Answer | Evidence |
+|---|---|---|
+| RQ1. Do competing models beat destructive resets? | **Partly.** Yes against experiment 19's reset (7 better, 0 worse, 13 inconclusive). Mixed against a calibrated one (6, 2, 12) | Exp 21 |
+| RQ2. Does calibration improve revision? | **Inconclusive.** Large mean gains under gradual and recurring change that do not survive correction | Exp 21, ablation |
+| RQ3. Can it tell change from noise? | **Yes, here.** 0 to 0.05 false revisions per run in a noise burst, against 1.1 for the calibrated reset and about 20 for plain challengers | Exp 21 |
+| RQ4. Does active investigation reduce unnecessary updates? | **Not answered.** Experiment 22 measured loss, not unnecessary updates. Weighing value cut probing cost in some settings, but never looking was best when little changed | Exp 22 |
+| RQ5. Do versions and rollback preserve knowledge? | **Yes, when regimes recur.** Removing recall raises regret by 493 (p = .021) and 280 (p = .001) | Exp 21, ablation |
+| RQ6. Does it carry across linear and nonlinear environments? | **Not fully.** False-revision control and recall do. The advantage over a calibrated reset does not | Exp 21 |
+
+Two further results:
+
+- **Self-monitoring needs a good representation.** Structure inference
+  and governance showed no detectable benefit alone but a large one
+  together (interaction -6041, p = .004; experiment 23).
+- **Calibrate detectors on settled errors.** Experiment 19's missed
+  detections came from setting CUSUM's threshold on the errors of the
+  first, barely determined fits (follow-up to experiment 21).
+
+## When to use it
+
+| Situation | Suggested |
+|---|---|
+| Little or mild change expected | Do not adapt |
+| Clear changes, old regimes do not return, simplicity matters | Reset with a detector calibrated on settled errors |
+| Regimes return, noise bursts, or late or sparse feedback | Governor |
+| The functional form is in doubt | Governor, given alternative forms |
+
+This rests on one family of synthetic environments.
+
+## Known weaknesses
+
+- Suspension helps under severe change and does harm in noise bursts.
+- Replacement takes about twice as long as with a calibrated reset.
+- The evidence test cut false revisions but did not lower regret.
+- The controller assumes that all actions change together.
+- The value-of-information policy overpays when little is changing.
+
+## Next
+
+Phase 9 (recursive self-modelling) is **not started**. Its entry
+condition is a stated behavioural difference that a self-model should
+make. One candidate from these results: could an agent that models its
+own detection delay and false-alarm rate choose better between resetting,
+challenging and waiting? Phase 10 (transfer across domains) is **not
+tested**. Carrying over between linear and nonlinear versions of one
+environment is not evidence for it.

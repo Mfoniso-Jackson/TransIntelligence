@@ -62,7 +62,8 @@ existing documentation.
   opposite signs. For a sign flip the pooled mean shift is close to zero
   by symmetry; what changes is the spread. This is a candidate cause of
   exp19's unexplained missed detections. A hypothesis at audit time,
-  tested in experiment 21's `monitoring_signal.py`.
+  since tested in experiment 21's `monitoring_signal.py` and **refuted**:
+  the cause was the detector's calibration data.
 - `change_points()` returns the *alarm* time, not an estimate of the
   onset, and rescans the whole history on each call.
 - `SQLiteMemoryStore` deserialises with `pickle`: only open database
