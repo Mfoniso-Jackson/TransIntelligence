@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty-three experiments in
+A standalone summary of what the first twenty-four experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty-three `RESULTS.md` files and the
+who wants the result without reading twenty-four `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1025,6 +1025,17 @@ interaction (p = .004). Being told the structure is still better than
 inferring it.
 
 → [experiments/exp23_integrated_agency/RESULTS.md](../experiments/exp23_integrated_agency/RESULTS.md)
+
+## Experiment 24 — Can the governor tell a loud world from a broken model?
+
+**Yes, by looking at which way errors point, not only at their size.**
+Regret in noise bursts fell by 73 to 94%, and suspension kept its benefit
+after severe change. Being no more than 10% worse than the old rule after
+real change was shown in 9 of 12 settings; sparse feedback probably costs
+something. False revisions on these fresh seeds were 0.15 to 0.20 per
+run, higher than experiment 21 found.
+
+→ [experiments/exp24_noise_aware_suspension/RESULTS.md](../experiments/exp24_noise_aware_suspension/RESULTS.md)
 
 ## What isn't tested yet
 

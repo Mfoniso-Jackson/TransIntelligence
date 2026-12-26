@@ -1,0 +1,193 @@
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         consistent                 magnitude            never_suspends      C_cusum_recalibrated
+stationary                     19.2 [1, 41]              19.2 [1, 41]              19.2 [1, 41]             46.1 [1, 101]
+noise_burst                   38.9 [16, 66]          221.1 [173, 269]              27.5 [6, 54]          380.2 [329, 433]
+long_burst                    44.6 [20, 73]          719.2 [613, 813]              27.7 [6, 54]          422.6 [371, 481]
+loud_burst                    38.5 [16, 64]          339.5 [288, 388]              25.1 [7, 49]          517.2 [426, 626]
+abrupt_severe              619.8 [496, 784]          625.1 [484, 804]         908.4 [771, 1067]         826.4 [658, 1120]
+gradual_severe            939.1 [680, 1211]         939.1 [680, 1211]         962.4 [695, 1242]       1602.0 [1405, 1799]
+recurring               1502.0 [1159, 1901]       1498.7 [1156, 1894]       1991.4 [1542, 2539]       2191.4 [1988, 2483]
+delayed_feedback         1144.8 [996, 1333]        1117.7 [980, 1283]       1607.7 [1356, 1994]       1458.4 [1377, 1543]
+sparse_feedback         3034.3 [2793, 3336]       2773.3 [2524, 3044]       4130.2 [3740, 4564]    13079.3 [12094, 14049]
+change_in_burst            782.5 [628, 978]          761.7 [603, 973]       1251.2 [1042, 1467]         921.7 [750, 1213]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         consistent                 magnitude            never_suspends      C_cusum_recalibrated
+stationary                     17.5 [6, 32]              17.5 [6, 32]              17.5 [6, 32]              25.8 [9, 46]
+noise_burst                    20.8 [9, 35]             75.7 [56, 99]              18.0 [7, 32]          180.8 [160, 203]
+long_burst                    24.2 [12, 39]          224.1 [190, 257]              20.2 [9, 35]          247.8 [228, 271]
+loud_burst                    25.2 [13, 39]           115.6 [96, 136]              20.0 [9, 34]          311.7 [281, 346]
+abrupt_severe              255.8 [211, 302]          233.8 [192, 277]          394.5 [367, 427]          197.7 [177, 222]
+gradual_severe             302.1 [267, 341]          302.1 [267, 341]          302.1 [267, 341]          335.0 [281, 393]
+recurring                  415.5 [329, 523]          439.4 [331, 571]          553.4 [471, 660]          554.9 [524, 587]
+delayed_feedback           381.4 [346, 421]          373.8 [335, 419]          521.2 [485, 568]          359.9 [332, 391]
+sparse_feedback         1237.0 [1084, 1439]       1206.6 [1052, 1400]       1678.1 [1485, 1877]       3015.6 [2778, 3222]
+change_in_burst            320.6 [259, 400]          345.1 [272, 429]          555.5 [513, 601]          267.6 [236, 307]
+
+=== consistent minus each other condition, regret (negative favours consistent) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+magnitude               linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+magnitude               linear      noise_burst           -182.2  [-222.1, -143.3]      0.0012  better
+magnitude               linear      long_burst            -674.6  [-767.4, -564.7]      0.0012  better
+magnitude               linear      loud_burst            -301.0  [-346.0, -254.4]      0.0012  better
+magnitude               linear      abrupt_severe           -5.3  [-51.2, 27.2]         1.0000  inconclusive
+magnitude               linear      gradual_severe           0.0  [0.0, 0.0]            1.0000  inconclusive
+magnitude               linear      recurring                3.3  [-4.4, 12.5]          1.0000  inconclusive
+magnitude               linear      delayed_feedback        27.1  [3.2, 54.3]           1.0000  inconclusive
+magnitude               linear      sparse_feedback        261.0  [105.6, 438.1]        0.1232  inconclusive
+magnitude               linear      change_in_burst         20.7  [-5.7, 50.0]          1.0000  inconclusive
+magnitude               nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+magnitude               nonlinear   noise_burst            -54.9  [-65.6, -44.0]        0.0012  better
+magnitude               nonlinear   long_burst            -199.8  [-227.9, -170.4]      0.0012  better
+magnitude               nonlinear   loud_burst             -90.4  [-103.5, -76.8]       0.0012  better
+magnitude               nonlinear   abrupt_severe           22.0  [0.0, 59.8]           1.0000  inconclusive
+magnitude               nonlinear   gradual_severe           0.0  [0.0, 0.0]            1.0000  inconclusive
+magnitude               nonlinear   recurring              -23.9  [-112.2, 53.3]        1.0000  inconclusive
+magnitude               nonlinear   delayed_feedback         7.6  [-2.7, 21.3]          1.0000  inconclusive
+magnitude               nonlinear   sparse_feedback         30.5  [6.5, 59.3]           1.0000  inconclusive
+magnitude               nonlinear   change_in_burst        -24.5  [-81.6, 13.8]         1.0000  inconclusive
+never_suspends          linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+never_suspends          linear      noise_burst             11.4  [0.0, 29.6]           1.0000  inconclusive
+never_suspends          linear      long_burst              16.9  [0.0, 37.2]           1.0000  inconclusive
+never_suspends          linear      loud_burst              13.4  [0.0, 31.5]           1.0000  inconclusive
+never_suspends          linear      abrupt_severe         -288.6  [-394.2, -195.8]      0.0012  better
+never_suspends          linear      gradual_severe         -23.3  [-69.9, 0.0]          1.0000  inconclusive
+never_suspends          linear      recurring             -489.4  [-925.3, -135.6]      0.5801  inconclusive
+never_suspends          linear      delayed_feedback      -462.9  [-718.5, -309.8]      0.0012  better
+never_suspends          linear      sparse_feedback      -1095.9  [-1456.2, -757.1]     0.0012  better
+never_suspends          linear      change_in_burst       -468.7  [-701.6, -238.0]      0.0198  better
+never_suspends          nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+never_suspends          nonlinear   noise_burst              2.9  [0.0, 6.5]            1.0000  inconclusive
+never_suspends          nonlinear   long_burst               4.0  [0.5, 8.2]            1.0000  inconclusive
+never_suspends          nonlinear   loud_burst               5.2  [0.7, 10.9]           1.0000  inconclusive
+never_suspends          nonlinear   abrupt_severe         -138.7  [-196.8, -82.2]       0.0078  better
+never_suspends          nonlinear   gradual_severe           0.0  [0.0, 0.0]            1.0000  inconclusive
+never_suspends          nonlinear   recurring             -138.0  [-187.9, -86.4]       0.0012  better
+never_suspends          nonlinear   delayed_feedback      -139.8  [-186.4, -100.4]      0.0012  better
+never_suspends          nonlinear   sparse_feedback       -441.0  [-579.2, -309.4]      0.0012  better
+never_suspends          nonlinear   change_in_burst       -234.9  [-312.5, -142.1]      0.0056  better
+C_cusum_recalibrated    linear      stationary             -27.0  [-85.9, 19.7]         1.0000  inconclusive
+C_cusum_recalibrated    linear      noise_burst           -341.4  [-396.9, -291.2]      0.0012  better
+C_cusum_recalibrated    linear      long_burst            -377.9  [-433.2, -327.3]      0.0012  better
+C_cusum_recalibrated    linear      loud_burst            -478.7  [-580.6, -393.1]      0.0012  better
+C_cusum_recalibrated    linear      abrupt_severe         -206.6  [-561.5, 53.6]        1.0000  inconclusive
+C_cusum_recalibrated    linear      gradual_severe        -662.9  [-985.0, -320.9]      0.0742  inconclusive
+C_cusum_recalibrated    linear      recurring             -689.4  [-1069.8, -264.7]     0.1516  inconclusive
+C_cusum_recalibrated    linear      delayed_feedback      -313.6  [-460.2, -157.0]      0.0555  inconclusive
+C_cusum_recalibrated    linear      sparse_feedback     -10045.0  [-10918.1, -9124.5]   0.0012  better
+C_cusum_recalibrated    linear      change_in_burst       -139.2  [-470.5, 150.1]       1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   stationary              -8.3  [-26.2, 5.2]          1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   noise_burst           -160.0  [-182.4, -139.5]      0.0012  better
+C_cusum_recalibrated    nonlinear   long_burst            -223.6  [-247.1, -204.3]      0.0012  better
+C_cusum_recalibrated    nonlinear   loud_burst            -286.5  [-321.3, -254.6]      0.0012  better
+C_cusum_recalibrated    nonlinear   abrupt_severe           58.1  [10.4, 111.3]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   gradual_severe         -32.9  [-114.6, 42.2]        1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   recurring             -139.4  [-238.0, -21.2]       0.7744  inconclusive
+C_cusum_recalibrated    nonlinear   delayed_feedback        21.6  [-11.3, 58.9]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   sparse_feedback      -1778.6  [-1999.0, -1541.7]    0.0012  better
+C_cusum_recalibrated    nonlinear   change_in_burst         53.0  [-13.6, 141.8]        1.0000  inconclusive
+
+=== H2: is the new rule within 10% of the old one after real change? ===
+linear     abrupt_severe     difference   -0.8%   upper limit    4.4%   within
+linear     gradual_severe    difference    0.0%   upper limit    0.0%   within
+linear     recurring         difference    0.2%   upper limit    0.8%   within
+linear     delayed_feedback  difference    2.4%   upper limit    4.9%   within
+linear     sparse_feedback   difference    9.4%   upper limit   15.8%   NOT SHOWN
+linear     change_in_burst   difference    2.7%   upper limit    6.6%   within
+nonlinear  abrupt_severe     difference    9.4%   upper limit   25.6%   NOT SHOWN
+nonlinear  gradual_severe    difference    0.0%   upper limit    0.0%   within
+nonlinear  recurring         difference   -5.4%   upper limit   12.1%   NOT SHOWN
+nonlinear  delayed_feedback  difference    2.0%   upper limit    5.7%   within
+nonlinear  sparse_feedback   difference    2.5%   upper limit    4.9%   within
+nonlinear  change_in_burst   difference   -7.1%   upper limit    4.0%   within
+
+=== linear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       consistent                           0.986              0.062              0.008              0.150              0.150                nan                nan                nan              5.221          57209.350
+stationary       magnitude                            0.986              0.062              0.008              0.150              0.150                nan                nan                nan              5.221          57209.350
+stationary       never_suspends                       0.986              0.062              0.008              0.150              0.150                nan                nan                nan              5.221          57209.350
+stationary       C_cusum_recalibrated                 0.985              0.044              0.008              0.100              0.100                nan                nan                nan             45.350          62072.350
+noise_burst      consistent                           0.982              0.078              0.086              0.200              0.200                nan                nan                nan             16.603          56525.750
+noise_burst      magnitude                            0.969              0.071              0.083              0.150              0.150                nan                nan                nan            203.937          58192.700
+noise_burst      never_suspends                       0.983              0.078              0.087              0.200              0.200                nan                nan                nan              5.221          56525.750
+noise_burst      C_cusum_recalibrated                 0.941              0.409              0.143              1.050              1.050                nan                nan                nan            358.755          35179.000
+long_burst       consistent                           0.978              0.088              0.107              0.200              0.200                nan                nan                nan             22.116          56344.150
+long_burst       magnitude                            0.931              0.082              0.106              0.150              0.150                nan                nan                nan            704.195          57330.250
+long_burst       never_suspends                       0.980              0.087              0.107              0.200              0.200                nan                nan                nan              5.221          56344.150
+long_burst       C_cusum_recalibrated                 0.926              0.448              0.163              1.050              1.050                nan                nan                nan            361.814          34902.700
+loud_burst       consistent                           0.978              0.076              0.149              0.150              0.150                nan                nan                nan             23.622          57738.250
+loud_burst       magnitude                            0.953              0.096              0.146              0.200              0.200                nan                nan                nan            309.700          58710.800
+loud_burst       never_suspends                       0.977              0.087              0.150              0.200              0.200                nan                nan                nan              5.221          56496.850
+loud_burst       C_cusum_recalibrated                 0.909              0.797              0.166              1.200              1.200                nan                nan                nan            392.264          33560.500
+abrupt_severe    consistent                           0.948              0.528              0.026              0.150              1.450              9.500             41.500            134.550            210.945          32172.600
+abrupt_severe    magnitude                            0.946              0.530              0.026              0.150              1.450              9.500             41.000            132.450            223.957          33008.600
+abrupt_severe    never_suspends                       0.929              0.623              0.025              0.150              1.700              9.500             34.500            167.600              5.221          35110.950
+abrupt_severe    C_cusum_recalibrated                 0.941              0.424              0.019              0.050              1.000             19.000             19.000            112.350            334.953          35717.250
+gradual_severe   consistent                           0.791              0.578              0.083              0.150              4.550             62.500             89.000             50.000              6.500          46637.650
+gradual_severe   magnitude                            0.791              0.578              0.083              0.150              4.550             62.500             89.000             50.000              6.500          46637.650
+gradual_severe   never_suspends                       0.785              0.574              0.082              0.150              4.600             62.500             89.000             50.000              5.221          45759.050
+gradual_severe   C_cusum_recalibrated                 0.793              0.367              0.077              0.050              2.000             99.000             99.000             50.000            547.772          24815.250
+recurring        consistent                           0.897              0.786              0.036              0.150              3.750              9.000             38.500            137.500            320.352          38120.750
+recurring        magnitude                            0.897              0.787              0.037              0.150              3.750              9.000             39.000            136.150            342.823          38095.150
+recurring        never_suspends                       0.874              0.874              0.037              0.150              4.250              9.000             30.500            175.950              5.221          39097.350
+recurring        C_cusum_recalibrated                 0.867              0.706              0.030              0.050              3.000             19.000             19.000            105.250            967.063          18026.150
+delayed_feedback consistent                           0.923              0.675              0.036              0.100              1.300              9.000             59.000            152.150            268.985          32459.750
+delayed_feedback magnitude                            0.922              0.666              0.036              0.100              1.350              9.000             60.000            158.400            305.099          32555.500
+delayed_feedback never_suspends                       0.898              0.792              0.033              0.100              1.500              9.000             59.000            217.000            105.209          33188.750
+delayed_feedback C_cusum_recalibrated                 0.916              0.647              0.023              0.000              1.050             44.000             44.000            150.250            592.330          33084.600
+sparse_feedback  consistent                           0.790              0.998              0.067              0.000              1.000             24.800            155.250            291.750           1889.473           2445.350
+sparse_feedback  magnitude                            0.785              0.969              0.076              0.000              1.100             24.800            152.000            263.350           2063.884           2679.250
+sparse_feedback  never_suspends                       0.712              1.240              0.071              0.000              1.500             24.800            113.800            480.500           1046.203           3580.750
+sparse_feedback  C_cusum_recalibrated                 0.374              1.637              0.104              0.000              0.050            462.000            462.000            980.350           1234.013           3936.400
+change_in_burst  consistent                           0.918              0.589              0.119              0.150              1.200              9.500             53.500            157.650            291.883          35771.450
+change_in_burst  magnitude                            0.915              0.588              0.124              0.150              1.150              9.500             53.500            166.750            310.538          36684.200
+change_in_burst  never_suspends                       0.866              0.711              0.102              0.150              1.650              9.500             37.500            310.600              5.221          38470.300
+change_in_burst  C_cusum_recalibrated                 0.914              0.618              0.133              0.050              1.150             19.000             19.000            140.700            383.667          34362.850
+
+=== nonlinear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       consistent                           0.958              0.069              0.009              0.150              0.150                nan                nan                nan             11.543          59145.000
+stationary       magnitude                            0.958              0.069              0.009              0.150              0.150                nan                nan                nan             11.543          59145.000
+stationary       never_suspends                       0.958              0.069              0.009              0.150              0.150                nan                nan                nan             11.543          59145.000
+stationary       C_cusum_recalibrated                 0.959              0.059              0.010              0.100              0.100                nan                nan                nan             22.631          62479.600
+noise_burst      consistent                           0.950              0.074              0.080              0.150              0.150                nan                nan                nan             14.360          58426.250
+noise_burst      magnitude                            0.933              0.141              0.079              0.150              0.150                nan                nan                nan             68.754          58424.750
+noise_burst      never_suspends                       0.952              0.074              0.081              0.150              0.150                nan                nan                nan             11.543          58415.750
+noise_burst      C_cusum_recalibrated                 0.839              0.697              0.134              1.050              1.050                nan                nan                nan            126.184          34669.250
+long_burst       consistent                           0.937              0.088              0.105              0.150              0.150                nan                nan                nan             15.570          58358.700
+long_burst       magnitude                            0.882              0.175              0.105              0.200              0.200                nan                nan                nan            212.154          58369.350
+long_burst       never_suspends                       0.937              0.088              0.104              0.150              0.150                nan                nan                nan             11.543          58358.800
+long_burst       C_cusum_recalibrated                 0.767              0.742              0.165              1.000              1.000                nan                nan                nan            119.129          35282.500
+loud_burst       consistent                           0.936              0.090              0.146              0.150              0.150                nan                nan                nan             16.184          59238.800
+loud_burst       magnitude                            0.909              0.154              0.147              0.200              0.200                nan                nan                nan            101.762          57808.800
+loud_burst       never_suspends                       0.940              0.090              0.146              0.150              0.150                nan                nan                nan             11.543          59089.900
+loud_burst       C_cusum_recalibrated                 0.748              1.415              0.169              1.200              1.200                nan                nan                nan            141.768          33404.250
+abrupt_severe    consistent                           0.868              0.570              0.030              0.150              1.350              9.500             44.000            166.050             86.648          36938.450
+abrupt_severe    magnitude                            0.871              0.526              0.030              0.150              1.350              9.500             43.500            155.600             86.968          36498.750
+abrupt_severe    never_suspends                       0.826              0.448              0.025              0.150              1.450              9.500             38.000            232.100             11.543          36117.500
+abrupt_severe    C_cusum_recalibrated                 0.902              0.263              0.013              0.000              1.100             19.000             19.000            111.200            128.016          34331.550
+gradual_severe   consistent                           0.686              0.351              0.048              0.150              2.600            123.000            154.500             50.000             11.543          44939.700
+gradual_severe   magnitude                            0.686              0.351              0.048              0.150              2.600            123.000            154.500             50.000             11.543          44939.700
+gradual_severe   never_suspends                       0.686              0.351              0.048              0.150              2.600            123.000            154.500             50.000             11.543          44939.700
+gradual_severe   C_cusum_recalibrated                 0.716              0.403              0.046              0.000              1.650            157.000            157.000             54.650            113.358          27745.450
+recurring        consistent                           0.852              0.642              0.030              0.100              3.650              9.000             50.000            153.400            100.110          34126.650
+recurring        magnitude                            0.844              0.740              0.034              0.100              3.600              9.000             49.526            161.100            111.889          35338.400
+recurring        never_suspends                       0.798              0.541              0.032              0.100              3.550              9.000             42.500            216.750             11.543          35550.750
+recurring        C_cusum_recalibrated                 0.817              0.505              0.028              0.000              3.000             19.000             19.000            112.200            344.348          17931.600
+delayed_feedback consistent                           0.873              0.540              0.036              0.000              1.200              9.500             64.500            170.250            108.428          29903.400
+delayed_feedback magnitude                            0.872              0.537              0.035              0.000              1.250              9.500             64.500            165.750            113.455          29760.900
+delayed_feedback never_suspends                       0.812              0.511              0.033              0.000              1.150              9.500             63.000            239.300             54.288          31371.900
+delayed_feedback C_cusum_recalibrated                 0.876              0.416              0.024              0.000              1.000             44.000             44.000            153.950            209.907          33327.200
+sparse_feedback  consistent                           0.659              1.693              0.077              0.050              1.300             24.800            169.850            406.600            628.909           2578.300
+sparse_feedback  magnitude                            0.662              1.708              0.076              0.050              1.250             24.800            167.950            383.000            655.229           2488.150
+sparse_feedback  never_suspends                       0.582              0.931              0.084              0.050              1.600             24.800            149.700            664.750            402.360           2109.700
+sparse_feedback  C_cusum_recalibrated                 0.293              1.103              0.076              0.000              0.000                nan                nan           1000.000            461.931           4025.000
+change_in_burst  consistent                           0.797              0.610              0.110              0.150              1.300              9.500             69.000            190.500            123.549          39721.050
+change_in_burst  magnitude                            0.792              0.638              0.107              0.150              1.550              9.500             71.500            194.100            143.399          40290.300
+change_in_burst  never_suspends                       0.731              0.533              0.099              0.150              1.250              9.500             74.500            448.900             11.543          39360.700
+change_in_burst  C_cusum_recalibrated                 0.798              0.751              0.137              0.000              1.050             19.000             19.000            234.000            122.785          34912.150
+
+real	2m4.169s
+user	8m3.107s
+sys	0m0.116s

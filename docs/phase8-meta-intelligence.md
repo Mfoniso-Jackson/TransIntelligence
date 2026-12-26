@@ -75,6 +75,10 @@ since then gives the label: `healthy`, `random_error`, `transient_noise`,
 revision. Labels are heuristics: soon after an alarm, abrupt and gradual
 change are genuinely hard to tell apart.
 
+A separate test, `consistent_error_p_value`, asks whether each action's
+errors lean one way. The governor suspends a model only if they do, since
+louder noise alone does not mean the model is wrong (experiment 24).
+
 ## Registry: `model_registry.py`
 
 Each `ModelRecord` has an id, type, version, training-data reference,

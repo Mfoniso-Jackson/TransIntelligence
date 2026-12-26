@@ -252,3 +252,12 @@ than experiment 19 suggested, and a simpler one.
 - Changes confined to one action, and environments where a wrong switch
   is expensive, which is where the evidence test ought to pay.
 - An independent replication of the CUSUM calibration finding.
+
+---
+
+**Later addendum (nothing above was changed).**
+[Experiment 24](../exp24_noise_aware_suspension/RESULTS.md) fixed the
+suspension rule that caused the noise-burst losses, and it is now the
+default. The scripts here pin the old rule, so these numbers still
+reproduce. On its fresh seeds the governor's false revisions were 0.15 to
+0.20 per run, higher than the 0 to 0.05 above.

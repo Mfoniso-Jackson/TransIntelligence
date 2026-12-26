@@ -11,8 +11,10 @@ nothing.
 
 Mechanism: `transintelligence/meta_intelligence/controller.py`.
 Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.md),
-[22](../experiments/exp22_active_model_investigation/RESULTS.md) and
-[23](../experiments/exp23_integrated_agency/RESULTS.md).
+[22](../experiments/exp22_active_model_investigation/RESULTS.md),
+[23](../experiments/exp23_integrated_agency/RESULTS.md) and
+[24](../experiments/exp24_noise_aware_suspension/RESULTS.md). Experiments
+21 to 23 used the governor's earlier suspension rule.
 
 ## The mechanism
 
@@ -37,8 +39,8 @@ Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.
        switch, or roll back <---------+------> reinstate the incumbent,
        old model RETIRED, not deleted          then wait before re-testing
 
-  Meanwhile, if errors are grossly outside the claimed range:
-  suspend exploitation and explore.
+  Meanwhile, if errors are grossly outside the claimed range and each
+  action's errors lean one way: suspend exploitation and explore.
 ```
 
 1. **Alarm is not diagnosis, and diagnosis is not replacement.** Each
@@ -62,7 +64,7 @@ claimed as new.
 |---|---|---|
 | RQ1. Do competing models beat destructive resets? | **Partly.** Yes against experiment 19's reset (7 better, 0 worse, 13 inconclusive). Mixed against a calibrated one (6, 2, 12) | Exp 21 |
 | RQ2. Does calibration improve revision? | **Inconclusive.** Large mean gains under gradual and recurring change that do not survive correction | Exp 21, ablation |
-| RQ3. Can it tell change from noise? | **Yes, here.** 0 to 0.05 false revisions per run in a noise burst, against 1.1 for the calibrated reset and about 20 for plain challengers | Exp 21 |
+| RQ3. Can it tell change from noise? | **Yes, here.** 0 to 0.05 false revisions per run in a noise burst (0.15 to 0.20 on fresh seeds), against about 1.1 for the calibrated reset and 20 for plain short-window challengers | Exp 21, 24 |
 | RQ4. Does active investigation reduce unnecessary updates? | **Not answered.** Experiment 22 measured loss, not unnecessary updates. Weighing value cut probing cost in some settings, but never looking was best when little changed | Exp 22 |
 | RQ5. Do versions and rollback preserve knowledge? | **Yes, when regimes recur.** Removing recall raises regret by 493 (p = .021) and 280 (p = .001) | Exp 21, ablation |
 | RQ6. Does it carry across linear and nonlinear environments? | **Not fully.** False-revision control and recall do. The advantage over a calibrated reset does not | Exp 21 |
@@ -89,7 +91,9 @@ This rests on one family of synthetic environments.
 
 ## Known weaknesses
 
-- Suspension helps under severe change and does harm in noise bursts.
+- Telling noise from change needs repeated actions, so suspension now
+  reacts later when feedback is sparse. (Its harm in noise bursts was
+  fixed in experiment 24: regret there fell by 73 to 94%.)
 - Replacement takes about twice as long as with a calibrated reset.
 - The evidence test cut false revisions but did not lower regret.
 - The controller assumes that all actions change together.

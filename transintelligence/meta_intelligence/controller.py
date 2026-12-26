@@ -52,7 +52,7 @@ class GovernorConfig:
     recall_retired: bool = True
     require_evidence: bool = True    # False: promote on any lead after the minimum evaluations
     suspend_mean_z2: float | None = 25.0  # None: never suspend
-    suspend_alpha: float | None = None   # also require errors that lean one way per action, at this level
+    suspend_alpha: float | None = 0.05   # also require errors that lean one way per action; None: size alone suffices
 
 
 @dataclass

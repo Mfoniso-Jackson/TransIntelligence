@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Twenty-three falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
+A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Twenty-four falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
 
 Three pre-Phase-4 loose ends from this milestone are now closed too: `ObservationStore`/`ObservationQuery` (`transintelligence/core/observations/`) gained list-valued entity/property filters, `max_confidence`, `limit`, and two aggregation helpers (`latest_per_entity`, `group_by_entity`); `ReferenceFrame` gained a `validate()` method (structural sanity checks -- non-empty name/domain, non-inverted `time_window` -- returned as a tuple of issue strings, the same non-raising, traceable-output convention `VerificationResult`/`CalibrationResult` already use, not an exception); and `examples/growth_demo.py`/`examples/property_demo.py` were added alongside the existing finance/knowledge demos, exercising the `domains/growth/` and `domains/property/` adapters that already existed but had no runnable example.
 
@@ -34,13 +34,13 @@ Experiment 16's central compounding-estimation-error hypothesis has since been d
 
 Phase 7 (integrated agency) is implemented: `AdaptiveAgent` closes the observe-reason-predict-plan-act-learn loop from existing parts, behind a guarded action boundary ([phase7-agency.md](phase7-agency.md)).
 
-Phase 8 (meta-intelligence) is implemented: beliefs, assumption checks, separated uncertainty, a model registry with rollback, diagnosis, a governor that tests challengers before replacing anything, and priced investigation ([phase8-meta-intelligence.md](phase8-meta-intelligence.md)). How well it works is mixed and reported as such in [adaptive-model-governance.md](adaptive-model-governance.md) (experiments 21-23).
+Phase 8 (meta-intelligence) is implemented: beliefs, assumption checks, separated uncertainty, a model registry with rollback, diagnosis, a governor that tests challengers before replacing anything, and priced investigation ([phase8-meta-intelligence.md](phase8-meta-intelligence.md)). How well it works is mixed and reported as such in [adaptive-model-governance.md](adaptive-model-governance.md) (experiments 21-24).
 
 ## Next milestone
 
 After Phase 8, in order of expected value:
 
-1. Fix what experiments 21 and 22 showed to be weak: suspension that mistakes noise for change, and investigation that overpays because it assumes rather than learns how the world changes.
+1. Fix investigation that overpays because it assumes rather than learns how the world changes (experiment 22). The other weakness found, suspension that mistook noise for change, is fixed (experiment 24).
 2. Changes confined to one action, and environments where a wrong revision is expensive.
 3. Phase 9 (strange loops): **not started**. It first needs a stated behavioural difference that a self-model should make; one candidate is in adaptive-model-governance.md.
 4. Phase 10 (cross-domain transfer): **not tested**. The kernel is domain-neutral by construction, which is not evidence of transfer.
