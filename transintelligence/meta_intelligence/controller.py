@@ -30,7 +30,7 @@ from typing import Hashable, Sequence
 from transintelligence.agents.interfaces import ModelUpdate
 from transintelligence.prediction import Prediction, Transition
 from transintelligence.world_models import FunctionalForm, ProbabilisticDynamicsModel
-from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics
+from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics, consistent_error_p_value
 from .interfaces import GovernanceDecision, ModelSpec, RevisionAction
 from .model_registry import DataReference, ModelRecord, ModelRegistry, ModelStatus
 from .monitor import AssumptionCheck, AssumptionMonitor
@@ -52,6 +52,7 @@ class GovernorConfig:
     recall_retired: bool = True
     require_evidence: bool = True    # False: promote on any lead after the minimum evaluations
     suspend_mean_z2: float | None = 25.0  # None: never suspend
+    suspend_alpha: float | None = None   # also require errors that lean one way per action, at this level
 
 
 @dataclass
@@ -328,7 +329,15 @@ class AdaptiveModelGovernor:
     def _update_suspension(self) -> None:
         limit, recent = self.config.suspend_mean_z2, self._residuals[-self.diagnostics.recent:]
         self.suspended = (limit is not None and len(recent) >= self.diagnostics.recent // 2
-                          and sum(r.z ** 2 for r in recent) / len(recent) > limit)
+                          and sum(r.z ** 2 for r in recent) / len(recent) > limit
+                          and self._errors_are_consistent())
+
+    def _errors_are_consistent(self) -> bool:
+        """Large errors alone may only mean that the noise has grown."""
+        if self.config.suspend_alpha is None:
+            return True
+        since = [r for r in self._residuals if r.time >= self._challenge.onset]
+        return consistent_error_p_value(since) < self.config.suspend_alpha
 
     # -- helpers -------------------------------------------------------
 

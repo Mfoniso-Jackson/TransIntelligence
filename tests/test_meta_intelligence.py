@@ -14,8 +14,8 @@ from transintelligence.meta_intelligence import (
     AdaptiveModelGovernor, Assumption, AssumptionMonitor, AssumptionStatus, BeliefMonitor, DataReference,
     ErrorPattern, GovernorConfig, InvestigationKind, InvestigationOption, ModelDiagnostics, ModelRegistry, ModelSpec,
     ModelStatus, PeriodicInvestigator, ResidualRecord, RevisionAction, UncertaintyInvestigator, ValidityCondition,
-    ValueOfInformationInvestigator, assess_uncertainty, choose_investigation, estimate_onset,
-    expected_value_of_probing,
+    ValueOfInformationInvestigator, assess_uncertainty, choose_investigation, consistent_error_p_value,
+    estimate_onset, expected_value_of_probing,
 )
 from transintelligence.prediction import Prediction, Transition
 from transintelligence.verification import CalibrationStatus, VerificationStatus
@@ -373,6 +373,44 @@ def test_grossly_wrong_predictions_are_suspended_until_resolved():
         governor.observe(Transition(env.states[t], a, env.outcome(t, a), t))
         reliable.append(governor.reliable())
     assert all(reliable[60:300]) and not all(reliable[300:400]) and reliable[-1]
+
+
+def scored(pairs):
+    return [ResidualRecord(i, 0.0, a, z, z) for i, (a, z) in enumerate(pairs)]
+
+
+def test_consistent_errors_are_told_apart_from_loud_noise():
+    changed = scored([("a", 8.0), ("b", -9.0), ("a", 7.0), ("b", -8.0), ("a", 9.0), ("b", -7.0), ("a", 8.0)])
+    assert consistent_error_p_value(changed) < 0.05
+    rng = random.Random(0)
+    false = [consistent_error_p_value(scored([(rng.choice("abc"), rng.gauss(0, 50.0)) for _ in range(10)])) < 0.05
+             for _ in range(400)]
+    assert sum(false) / 400 < 0.08                                      # its level, however loud the noise
+
+
+def test_consistency_needs_repeated_actions():
+    assert consistent_error_p_value([]) == 1.0
+    assert consistent_error_p_value(scored([("a", 50.0), ("b", -50.0), ("c", 50.0)])) == 1.0
+    many = scored([("a", 5.0)] * 30)
+    assert consistent_error_p_value(many) == consistent_error_p_value(many) < 0.01
+
+
+def test_noise_aware_suspension_ignores_a_burst_but_not_a_change():
+    def suspended(schedule, alpha):
+        count = 0
+        for seed in range(6):
+            governor = AdaptiveModelGovernor(config=GovernorConfig(suspend_alpha=alpha))
+            env = ScheduledRegimeEnv(schedule, 500, seed)
+            rng = random.Random(seed)
+            for t in range(500):
+                a = rng.choice(ACTIONS)
+                governor.observe(Transition(env.states[t], a, env.outcome(t, a), t))
+                count += governor.suspended
+        return count
+    burst = RegimeSchedule("b", lambda t: 1.0, noise_multiplier=lambda t: 6.0 if 300 <= t < 340 else 1.0)
+    change = RegimeSchedule("c", lambda t: 1.0 if t < 300 else -1.0)
+    assert suspended(burst, 0.05) < 0.5 * suspended(burst, None)
+    assert suspended(change, 0.05) > 0.5 * suspended(change, None) > 0
 
 
 def test_a_model_that_never_saw_an_action_inherits_from_its_ancestor():

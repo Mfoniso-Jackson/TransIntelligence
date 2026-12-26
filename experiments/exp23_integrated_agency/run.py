@@ -41,7 +41,7 @@ from transintelligence.core.relationships import Relationship
 from transintelligence.core.states import State
 from transintelligence.epistemic import Confidence, CounterEvidence, Evidence, Source
 from transintelligence.evaluation import compare_paired, holm_adjust, mean_confidence_interval
-from transintelligence.meta_intelligence import AdaptiveModelGovernor, BeliefMonitor, ModelStatus, RevisionAction
+from transintelligence.meta_intelligence import AdaptiveModelGovernor, BeliefMonitor, GovernorConfig, ModelStatus, RevisionAction
 from transintelligence.reasoning.causal import fisher_z_independence_test, ordinary_least_squares, partial_correlation
 
 N_STEPS = 1600
@@ -149,7 +149,7 @@ def build(condition: str, world: IntegratedWorld, seed: int) -> tuple[AdaptiveAg
 
     agent = AdaptiveAgent(
         actions=tuple(NUDGES), encoder=encode, score_fn=lambda x: -x * x,
-        models=AdaptiveModelGovernor() if governance else RefittingModelManager(),
+        models=AdaptiveModelGovernor(config=GovernorConfig(suspend_alpha=None)) if governance else RefittingModelManager(),
         executor=GuardedExecutor(world.act, ActionValidator(frozenset(NUDGES))),
         reasoners=(inference,) if structure == "inferred" else (),
         recall=recall_window if structure == "inferred" else None,

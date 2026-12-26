@@ -82,7 +82,8 @@ def form_for(gamma: float) -> FunctionalForm:
 
 
 def governor(form: FunctionalForm, diagnostics: ModelDiagnostics | None = None, **config) -> AdaptiveModelGovernor:
-    return AdaptiveModelGovernor([ModelSpec.of(form)], GovernorConfig(**config), diagnostics)
+    # Pinned to the suspension rule this experiment tested; experiment 24 changed the default.
+    return AdaptiveModelGovernor([ModelSpec.of(form)], GovernorConfig(**{"suspend_alpha": None, **config}), diagnostics)
 
 
 ManagerFactory = Callable[[FunctionalForm, RegimeSchedule], ModelManager]

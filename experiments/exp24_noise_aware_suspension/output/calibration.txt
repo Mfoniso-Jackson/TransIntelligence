@@ -1,0 +1,23 @@
+linear	magnitude	never	a0.1	a0.05	a0.01	a0.002
+noise_burst     	217	3	29	22	3	3
+long_burst      	770	4	76	30	4	4
+loud_burst      	329	4	63	43	4	4
+change_in_burst 	635	992	635	632	778	874
+abrupt_severe   	439	763	439	439	496	601
+recurring       	1122	1277	1146	1162	1232	1247
+high_noise      	928	928	928	928	928	928
+stationary      	3	3	3	3	3	3
+nonlinear	magnitude	never	a0.1	a0.05	a0.01	a0.002
+noise_burst     	74	23	31	30	27	26
+long_burst      	215	13	34	27	23	20
+loud_burst      	116	16	26	23	27	23
+change_in_burst 	323	533	327	339	315	293
+abrupt_severe   	203	503	203	212	254	262
+recurring       	346	539	325	340	321	326
+high_noise      	609	609	609	609	609	609
+stationary      	10	10	10	10	10	10
+
+real	2m24.807s
+user	9m30.805s
+sys	0m0.173s
+

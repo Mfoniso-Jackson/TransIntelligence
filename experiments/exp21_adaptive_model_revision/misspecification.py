@@ -16,7 +16,7 @@ from experiments.exp21_adaptive_model_revision.run import (
     GAMMAS, N_TRIALS, SCENARIOS, SEEDS, choose, print_comparisons, print_regret, run_all,
 )
 from transintelligence.agents import RefittingModelManager
-from transintelligence.meta_intelligence import AdaptiveModelGovernor, ModelSpec
+from transintelligence.meta_intelligence import AdaptiveModelGovernor, GovernorConfig, ModelSpec
 from transintelligence.prediction import Transition
 from transintelligence.world_models import FunctionalForm
 
@@ -24,12 +24,12 @@ LINEAR, QUADRATIC = FunctionalForm.LINEAR, FunctionalForm.SIGNED_QUADRATIC
 
 
 def governor_with_both() -> AdaptiveModelGovernor:
-    return AdaptiveModelGovernor([ModelSpec.of(LINEAR), ModelSpec.of(QUADRATIC)])
+    return AdaptiveModelGovernor([ModelSpec.of(LINEAR), ModelSpec.of(QUADRATIC)], GovernorConfig(suspend_alpha=None))
 
 
 CONDITIONS = {
     "linear_cumulative": lambda form, schedule: RefittingModelManager(LINEAR),
-    "linear_governor": lambda form, schedule: AdaptiveModelGovernor([ModelSpec.of(LINEAR)]),
+    "linear_governor": lambda form, schedule: AdaptiveModelGovernor([ModelSpec.of(LINEAR)], GovernorConfig(suspend_alpha=None)),
     "form_seeking_governor": lambda form, schedule: governor_with_both(),
     "right_form_from_start": lambda form, schedule: RefittingModelManager(QUADRATIC),
 }

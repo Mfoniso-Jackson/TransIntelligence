@@ -17,10 +17,12 @@ alarm, abrupt and gradual change are genuinely hard to tell apart.
 from __future__ import annotations
 
 import math
+import random
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from enum import Enum
-from typing import Sequence
+from itertools import product
+from typing import Iterator, Sequence
 
 from transintelligence.core.states import State, StateHistory
 from transintelligence.reasoning.causal import ordinary_least_squares
@@ -107,6 +109,33 @@ def structure_p_value(residuals: Sequence[ResidualRecord]) -> float:
     if sse <= 0:
         return 0.0
     return math.exp(-0.5 * (total - sse) / (sse / dof))
+
+
+def consistent_error_p_value(residuals: Sequence[ResidualRecord], resamples: int = 999) -> float:
+    """Tests whether each action's errors lean to one side. A model whose
+    action effects have changed misses the same way each time an action is
+    repeated; louder symmetric noise does not. The null, that every sign
+    is a coin flip, assumes nothing about how large the noise is or
+    whether that varies. Actions seen once carry no evidence, so with no
+    repeats the result is 1. Exact up to 10 residuals, otherwise a
+    deterministic Monte Carlo estimate."""
+    groups: dict = {}
+    for r in residuals:
+        groups.setdefault(r.action, []).append(r.z)
+    repeated = [g for g in groups.values() if len(g) > 1]
+    if not repeated:
+        return 1.0
+
+    def statistic(flips: Iterator[float]) -> float:
+        return sum(sum(v * next(flips) for v in g) ** 2 / len(g) for g in repeated)
+
+    n = sum(len(g) for g in repeated)
+    observed = statistic(iter([1.0] * n)) * (1 - 1e-12)
+    if n <= 10:
+        return sum(statistic(iter(f)) >= observed for f in product((1.0, -1.0), repeat=n)) / 2 ** n
+    rng = random.Random(0)
+    hits = sum(statistic(iter(rng.choices((1.0, -1.0), k=n))) >= observed for _ in range(resamples))
+    return (hits + 1) / (resamples + 1)
 
 
 @dataclass(frozen=True)
