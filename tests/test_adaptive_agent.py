@@ -6,7 +6,7 @@ import pytest
 from environments.transworld import NUDGES, ResourceControlEnv
 from transintelligence.agents import (
     ActionRequest, ActionValidator, AdaptiveAgent, ExecutionStatus, Finding, GuardedExecutor, PredicateConstraint,
-    Probe, RefittingModelManager,
+    ModelUpdate, Probe, RefittingModelManager,
 )
 from transintelligence.core.events import EventStore
 from transintelligence.core.observations import Observation
@@ -132,6 +132,7 @@ def test_an_investigator_can_override_exploitation():
     class AlwaysProbe:
         def propose(self, state, models, actions, time): return Probe("tiny_up", "check tiny_up")
         def observe(self, prediction, transition): pass
+        def revised(self, models, actions, time): pass
     decision = make_agent(models=trained_manager(), investigator=AlwaysProbe()).step(level(4.0)).decision
     assert (decision.action, decision.kind) == ("tiny_up", "investigate")
 
@@ -202,3 +203,20 @@ def test_backend_failure_is_recorded_and_the_agent_keeps_going():
     assert agent.awaiting_feedback == ()
     assert len(events.sequence_for("adaptive_agent")) == 1
     agent.step(level(1.0))
+
+
+def test_the_investigator_is_told_when_another_model_takes_over():
+    class Recorder:
+        def __init__(self): self.calls = []
+        def propose(self, state, models, actions, time): return None
+        def observe(self, prediction, transition): self.calls.append("observe")
+        def revised(self, models, actions, time): self.calls.append("revised")
+
+    class Replaced(RefittingModelManager):
+        def observe(self, transition):
+            return ModelUpdate("switch", "new", changed=True)
+
+    recorder = Recorder()
+    agent = make_agent(models=Replaced(), investigator=recorder)
+    agent.receive_feedback(agent.step(level(1.0)).decision.id, 0.0)
+    assert recorder.calls == ["observe", "revised"]

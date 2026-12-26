@@ -275,6 +275,27 @@ def test_a_surprise_raises_doubt_about_every_action_but_agreement_only_about_one
     assert investigator.change_probability("b", 102) > 0.9
 
 
+def test_a_revision_clears_doubt_only_for_actions_the_new_model_learned():
+    """Regression: doubt used to stay at 1 after the first change, so
+    every action looked worth probing for ever."""
+    class HalfTrained:
+        def known_actions(self): return {"a", "b"}
+        def predict(self, state, action): return Prediction(action, 0.0, 0.3, inherited=action == "b")
+
+    investigator = UncertaintyInvestigator(0.5, 0.001, 1.0)
+    investigator.observe(Prediction("a", 0.0, 0.3), Transition(0.0, "a", 3.0, 10))
+    assert investigator.change_probability("b", 10) > 0.9   # never probed, but doubted too
+    investigator.revised(HalfTrained(), ("a", "b"), 10)
+    assert investigator.change_probability("a", 11) < 0.01
+    assert investigator.change_probability("b", 11) > 0.9
+    # An ancestor's miss is no evidence against what the new model learned.
+    investigator.observe(Prediction("b", 0.0, 0.3, inherited=True), Transition(0.0, "b", 3.0, 12))
+    assert investigator.change_probability("a", 12) < 0.01
+    # Learning "b" at last clears it as well.
+    investigator.variance(Prediction("b", 3.0, 0.3), 13)
+    assert investigator.change_probability("b", 13) == 0.0
+
+
 def test_no_investigation_before_there_is_a_model():
     class Empty:
         def known_actions(self): return set()

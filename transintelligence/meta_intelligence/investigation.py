@@ -51,8 +51,7 @@ def choose_investigation(options: Iterable[InvestigationOption], budget: float =
     return max(affordable, key=lambda o: o.net_value) if affordable else None
 
 
-# Three-point Gauss-Hermite rule: exact for utilities up to fifth degree.
-_NODES = ((-math.sqrt(3.0), 1 / 6), (0.0, 2 / 3), (math.sqrt(3.0), 1 / 6))
+_ROOT3 = math.sqrt(3.0)
 # Equally likely results of a probe. The value of information has a kink
 # where the choice flips, which a few Gauss-Hermite nodes can step right
 # over, so this grid is much denser.
@@ -66,8 +65,9 @@ def expected_value_of_probing(means: dict[Hashable, float], variances: dict[Hash
     beliefs about where each action would lead. Never negative, and zero
     when no plausible result would change the choice."""
     def expected_utility(mean: float, variance: float) -> float:
-        sd = math.sqrt(variance)
-        return sum(w * utility(mean + sd * x) for x, w in _NODES)
+        # Three-point Gauss-Hermite rule: exact for utilities up to fifth degree.
+        d = _ROOT3 * math.sqrt(variance)
+        return (utility(mean - d) + 4.0 * utility(mean) + utility(mean + d)) / 6.0
 
     prior_variance = variances[action]
     if prior_variance <= 0:
@@ -94,6 +94,9 @@ class _Investigator:
         raise NotImplementedError
 
     def observe(self, prediction: Prediction | None, transition: Transition) -> None:
+        pass
+
+    def revised(self, models: ModelManager, actions: Sequence[Hashable], time: int) -> None:
         pass
 
 
@@ -126,24 +129,30 @@ class _ChangeBelief(_Investigator):
     and is updated by Bayes' rule on each outcome: no change predicts
     error variance sigma^2, a change predicts sigma^2 + shift_sigma^2.
     Evidence *of* change spreads to all actions, since regimes usually
-    move together; evidence of stability stays with the action seen."""
+    move together; evidence of stability stays with the action seen.
+
+    Once a new model serves, the doubt is dropped for the actions it has
+    learned itself. Actions it still answers for with an ancestor's
+    prediction stay doubtful until it learns them too."""
 
     def __init__(self, hazard: float, shift_sigma: float) -> None:
         if not 0.0 <= hazard < 1.0 or shift_sigma <= 0:
             raise ValueError("need 0 <= hazard < 1 and shift_sigma > 0")
         self.hazard, self.shift_sigma = hazard, shift_sigma
         self._changed: dict[Hashable, tuple[float, int]] = {}  # probability, as of time
-        self._start = 0
+        self._unseen = (0.0, 0)  # the same, for actions with no outcome yet
+        self._inherited: set[Hashable] = set()
 
     def change_probability(self, action: Hashable, time: int) -> float:
-        p, since = self._changed.get(action, (0.0, self._start))
+        p, since = self._changed.get(action, self._unseen)
         return 1.0 - (1.0 - p) * (1.0 - self.hazard) ** max(time - since, 0)
 
     def observe(self, prediction: Prediction | None, transition: Transition) -> None:
         if prediction is None:
-            self._start = transition.time
+            self._unseen = (0.0, transition.time)
             return
         time, action = transition.time, transition.action
+        self._track(prediction, time)
         prior = self.change_probability(action, time)
         base = prediction.total_sigma ** 2
         wide = base + self.shift_sigma ** 2
@@ -152,13 +161,32 @@ class _ChangeBelief(_Investigator):
         odds = prior / max(1.0 - prior, 1e-12) * math.exp(min(log_ratio, 50.0))
         posterior = min(odds / (1.0 + odds), 1.0 - 1e-9)
         self._changed[action] = (posterior, time)
-        if posterior > 0.5:
+        # An inherited prediction failing says nothing new about the serving model.
+        if posterior > 0.5 and not prediction.inherited:
             for other in list(self._changed):
                 if self.change_probability(other, time) < posterior:
                     self._changed[other] = (posterior, time)
+            self._unseen = (posterior, time)
+
+    def revised(self, models: ModelManager, actions: Sequence[Hashable], time: int) -> None:
+        for action in actions:
+            prediction = models.predict(0.0, action)
+            if prediction is not None and prediction.inherited:
+                self._inherited.add(action)
+            elif prediction is not None:
+                self._changed[action] = (0.0, time)
+                self._inherited.discard(action)
+
+    def _track(self, prediction: Prediction, time: int) -> None:
+        """Drops the doubt about an action once the serving model has
+        learned it, having inherited it until now."""
+        if prediction.action in self._inherited and not prediction.inherited:
+            self._inherited.discard(prediction.action)
+            self._changed[prediction.action] = (0.0, time)
 
     def variance(self, prediction: Prediction, time: int) -> float:
         """Uncertainty about where the action leads, outcome noise excluded."""
+        self._track(prediction, time)
         return prediction.epistemic_sigma ** 2 + self.change_probability(prediction.action, time) * self.shift_sigma ** 2
 
 
@@ -188,7 +216,7 @@ class ValueOfInformationInvestigator(_ChangeBelief):
     model will absorb what they show, and treats actions as independent."""
 
     def __init__(self, cost: float, utility: Callable[[float], float], hazard: float, shift_sigma: float,
-                 total_steps: int, batch: int = 5, review_interval: int = 5, n_states: int = 8) -> None:
+                 total_steps: int, batch: int = 5, review_interval: int = 1, n_states: int = 8) -> None:
         super().__init__(hazard, shift_sigma)
         self.cost, self.utility, self.total_steps = cost, utility, total_steps
         self.batch, self.review_interval = batch, review_interval

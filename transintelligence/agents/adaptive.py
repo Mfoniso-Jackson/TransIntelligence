@@ -200,6 +200,8 @@ class AdaptiveAgent:
         if self.investigator is not None:
             self.investigator.observe(decision.prediction, transition)
         update = self.models.observe(transition)
+        if update.changed and self.investigator is not None:
+            self.investigator.revised(self.models, self.actions, self.time)
         outcome = Outcome(decision.id, observed_value, error, update)
         self.memory.store(outcome, tags=("outcome",))
         if update.changed:
