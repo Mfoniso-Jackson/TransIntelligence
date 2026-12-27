@@ -37,7 +37,7 @@ def chi_squared_p_value(x: float, dof: int) -> float:
     raise ValueError("only 1 to 3 degrees of freedom are supported")
 
 
-def _squared_error(transitions: Sequence[Transition], form: FunctionalForm) -> float | None:
+def squared_error(transitions: Sequence[Transition], form: FunctionalForm) -> float | None:
     """Of the best fit; None if it cannot be determined."""
     rows = [list(form.features(t.state)) for t in transitions]
     try:
@@ -64,12 +64,12 @@ def still_valid(old: Mapping[Hashable, Sequence[Transition]], new: Mapping[Hasha
         before = old.get(action, ())
         if not outcomes or len(before) <= p:
             continue
-        pooled, apart = _squared_error([*before, *outcomes], form), _squared_error(before, form)
+        pooled, apart = squared_error([*before, *outcomes], form), squared_error(before, form)
         if pooled is None or apart is None:
             continue
         used = min(len(outcomes), p)
         if len(outcomes) > p:
-            own = _squared_error(outcomes, form)
+            own = squared_error(outcomes, form)
             if own is None:
                 continue
             apart += own

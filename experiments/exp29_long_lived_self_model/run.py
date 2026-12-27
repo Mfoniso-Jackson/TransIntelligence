@@ -135,13 +135,15 @@ INVESTIGATORS = {
 CONDITIONS = (*INVESTIGATORS, "told_changes")
 
 
-def simulate(condition: str, pattern: str, environment: str, seed: int, n_trials: int = N_TRIALS) -> dict[str, float]:
+def simulate(condition: str, pattern: str, environment: str, seed: int, n_trials: int = N_TRIALS,
+             tilts: bool = False, make=None) -> dict[str, float]:
+    """`tilts` and `make`, a model manager given a functional form, are for experiment 30."""
     gamma = GAMMAS[environment]
-    env, form = LongLivedEnv(PATTERNS[pattern], n_trials, seed, gamma), form_for(gamma)
+    env, form = LongLivedEnv(PATTERNS[pattern], n_trials, seed, gamma, tilts=tilts), form_for(gamma)
     told = condition == "told_changes"
-    models = ToldChanges(env, form) if told else AdaptiveModelGovernor(
+    models = make(form) if make else ToldChanges(env, form) if told else AdaptiveModelGovernor(
         [ModelSpec.of(form)], GovernorConfig(suspend_alpha=0.05, local_alpha=0.01))
-    investigator = None if told else INVESTIGATORS[condition](env)
+    investigator = None if told or make else INVESTIGATORS[condition](env)
     rng = random.Random(f"{seed}/policy")
     points, answered = env.schedule.change_points, set()
     result = dict.fromkeys(("regret", "first_half", "late_regret", "retries", "revisions"), 0.0)

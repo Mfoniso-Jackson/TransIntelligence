@@ -13,6 +13,7 @@ from .monitor import (
     Assumption, AssumptionCheck, AssumptionMonitor, AssumptionStatus, Belief, BeliefMonitor, BeliefRevision,
     ValidityCondition, combine_evidence,
 )
+from .per_action import PerActionConfig, PerActionGovernor
 from .revision_value import RevisionValue
 from .self_model import RecheckInvestigator, SelfAssessment, SelfModel, SelfModelInvestigator
 from .self_record import LearnedSelfModel, RecordKeepingInvestigator
@@ -27,7 +28,7 @@ __all__ = [
     "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
     "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
     "BeliefRevision", "ValidityCondition", "combine_evidence",
-    "RevisionValue", "still_valid", "RecheckInvestigator", "SelfAssessment",
+    "PerActionConfig", "PerActionGovernor", "RevisionValue", "still_valid", "RecheckInvestigator", "SelfAssessment",
     "SelfModel", "LearnedSelfModel", "RecordKeepingInvestigator", "SelfModelInvestigator",
     "ResidualRecord", "UncertaintyReport", "assess_uncertainty",
 ]

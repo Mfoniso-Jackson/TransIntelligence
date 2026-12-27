@@ -140,8 +140,11 @@ class AdaptiveModelGovernor:
 
     def observe(self, transition: Transition) -> ModelUpdate:
         # Everything is scored on this outcome before anything learns from it.
+        # An outcome that arrives after a later change was acted on says
+        # nothing about the model serving now, so it is only logged.
+        overtaken = self.revised and transition.time < self._intervals[-1][0]
         prediction = self.predict(transition.state, transition.action)
-        if prediction is not None:
+        if prediction is not None and not overtaken:
             self._residuals.append(ResidualRecord.score(prediction, transition))
             self._predictions.append(prediction)
             if len(self._residuals) > self.config.max_residuals:
@@ -276,9 +279,12 @@ class AdaptiveModelGovernor:
                 old.record, old.data = record, data
 
     def _score_challengers(self, transition: Transition, incumbent: Prediction) -> None:
-        if self._challenge is None:
+        challenge = self._challenge
+        if challenge is None:
             return
-        self._challenge.outcomes += 1
+        if transition.time < challenge.onset and challenge.diagnosis.pattern is not ErrorPattern.MISSPECIFICATION:
+            return  # late news from before the suspected change
+        challenge.outcomes += 1
         for challenger in self._challenge.challengers:
             self._score(challenger, transition, incumbent)
 

@@ -1,0 +1,7 @@
+evidence 6.0, retries 0  short   71.5  long   1925  together  371.1
+evidence 6.0, retries 1  short   84.5  long   1925  together  403.2
+evidence 10.0, retries 0 short   77.0  long   1936  together  386.1
+evidence 10.0, retries 1 short   85.0  long   1936  together  405.6
+evidence 14.0, retries 0 short   70.6  long   2158  together  390.3
+evidence 14.0, retries 1 short   72.0  long   2158  together  394.1
+no_shift 10              short  111.9  long   2288  together  506.0
