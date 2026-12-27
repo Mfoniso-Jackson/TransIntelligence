@@ -82,6 +82,13 @@ class _Challenge:
     outcomes: int = 0
 
 
+@dataclass(frozen=True)
+class AnswerSource:
+    from_before: bool                  # rests, at least partly, on data from before the last change
+    since: tuple[Transition, ...]      # outcomes of this action since that change
+    unlearned: int = 0                 # how many outcomes the model has not been refitted on yet
+
+
 class AdaptiveModelGovernor:
     def __init__(self, specs: Sequence[ModelSpec] = (ModelSpec.of(FunctionalForm.LINEAR),),
                  config: GovernorConfig = GovernorConfig(), diagnostics: ModelDiagnostics | None = None,
@@ -98,6 +105,7 @@ class AdaptiveModelGovernor:
         self.value = value
         self.decisions: list[GovernanceDecision] = []
         self.suspended = False
+        self.revised = False  # whether the serving model was ever replaced
         self.rows_fitted = 0
         self._log: list[Transition] = []          # every outcome, in order of decision time
         self._times: list[int] = []
@@ -164,6 +172,14 @@ class AdaptiveModelGovernor:
     def check_assumptions(self, monitor: AssumptionMonitor = AssumptionMonitor()) -> tuple[AssumptionCheck, ...]:
         serving = self.registry.serving
         return monitor.check(serving.assumptions, self._residuals) if serving is not None else ()
+
+    def answer_sources(self) -> dict[Hashable, AnswerSource]:
+        """Where each action's prediction comes from. After a replacement,
+        some answers still rest on what was learned before the change."""
+        start = self._intervals[-1][0]
+        fresh = by_action(self._log[bisect_left(self._times, start):]) if self.revised else {}
+        unlearned = Counter(t.action for t in self._log[len(self._log) - self._since_refit:])
+        return {a: AnswerSource(a in self._on_older, tuple(fresh.get(a, ())), unlearned[a]) for a in self._coverage()}
 
     # -- review --------------------------------------------------------
 
@@ -322,6 +338,7 @@ class AdaptiveModelGovernor:
             self._intervals, self._older = [(start, None)], challenge.older
             self._regime_of[best.record.id] = (_own_intervals(best.data, self._older), self._older)
             self.registry.promote(best.record.id, now, "challenger outpredicted the incumbent")
+        self.revised = True
         self._on_older = self._answered_by_older(best.data)  # empty data if recalled
         self._residuals, self._predictions = [], []
         self._challenge = None

@@ -1,5 +1,5 @@
 """Phase 8: monitoring, diagnosing and revising the system's own models."""
-from .controller import AdaptiveModelGovernor, GovernorConfig, action_counts
+from .controller import AdaptiveModelGovernor, AnswerSource, GovernorConfig, action_counts
 from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics, consistent_error_p_value, estimate_onset, structure_p_value
 from .interfaces import GovernanceDecision, ModelSpec, RevisionAction
 from .investigation import (
@@ -14,10 +14,11 @@ from .monitor import (
     ValidityCondition, combine_evidence,
 )
 from .revision_value import RevisionValue
+from .self_model import RecheckInvestigator, SelfAssessment, SelfModel, SelfModelInvestigator
 from .uncertainty import ResidualRecord, UncertaintyReport, assess_uncertainty
 
 __all__ = [
-    "AdaptiveModelGovernor", "GovernorConfig", "action_counts",
+    "AdaptiveModelGovernor", "AnswerSource", "GovernorConfig", "action_counts",
     "Diagnosis", "ErrorPattern", "ModelDiagnostics", "consistent_error_p_value", "estimate_onset", "structure_p_value",
     "GovernanceDecision", "ModelSpec", "RevisionAction",
     "InvestigationKind", "InvestigationOption", "PeriodicInvestigator", "RandomInvestigator",
@@ -25,6 +26,7 @@ __all__ = [
     "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
     "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
     "BeliefRevision", "ValidityCondition", "combine_evidence",
-    "RevisionValue", "still_valid",
+    "RevisionValue", "still_valid", "RecheckInvestigator", "SelfAssessment",
+    "SelfModel", "SelfModelInvestigator",
     "ResidualRecord", "UncertaintyReport", "assess_uncertainty",
 ]

@@ -1,0 +1,8 @@
+mean regret over all scenarios: linear, nonlinear
+governor         582     273
+recheck 2        583     259
+recheck 3        573     264
+recheck 4        611     252
+shift 0.5        636     248
+shift 1.0        667     248
+shift 2.0        618     249
