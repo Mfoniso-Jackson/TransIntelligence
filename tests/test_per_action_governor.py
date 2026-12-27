@@ -5,7 +5,7 @@ import pytest
 from environments.transworld import LongLivedEnv
 from experiments.exp29_long_lived_self_model.run import PATTERNS, simulate
 from experiments.exp30_per_action_governor.run import per_action
-from transintelligence.meta_intelligence import AdaptiveModelGovernor, PerActionConfig, PerActionGovernor
+from transintelligence.meta_intelligence import AdaptiveModelGovernor, PerActionConfig, PerActionGovernor, SelfModel
 from transintelligence.prediction import Transition
 from transintelligence.world_models import FunctionalForm
 
@@ -106,3 +106,22 @@ def test_it_beats_the_present_governor_when_changes_are_frequent():
     ours = simulate("per_action", "any_one", "linear", 1000, 3000, make=per_action())
     theirs = simulate("governor", "any_one", "linear", 1000, 3000)
     assert ours["regret"] < 0.6 * theirs["regret"]
+
+
+def test_a_refitted_model_gets_a_new_id():
+    governor = PerActionGovernor()
+    seen = {}
+    for start in range(0, 200):
+        run(governor, BEFORE, start, 1, only="a")
+        p = governor.predict(1.0, "a")
+        if p is not None:
+            assert seen.setdefault(p.model_id, p.mean) == p.mean
+
+
+def test_the_self_model_does_not_mix_errors_from_different_fits():
+    governor, cached = trained(), SelfModel(2.0)
+    for start in range(300, 420):  # assessed after every outcome, so that sums are carried forward
+        run(governor, AFTER, start, 1)
+        now = cached.assess(governor)
+        assert now == SelfModel(2.0).assess(governor)
+    assert governor.revised

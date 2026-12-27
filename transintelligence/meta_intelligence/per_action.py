@@ -76,9 +76,15 @@ class _ActionModel:
     kept: list[Transition] = field(default_factory=list)       # older data, shifted to the present
     fresh: list[_Outcome] = field(default_factory=list)        # since the last change, by time
     start: int = 0
-    version: int = 0
+    version: int = 0           # revisions
+    fits: int = 0
     uses_kept: bool = False
     outdated: bool = False     # known to be wrong, but nothing better can be fitted yet
+
+    def model_id(self, action: Hashable) -> str:
+        """New at every fit, so that a prediction can be traced to the
+        coefficients behind it."""
+        return f"{action}/{self.version}.{self.fits}"
 
 
 class PerActionGovernor:
@@ -108,7 +114,7 @@ class PerActionGovernor:
         own = self._actions.get(action)
         if own is None or own.model is None:
             return None
-        return own.model.predict_distribution(state, action, f"{action}/{own.version}")
+        return own.model.predict_distribution(state, action, own.model_id(action))
 
     def observe(self, transition: Transition) -> ModelUpdate:
         own = self._actions.setdefault(transition.action, _ActionModel())
@@ -128,7 +134,7 @@ class PerActionGovernor:
         n = len(own.fresh)
         if own.model is None or n < 60 or n % 10 == 0:
             self._refit(transition.action, own)
-        return ModelUpdate(RevisionAction.UPDATE.value, f"{transition.action}/{own.version}")
+        return ModelUpdate(RevisionAction.UPDATE.value, own.model_id(transition.action))
 
     def answer_sources(self) -> dict[Hashable, AnswerSource]:
         """An action not found changed since the latest change elsewhere
@@ -187,7 +193,7 @@ class PerActionGovernor:
         own.start, own.version, own.outdated = onset, own.version + 1, True
         self._last_change = max(self._last_change, onset)
         self._refit(latest.action, own)
-        return ModelUpdate(RevisionAction.SWITCH.value, f"{latest.action}/{own.version}",
+        return ModelUpdate(RevisionAction.SWITCH.value, own.model_id(latest.action),
                            f"{latest.action!r} {kind} at {onset}", changed=True)
 
     def _refit(self, action: Hashable, own: _ActionModel) -> None:
@@ -202,3 +208,4 @@ class PerActionGovernor:
                 for o in own.fresh:
                     o.error = o.transition.next_state - model.predict(o.transition.state, action)
             own.model, own.outdated = model, False
+            own.fits += 1
