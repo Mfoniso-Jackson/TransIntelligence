@@ -55,7 +55,7 @@ class GovernorConfig:
     require_evidence: bool = True    # False: promote on any lead after the minimum evaluations
     suspend_mean_z2: float | None = 25.0  # None: never suspend
     suspend_alpha: float | None = 0.05   # also require errors that lean one way per action; None: size alone suffices
-    local_alpha: float | None = None  # keep pre-change data of actions not shown to differ at this level; None: discard all
+    local_alpha: float | None = 0.01  # keep pre-change data of actions not shown to differ at this level; None: discard all
 
 
 @dataclass
@@ -211,7 +211,7 @@ class AdaptiveModelGovernor:
         if record is None:
             return None
         self.registry.promote(record.id, now, "refit", supersede=True)
-        self._regime_of[record.id] = (_reference(self._training_data(self._intervals)).intervals, self._older)
+        self._regime_of[record.id] = (_own_intervals(data, self._older), self._older)
         previously, self._on_older = self._on_older, self._answered_by_older(data)
         return GovernanceDecision(now, RevisionAction.UPDATE, record.id, diagnosis, reason="refit on in-regime data",
                                   overturned=frozenset(previously - self._on_older))
@@ -320,7 +320,7 @@ class AdaptiveModelGovernor:
             self.registry.rollback(now, "recalled for a returning regime", to=best.record.id)
         else:
             self._intervals, self._older = [(start, None)], challenge.older
-            self._regime_of[best.record.id] = (_reference(self._training_data(self._intervals)).intervals, self._older)
+            self._regime_of[best.record.id] = (_own_intervals(best.data, self._older), self._older)
             self.registry.promote(best.record.id, now, "challenger outpredicted the incumbent")
         self._on_older = self._answered_by_older(best.data)  # empty data if recalled
         self._residuals, self._predictions = [], []
@@ -450,6 +450,12 @@ def _reference(data: Sequence[Transition]) -> DataReference:
         else:
             intervals.append((t.time, t.time))
     return DataReference(tuple(intervals), len(data))
+
+
+def _own_intervals(data: Sequence[Transition], older: Older) -> tuple[tuple[int, int], ...]:
+    """When the part of `data` that was not pooled from `older` was logged."""
+    pooled = {id(t) for ts in older.values() for t in ts}
+    return _reference([t for t in data if id(t) not in pooled]).intervals
 
 
 def action_counts(governor: AdaptiveModelGovernor) -> dict[str, int]:

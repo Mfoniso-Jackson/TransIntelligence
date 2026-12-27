@@ -1,0 +1,291 @@
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                              local                     whole            A_never_adapts      C_cusum_recalibrated
+stationary                       0.7 [1, 1]                0.7 [1, 1]                0.7 [1, 1]             54.6 [1, 117]
+noise_burst                   22.7 [11, 36]             23.2 [11, 37]                1.0 [1, 1]          499.7 [425, 581]
+abrupt_mild                 107.1 [64, 156]          227.2 [159, 303]             29.8 [29, 31]          186.7 [159, 221]
+gradual_mild                114.8 [84, 154]          348.7 [254, 451]             27.7 [26, 29]          319.6 [273, 372]
+abrupt_severe              460.4 [421, 503]          484.3 [444, 529]      9616.2 [8961, 10354]          726.2 [654, 797]
+gradual_severe             710.0 [570, 877]        1131.7 [903, 1393]      9916.9 [9260, 10543]       1574.8 [1395, 1817]
+recurring                1062.4 [898, 1245]       1325.5 [1047, 1639]    13921.8 [13490, 14326]       2292.1 [2101, 2532]
+high_noise               1011.2 [890, 1138]        1114.7 [957, 1309]       8948.8 [8329, 9583]          882.5 [811, 956]
+sparse_feedback         2995.3 [2790, 3231]       2997.5 [2805, 3209]    12543.3 [11913, 13143]    12543.3 [11913, 13143]
+one_large                  259.6 [207, 335]          389.8 [301, 520]       2066.1 [2007, 2127]          476.5 [411, 547]
+one_small                     37.8 [30, 47]          163.5 [118, 211]          125.1 [115, 136]          440.9 [375, 522]
+one_recurring              649.5 [509, 804]         938.9 [674, 1259]       1822.9 [1776, 1872]       1351.9 [1281, 1422]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                              local                     whole            A_never_adapts      C_cusum_recalibrated
+stationary                      7.7 [4, 12]               8.9 [5, 14]               7.1 [4, 11]              20.3 [6, 39]
+noise_burst                    10.7 [7, 15]              11.9 [7, 17]               7.9 [4, 12]          207.6 [182, 235]
+abrupt_mild                   82.0 [70, 96]             79.1 [69, 91]             80.9 [75, 89]             64.8 [60, 70]
+gradual_mild                  62.9 [54, 72]             65.8 [55, 79]             60.3 [55, 67]             76.0 [69, 83]
+abrupt_severe              206.4 [182, 235]          220.3 [191, 254]       1502.9 [1420, 1595]          198.9 [181, 220]
+gradual_severe             291.3 [254, 328]          348.0 [301, 400]       1299.8 [1214, 1389]          362.5 [316, 410]
+recurring                  417.5 [332, 522]          400.5 [314, 506]       2775.1 [2653, 2900]          538.1 [515, 566]
+high_noise                 574.3 [534, 617]          546.0 [512, 577]       1654.0 [1556, 1760]          416.6 [368, 469]
+sparse_feedback         1168.1 [1073, 1265]       1126.8 [1049, 1209]       3078.5 [2955, 3209]       3094.2 [2967, 3227]
+one_large                  146.9 [125, 175]          197.2 [161, 239]          369.2 [344, 393]          159.8 [142, 180]
+one_small                     41.1 [37, 46]            93.6 [77, 113]          232.4 [216, 246]          157.1 [138, 179]
+one_recurring              162.6 [147, 179]          214.8 [189, 244]          321.5 [288, 356]          440.5 [413, 466]
+
+=== local minus each other condition, regret (negative favours local) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+whole                   linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+whole                   linear      noise_burst             -0.5  [-1.4, 0.0]           1.0000  inconclusive
+whole                   linear      abrupt_mild           -120.1  [-197.4, -43.5]       0.1326  inconclusive
+whole                   linear      gradual_mild          -233.9  [-329.1, -142.3]      0.0014  better
+whole                   linear      abrupt_severe          -23.9  [-50.3, -0.9]         1.0000  inconclusive
+whole                   linear      gradual_severe        -421.8  [-709.2, -146.4]      0.1993  inconclusive
+whole                   linear      recurring             -263.1  [-555.9, 14.0]        1.0000  inconclusive
+whole                   linear      high_noise            -103.5  [-256.4, 33.4]        1.0000  inconclusive
+whole                   linear      sparse_feedback         -2.2  [-145.2, 130.3]       1.0000  inconclusive
+whole                   linear      one_large             -130.2  [-256.6, -30.9]       0.2046  inconclusive
+whole                   linear      one_small             -125.7  [-174.8, -79.9]       0.0014  better
+whole                   linear      one_recurring         -289.5  [-616.6, -15.5]       1.0000  inconclusive
+whole                   nonlinear   stationary              -1.2  [-3.3, -0.0]          1.0000  inconclusive
+whole                   nonlinear   noise_burst             -1.2  [-3.4, -0.0]          1.0000  inconclusive
+whole                   nonlinear   abrupt_mild              2.9  [-10.0, 17.0]         1.0000  inconclusive
+whole                   nonlinear   gradual_mild            -2.9  [-10.5, 4.1]          1.0000  inconclusive
+whole                   nonlinear   abrupt_severe          -13.9  [-36.9, 6.6]          1.0000  inconclusive
+whole                   nonlinear   gradual_severe         -56.6  [-117.7, 0.7]         1.0000  inconclusive
+whole                   nonlinear   recurring               17.0  [-90.9, 122.8]        1.0000  inconclusive
+whole                   nonlinear   high_noise              28.4  [-11.0, 72.8]         1.0000  inconclusive
+whole                   nonlinear   sparse_feedback         41.3  [10.5, 83.4]          0.4140  inconclusive
+whole                   nonlinear   one_large              -50.2  [-86.5, -22.1]        0.0014  better
+whole                   nonlinear   one_small              -52.5  [-72.8, -36.1]        0.0014  better
+whole                   nonlinear   one_recurring          -52.1  [-80.5, -28.0]        0.0094  better
+A_never_adapts          linear      stationary               0.1  [0.0, 0.1]            0.7971  inconclusive
+A_never_adapts          linear      noise_burst             21.7  [10.0, 34.7]          0.0546  inconclusive
+A_never_adapts          linear      abrupt_mild             77.2  [34.1, 126.3]         0.0015  WORSE
+A_never_adapts          linear      gradual_mild            87.0  [56.0, 126.2]         0.0014  WORSE
+A_never_adapts          linear      abrupt_severe        -9155.7  [-9889.8, -8491.2]    0.0014  better
+A_never_adapts          linear      gradual_severe       -9206.9  [-9883.3, -8505.9]    0.0014  better
+A_never_adapts          linear      recurring           -12859.4  [-13285.6, -12413.6]  0.0014  better
+A_never_adapts          linear      high_noise           -7937.6  [-8558.3, -7325.5]    0.0014  better
+A_never_adapts          linear      sparse_feedback      -9548.0  [-10081.6, -8981.1]   0.0014  better
+A_never_adapts          linear      one_large            -1806.5  [-1878.6, -1725.0]    0.0014  better
+A_never_adapts          linear      one_small              -87.3  [-101.6, -72.1]       0.0014  better
+A_never_adapts          linear      one_recurring        -1173.4  [-1341.2, -997.9]     0.0014  better
+A_never_adapts          nonlinear   stationary               0.6  [0.1, 1.3]            1.0000  inconclusive
+A_never_adapts          nonlinear   noise_burst              2.7  [0.6, 5.4]            0.4531  inconclusive
+A_never_adapts          nonlinear   abrupt_mild              1.1  [-10.7, 14.3]         1.0000  inconclusive
+A_never_adapts          nonlinear   gradual_mild             2.6  [-2.9, 9.0]           1.0000  inconclusive
+A_never_adapts          nonlinear   abrupt_severe        -1296.6  [-1399.6, -1199.8]    0.0014  better
+A_never_adapts          nonlinear   gradual_severe       -1008.4  [-1100.9, -915.5]     0.0014  better
+A_never_adapts          nonlinear   recurring            -2357.6  [-2546.0, -2164.5]    0.0014  better
+A_never_adapts          nonlinear   high_noise           -1079.7  [-1184.1, -979.3]     0.0014  better
+A_never_adapts          nonlinear   sparse_feedback      -1910.3  [-2061.6, -1764.2]    0.0014  better
+A_never_adapts          nonlinear   one_large             -222.3  [-254.8, -188.0]      0.0014  better
+A_never_adapts          nonlinear   one_small             -191.3  [-205.9, -174.2]      0.0014  better
+A_never_adapts          nonlinear   one_recurring         -158.9  [-199.1, -120.7]      0.0014  better
+C_cusum_recalibrated    linear      stationary             -53.9  [-116.6, 0.1]         1.0000  inconclusive
+C_cusum_recalibrated    linear      noise_burst           -477.0  [-558.8, -404.2]      0.0014  better
+C_cusum_recalibrated    linear      abrupt_mild            -79.6  [-140.9, -19.0]       0.4391  inconclusive
+C_cusum_recalibrated    linear      gradual_mild          -204.8  [-253.8, -148.7]      0.0014  better
+C_cusum_recalibrated    linear      abrupt_severe         -265.7  [-344.3, -188.7]      0.0014  better
+C_cusum_recalibrated    linear      gradual_severe        -864.8  [-1174.2, -597.9]     0.0014  better
+C_cusum_recalibrated    linear      recurring            -1229.7  [-1559.5, -953.1]     0.0014  better
+C_cusum_recalibrated    linear      high_noise             128.7  [-17.2, 279.6]        1.0000  inconclusive
+C_cusum_recalibrated    linear      sparse_feedback      -9548.0  [-10081.6, -8981.1]   0.0014  better
+C_cusum_recalibrated    linear      one_large             -216.9  [-303.4, -125.6]      0.0044  better
+C_cusum_recalibrated    linear      one_small             -403.1  [-482.5, -338.6]      0.0014  better
+C_cusum_recalibrated    linear      one_recurring         -702.4  [-860.1, -533.8]      0.0014  better
+C_cusum_recalibrated    nonlinear   stationary             -12.6  [-28.8, 0.4]          1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   noise_burst           -196.9  [-223.8, -172.1]      0.0014  better
+C_cusum_recalibrated    nonlinear   abrupt_mild             17.2  [4.9, 31.0]           0.4391  inconclusive
+C_cusum_recalibrated    nonlinear   gradual_mild           -13.1  [-21.7, -4.5]         0.2029  inconclusive
+C_cusum_recalibrated    nonlinear   abrupt_severe            7.5  [-26.2, 43.9]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   gradual_severe         -71.1  [-134.5, -8.6]        1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   recurring             -120.6  [-220.0, -4.6]        1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   high_noise             157.7  [103.7, 217.5]        0.0014  WORSE
+C_cusum_recalibrated    nonlinear   sparse_feedback      -1926.1  [-2076.1, -1771.6]    0.0014  better
+C_cusum_recalibrated    nonlinear   one_large              -12.8  [-42.2, 22.3]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   one_small             -116.0  [-135.3, -98.6]       0.0014  better
+C_cusum_recalibrated    nonlinear   one_recurring         -277.9  [-310.4, -245.0]      0.0014  better
+
+=== H3: is local within 10% of whole when all actions change substantially? ===
+linear     abrupt_severe    difference   -4.9%   upper limit   -0.2%   within
+linear     gradual_severe   difference  -37.3%   upper limit  -12.9%   within
+linear     recurring        difference  -19.8%   upper limit    1.1%   within
+linear     high_noise       difference   -9.3%   upper limit    3.0%   within
+linear     sparse_feedback  difference   -0.1%   upper limit    4.3%   within
+nonlinear  abrupt_severe    difference   -6.3%   upper limit    3.0%   within
+nonlinear  gradual_severe   difference  -16.3%   upper limit    0.2%   within
+nonlinear  recurring        difference    4.2%   upper limit   30.7%   NOT SHOWN
+nonlinear  high_noise       difference    5.2%   upper limit   13.3%   NOT SHOWN
+nonlinear  sparse_feedback  difference    3.7%   upper limit    7.4%   within
+
+=== H4: regret plus price per revision, mean over all scenarios, local_priced minus each other ===
+main    100  linear     local                    786 vs    807       -22 [-51, 10]        p=1.0000
+main    100  linear     whole                    786 vs    941      -155 [-212, -103]     p=0.0008
+main    100  linear     whole_priced_100         786 vs    948      -162 [-213, -108]     p=0.0008
+main    100  linear     A_never_adapts           786 vs   4918     -4133 [-4298, -3965]   p=0.0008
+main    100  linear     C_cusum_recalibrated     786 vs   1913     -1127 [-1217, -1041]   p=0.0008
+main    100  nonlinear  local                    377 vs    416       -39 [-56, -26]       p=0.0008
+main    100  nonlinear  whole                    377 vs    415       -38 [-55, -21]       p=0.0013
+main    100  nonlinear  whole_priced_100         377 vs    390       -13 [-31, 5]         p=1.0000
+main    100  nonlinear  A_never_adapts           377 vs    949      -572 [-608, -538]     p=0.0008
+main    100  nonlinear  C_cusum_recalibrated     377 vs    607      -229 [-256, -201]     p=0.0008
+main    500  linear     local                   1303 vs   1560      -257 [-310, -207]     p=0.0008
+main    500  linear     whole                   1303 vs   1655      -352 [-456, -255]     p=0.0008
+main    500  linear     whole_priced_500        1303 vs   1600      -297 [-383, -214]     p=0.0008
+main    500  linear     A_never_adapts          1303 vs   4918     -3615 [-3806, -3428]   p=0.0008
+main    500  linear     C_cusum_recalibrated    1303 vs   2447     -1144 [-1277, -1028]   p=0.0008
+main    500  nonlinear  local                    725 vs   1023      -297 [-363, -242]     p=0.0008
+main    500  nonlinear  whole                    725 vs    972      -247 [-300, -199]     p=0.0008
+main    500  nonlinear  whole_priced_500         725 vs    720         5 [-9, 20]         p=1.0000
+main    500  nonlinear  A_never_adapts           725 vs    949      -224 [-275, -167]     p=0.0008
+main    500  nonlinear  C_cusum_recalibrated     725 vs   1121      -396 [-443, -346]     p=0.0008
+strict  100  linear     local                    954 vs   1010       -57 [-88, -23]       p=0.0165
+strict  100  linear     whole                    954 vs   1148      -194 [-257, -136]     p=0.0008
+strict  100  linear     whole_priced_100         954 vs   1125      -171 [-226, -113]     p=0.0008
+strict  100  linear     A_never_adapts           954 vs   4918     -3965 [-4133, -3797]   p=0.0008
+strict  100  linear     C_cusum_recalibrated     954 vs   1913      -959 [-1053, -868]    p=0.0008
+strict  100  nonlinear  local                    521 vs    615       -95 [-128, -70]      p=0.0008
+strict  100  nonlinear  whole                    521 vs    544       -23 [-60, 7]         p=1.0000
+strict  100  nonlinear  whole_priced_100         521 vs    509        11 [-24, 41]        p=1.0000
+strict  100  nonlinear  A_never_adapts           521 vs    949      -429 [-470, -385]     p=0.0008
+strict  100  nonlinear  C_cusum_recalibrated     521 vs    607       -86 [-117, -49]      p=0.0008
+strict  500  linear     local                   2045 vs   2575      -530 [-617, -444]     p=0.0008
+strict  500  linear     whole                   2045 vs   2693      -648 [-782, -520]     p=0.0008
+strict  500  linear     whole_priced_500        2045 vs   2436      -392 [-507, -276]     p=0.0008
+strict  500  linear     A_never_adapts          2045 vs   4918     -2874 [-3079, -2677]   p=0.0008
+strict  500  linear     C_cusum_recalibrated    2045 vs   2447      -402 [-560, -271]     p=0.0008
+strict  500  nonlinear  local                   1221 vs   2018      -797 [-960, -671]     p=0.0008
+strict  500  nonlinear  whole                   1221 vs   1615      -394 [-568, -261]     p=0.0008
+strict  500  nonlinear  whole_priced_500        1221 vs   1195        26 [-109, 123]      p=1.0000
+strict  500  nonlinear  A_never_adapts          1221 vs    949       272 [183, 395]       p=0.0008
+strict  500  nonlinear  C_cusum_recalibrated    1221 vs   1121       100 [19, 215]        p=0.1243
+
+=== replacements + refits that overturned an action, per run ===
+linear     stationary       local 0.0+0.0  whole 0.0+0.0  local_priced_100 0.0+0.0  whole_priced_100 0.0+0.0  local_priced_500 0.0+0.0  whole_priced_500 0.0+0.0
+linear     noise_burst      local 0.0+0.0  whole 0.0+0.1  local_priced_100 0.0+0.0  whole_priced_100 0.0+0.1  local_priced_500 0.0+0.0  whole_priced_500 0.0+0.1
+linear     abrupt_mild      local 1.3+2.9  whole 1.6+2.7  local_priced_100 1.1+2.8  whole_priced_100 1.5+2.7  local_priced_500 1.2+2.4  whole_priced_500 1.4+2.4
+linear     gradual_mild     local 2.8+3.4  whole 2.7+3.4  local_priced_100 1.3+1.8  whole_priced_100 2.6+2.0  local_priced_500 0.7+0.8  whole_priced_500 2.5+1.8
+linear     abrupt_severe    local 1.1+1.9  whole 1.0+1.6  local_priced_100 1.1+1.9  whole_priced_100 1.0+1.6  local_priced_500 1.1+1.9  whole_priced_500 1.0+1.6
+linear     gradual_severe   local 5.8+7.7  whole 4.1+6.4  local_priced_100 3.3+5.2  whole_priced_100 3.5+4.4  local_priced_500 2.7+4.3  whole_priced_500 3.3+3.9
+linear     recurring        local 3.5+2.3  whole 3.6+1.7  local_priced_100 3.4+2.4  whole_priced_100 3.5+1.6  local_priced_500 3.0+2.3  whole_priced_500 3.2+1.6
+linear     high_noise       local 1.5+3.1  whole 1.5+2.3  local_priced_100 1.5+3.2  whole_priced_100 1.5+2.3  local_priced_500 1.4+3.2  whole_priced_500 1.4+2.3
+linear     sparse_feedback  local 1.0+2.1  whole 1.1+1.6  local_priced_100 1.0+2.1  whole_priced_100 1.1+1.6  local_priced_500 1.0+2.1  whole_priced_500 1.0+1.5
+linear     one_large        local 1.1+0.4  whole 1.1+1.8  local_priced_100 1.1+0.4  whole_priced_100 1.1+1.8  local_priced_500 1.0+0.4  whole_priced_500 1.1+1.8
+linear     one_small        local 1.1+0.3  whole 1.4+1.4  local_priced_100 1.0+0.3  whole_priced_100 1.4+1.4  local_priced_500 0.7+0.2  whole_priced_500 1.3+1.2
+linear     one_recurring    local 3.2+0.2  whole 3.2+1.9  local_priced_100 3.0+0.2  whole_priced_100 2.9+1.8  local_priced_500 2.8+0.2  whole_priced_500 2.8+1.8
+nonlinear  stationary       local 0.2+0.2  whole 0.1+0.2  local_priced_100 0.0+0.1  whole_priced_100 0.1+0.2  local_priced_500 0.0+0.1  whole_priced_500 0.0+0.2
+nonlinear  noise_burst      local 0.2+0.2  whole 0.1+0.2  local_priced_100 0.0+0.1  whole_priced_100 0.1+0.2  local_priced_500 0.0+0.0  whole_priced_500 0.0+0.2
+nonlinear  abrupt_mild      local 1.5+3.7  whole 1.3+1.6  local_priced_100 1.0+2.9  whole_priced_100 1.1+1.2  local_priced_500 0.1+0.3  whole_priced_500 0.1+0.2
+nonlinear  gradual_mild     local 1.4+3.2  whole 1.3+0.7  local_priced_100 0.3+0.6  whole_priced_100 0.4+0.3  local_priced_500 0.0+0.2  whole_priced_500 0.0+0.2
+nonlinear  abrupt_severe    local 1.4+2.1  whole 1.3+1.7  local_priced_100 1.3+1.9  whole_priced_100 1.2+1.6  local_priced_500 1.2+1.6  whole_priced_500 1.1+1.6
+nonlinear  gradual_severe   local 2.9+5.5  whole 2.3+2.3  local_priced_100 1.9+3.5  whole_priced_100 2.0+2.0  local_priced_500 1.1+1.8  whole_priced_500 1.2+0.9
+nonlinear  recurring        local 4.0+2.0  whole 3.8+1.8  local_priced_100 3.4+1.6  whole_priced_100 3.3+1.7  local_priced_500 3.1+1.7  whole_priced_500 3.1+1.5
+nonlinear  high_noise       local 1.3+3.5  whole 1.1+1.6  local_priced_100 1.2+3.3  whole_priced_100 1.1+1.6  local_priced_500 1.1+3.3  whole_priced_500 1.1+1.6
+nonlinear  sparse_feedback  local 1.0+1.9  whole 1.0+1.5  local_priced_100 1.0+2.0  whole_priced_100 1.0+1.5  local_priced_500 1.0+1.9  whole_priced_500 1.0+1.5
+nonlinear  one_large        local 1.1+0.7  whole 1.2+0.7  local_priced_100 1.0+0.5  whole_priced_100 1.1+0.7  local_priced_500 0.9+0.5  whole_priced_500 0.9+0.5
+nonlinear  one_small        local 1.3+0.4  whole 1.4+2.3  local_priced_100 1.0+0.4  whole_priced_100 1.3+2.4  local_priced_500 0.9+0.3  whole_priced_500 1.0+2.1
+nonlinear  one_recurring    local 1.8+0.4  whole 1.7+0.9  local_priced_100 1.6+0.4  whole_priced_100 1.6+1.0  local_priced_500 1.1+0.2  whole_priced_500 1.1+0.9
+
+=== linear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       local                                0.987              0.042              0.013              0.033              0.033                nan                nan                nan              0.000          67810.833
+stationary       whole                                0.987              0.042              0.013              0.000              0.000                nan                nan                nan              0.000          59757.033
+stationary       A_never_adapts                       0.988              0.041              0.012              0.000              0.000                nan                nan                nan              0.000          64800.000
+stationary       C_cusum_recalibrated                 0.984              0.043              0.012              0.100              0.100                nan                nan                nan             53.918          62275.367
+noise_burst      local                                0.983              0.048              0.077              0.033              0.033                nan                nan                nan             21.743          67630.967
+noise_burst      whole                                0.982              0.055              0.079              0.033              0.033                nan                nan                nan             19.629          57624.400
+noise_burst      A_never_adapts                       0.985              0.048              0.097              0.000              0.000                nan                nan                nan              0.000          64800.000
+noise_burst      C_cusum_recalibrated                 0.934              0.393              0.128              1.300              1.300                nan                nan                nan            440.711          31964.367
+abrupt_mild      local                                0.949              0.253              0.019              0.033              1.300             10.667             29.667            102.867              0.000          40968.400
+abrupt_mild      whole                                0.931              0.422              0.019              0.000              1.567             10.667             32.333            144.033              0.000          39254.900
+abrupt_mild      A_never_adapts                       0.890              0.519              0.120              0.000              0.000                nan                nan             50.767              0.000          64800.000
+abrupt_mild      C_cusum_recalibrated                 0.951              0.147              0.010              0.000              1.100             19.667             19.667            118.167            177.445          33957.567
+gradual_mild     local                                0.937              0.286              0.041              0.033              2.800            150.000            194.000             50.000              0.000          38474.400
+gradual_mild     whole                                0.912              0.523              0.043              0.000              2.700            150.000            191.333             50.000              0.000          41317.800
+gradual_mild     A_never_adapts                       0.902              0.478              0.194              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_mild     C_cusum_recalibrated                 0.931              0.176              0.032              0.000              1.167            225.000            225.000             52.600            312.909          31923.267
+abrupt_severe    local                                0.951              0.469              0.023              0.033              1.133              9.000             34.000            108.433            185.100          40319.500
+abrupt_severe    whole                                0.951              0.482              0.024              0.000              1.033              9.000             38.000            102.700            221.918          36171.600
+abrupt_severe    A_never_adapts                       0.561              1.516              0.054              0.000              0.000                nan                nan            954.000              0.000          64800.000
+abrupt_severe    C_cusum_recalibrated                 0.949              0.404              0.012              0.000              1.067             19.000             19.000            108.300            348.752          34608.000
+gradual_severe   local                                0.811              0.448              0.090              0.033              5.767             62.333             85.000             50.000              0.000          37267.500
+gradual_severe   whole                                0.781              0.660              0.085              0.000              4.133             62.333             89.000             50.000              2.476          50446.033
+gradual_severe   A_never_adapts                       0.528              1.524              0.275              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_severe   C_cusum_recalibrated                 0.790              0.363              0.076              0.000              1.933             95.667             95.667             52.500            493.530          25129.667
+recurring        local                                0.925              0.684              0.030              0.033              3.500              9.000             35.333            126.700            202.015          37407.900
+recurring        whole                                0.916              0.745              0.031              0.000              3.633              9.000             40.000            122.267            248.982          35544.900
+recurring        A_never_adapts                       0.418              1.792              0.175              0.000              0.000                nan                nan            400.000              0.000          64800.000
+recurring        C_cusum_recalibrated                 0.862              0.731              0.030              0.000              3.000             19.000             19.000            109.300            973.149          18044.933
+high_noise       local                                0.840              0.652              0.017              0.033              1.533             10.667             29.667            208.400              0.000          44265.367
+high_noise       whole                                0.851              0.713              0.019              0.000              1.500             10.667             32.333            203.300              0.000          39731.933
+high_noise       A_never_adapts                       0.564              1.491              0.041              0.000              0.000                nan                nan            950.800              0.000          64800.000
+high_noise       C_cusum_recalibrated                 0.895              0.479              0.010              0.000              1.100             19.667             19.667            147.667            396.016          33963.400
+sparse_feedback  local                                0.771              0.965              0.061              0.000              1.033             21.867            130.833            310.600           1675.450           2955.400
+sparse_feedback  whole                                0.798              0.999              0.064              0.000              1.100             21.867            142.200            267.700           1770.714           2517.367
+sparse_feedback  A_never_adapts                       0.387              1.633              0.101              0.000              0.000                nan                nan            991.133           1076.833           3953.333
+sparse_feedback  C_cusum_recalibrated                 0.387              1.633              0.101              0.000              0.000                nan                nan            991.133           1076.833           3953.333
+one_large        local                                0.977              0.320              0.021              0.033              1.133              9.000             28.000             84.267             58.955          58119.967
+one_large        whole                                0.963              0.404              0.020              0.000              1.067              9.000             37.333            112.867            105.260          34931.100
+one_large        A_never_adapts                       0.916              0.864              0.127              0.000              0.000                nan                nan            409.267              0.000          64800.000
+one_large        C_cusum_recalibrated                 0.959              0.284              0.009              0.000              1.100             19.000             19.000            109.833            311.837          34296.067
+one_small        local                                0.982              0.159              0.012              0.033              1.067             29.333             73.667            100.433              0.000          65768.533
+one_small        whole                                0.964              0.294              0.014              0.000              1.433             29.333             76.333            169.833              0.000          37489.867
+one_small        A_never_adapts                       0.957              0.262              0.050              0.000              0.000                nan                nan            210.833              0.000          64800.000
+one_small        C_cusum_recalibrated                 0.958              0.118              0.009              0.000              1.167             43.000             43.000            122.100            426.909          33016.167
+one_recurring    local                                0.950              0.484              0.028              0.033              3.233              9.000             33.333             90.133             72.654          45856.767
+one_recurring    whole                                0.936              0.569              0.030              0.000              3.233              9.000             40.379            118.000            113.861          33318.000
+one_recurring    A_never_adapts                       0.840              0.734              0.180              0.000              0.000                nan                nan            294.633              0.000          64800.000
+one_recurring    C_cusum_recalibrated                 0.900              0.466              0.017              0.000              3.000             19.000             19.000            111.233            909.941          17863.233
+
+=== nonlinear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       local                                0.949              0.059              0.012              0.167              0.167                nan                nan                nan              0.986          67343.233
+stationary       whole                                0.948              0.062              0.012              0.133              0.133                nan                nan                nan              0.986          60036.400
+stationary       A_never_adapts                       0.951              0.056              0.011              0.000              0.000                nan                nan                nan              0.986          64800.000
+stationary       C_cusum_recalibrated                 0.948              0.058              0.011              0.100              0.100                nan                nan                nan             14.388          62459.767
+noise_burst      local                                0.940              0.065              0.077              0.167              0.167                nan                nan                nan              3.280          67502.433
+noise_burst      whole                                0.939              0.068              0.077              0.133              0.133                nan                nan                nan              3.280          58769.733
+noise_burst      A_never_adapts                       0.942              0.063              0.098              0.000              0.000                nan                nan                nan              0.986          64800.000
+noise_burst      C_cusum_recalibrated                 0.819              0.672              0.132              1.167              1.167                nan                nan                nan            139.515          34084.400
+abrupt_mild      local                                0.734              0.206              0.017              0.167              1.533             23.667             61.333            120.933              0.986          47304.067
+abrupt_mild      whole                                0.728              0.202              0.016              0.133              1.267             24.667             66.333            110.200              0.986          39796.033
+abrupt_mild      A_never_adapts                       0.590              0.302              0.046              0.000              0.000                nan                nan             97.367              0.986          64800.000
+abrupt_mild      C_cusum_recalibrated                 0.881              0.146              0.011              0.000              1.067             41.000             41.000            130.000             49.573          33873.867
+gradual_mild     local                                0.760              0.196              0.032              0.167              1.433            235.333            334.333             50.000              0.986          57339.133
+gradual_mild     whole                                0.769              0.198              0.026              0.133              1.333            232.667            340.000             50.000              0.986          46290.033
+gradual_mild     A_never_adapts                       0.692              0.279              0.078              0.000              0.000                nan                nan             50.000              0.986          64800.000
+gradual_mild     C_cusum_recalibrated                 0.834              0.162              0.025              0.000              1.000            377.000            377.000             50.000             53.272          35209.967
+abrupt_severe    local                                0.891              0.448              0.021              0.167              1.433              9.000             39.333            145.067             68.385          38057.767
+abrupt_severe    whole                                0.887              0.534              0.023              0.133              1.300              9.000             42.000            150.933             73.318          33610.100
+abrupt_severe    A_never_adapts                       0.525              0.859              0.016              0.000              0.000                nan                nan            912.833              0.986          64800.000
+abrupt_severe    C_cusum_recalibrated                 0.900              0.275              0.009              0.000              1.133             19.000             19.000            112.600            122.654          33797.733
+gradual_severe   local                                0.681              0.370              0.056              0.167              2.900             92.667            149.333             50.000              1.290          50271.433
+gradual_severe   whole                                0.660              0.416              0.045              0.133              2.267             92.667            140.000             50.000              1.290          53122.933
+gradual_severe   A_never_adapts                       0.495              0.804              0.122              0.000              0.000                nan                nan             50.000              0.986          64800.000
+gradual_severe   C_cusum_recalibrated                 0.708              0.362              0.034              0.000              1.633            147.000            147.000             50.000            115.023          28261.500
+recurring        local                                0.838              0.617              0.031              0.167              4.033              9.333             43.333            156.067             83.071          38460.367
+recurring        whole                                0.837              0.709              0.029              0.100              3.800              9.333             43.333            152.300             79.524          33758.733
+recurring        A_never_adapts                       0.355              1.122              0.085              0.000              0.000                nan                nan            399.200              0.986          64800.000
+recurring        C_cusum_recalibrated                 0.817              0.599              0.025              0.000              3.033             19.000             19.000            111.500            308.097          17874.567
+high_noise       local                                0.627              0.533              0.018              0.067              1.333             23.333             59.333            374.833              0.986          40322.933
+high_noise       whole                                0.633              0.534              0.015              0.033              1.100             26.000             64.333            337.533              0.986          33598.667
+high_noise       A_never_adapts                       0.443              0.883              0.017              0.000              0.000                nan                nan            844.533              0.986          64800.000
+high_noise       C_cusum_recalibrated                 0.705              0.516              0.012              0.000              1.067             49.000             49.000            194.633            146.075          33963.067
+sparse_feedback  local                                0.684              0.928              0.068              0.000              1.033             29.100            171.833            373.867            681.734           2770.300
+sparse_feedback  whole                                0.689              0.916              0.069              0.000              1.033             29.100            173.467            347.500            685.082           2485.267
+sparse_feedback  A_never_adapts                       0.301              1.124              0.074              0.000              0.000                nan                nan           1000.000            449.759           3953.333
+sparse_feedback  C_cusum_recalibrated                 0.302              1.125              0.077              0.000              0.133            785.750            785.750            994.967            500.882           3853.333
+one_large        local                                0.938              0.306              0.021              0.167              1.133             18.000            168.310            119.700             18.590          68302.300
+one_large        whole                                0.922              0.346              0.024              0.133              1.233             18.000            195.552            137.100             18.590          35678.233
+one_large        A_never_adapts                       0.922              0.454              0.113              0.000              0.000                nan                nan            222.900              0.986          64800.000
+one_large        C_cusum_recalibrated                 0.920              0.206              0.008              0.000              1.067             24.333             24.333            119.433            132.554          34249.400
+one_small        local                                0.951              0.172              0.014              0.167              1.267             15.667             44.000             86.333              4.625          62378.667
+one_small        whole                                0.927              0.250              0.015              0.133              1.433             16.000             53.000            110.500              4.625          39669.400
+one_small        A_never_adapts                       0.882              0.367              0.075              0.000              0.000                nan                nan            350.667              0.986          64800.000
+one_small        C_cusum_recalibrated                 0.924              0.193              0.009              0.000              1.100             25.667             25.667            117.467            133.251          34017.933
+one_recurring    local                                0.928              0.373              0.021              0.167              1.767             21.759            120.034            127.300             13.177          63260.433
+one_recurring    whole                                0.910              0.363              0.039              0.100              1.667             24.000            125.296            136.333             15.845          37455.233
+one_recurring    A_never_adapts                       0.912              0.420              0.141              0.000              0.000                nan                nan            194.100              0.986          64800.000
+one_recurring    C_cusum_recalibrated                 0.850              0.342              0.016              0.000              2.933             29.000             29.000            115.667            349.062          18591.433
+
+real	4m3.966s
+user	16m1.997s
+sys	0m0.143s

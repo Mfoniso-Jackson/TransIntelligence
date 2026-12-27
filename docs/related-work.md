@@ -729,6 +729,9 @@ baselines. Phase 9 still has none.)
   Developments: Some Personal Views. Statistical Theory: The Prequential
   Approach*, JRSS A 147(2), 1984, for judging models by successive
   forecasts.
+- **Testing whether two data sets share one regression.** Chow, *Tests of
+  Equality Between Sets of Coefficients in Two Linear Regressions*,
+  Econometrica 28(3), 1960. Used per action in experiment 27.
 - **Value of information.** Howard, *Information Value Theory*, IEEE
   Trans. Systems Science and Cybernetics 2(1), 1966.
 - **Multiple comparisons.** Holm, *A Simple Sequentially Rejective

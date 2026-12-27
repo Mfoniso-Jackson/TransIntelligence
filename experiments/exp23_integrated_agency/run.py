@@ -149,7 +149,7 @@ def build(condition: str, world: IntegratedWorld, seed: int) -> tuple[AdaptiveAg
 
     agent = AdaptiveAgent(
         actions=tuple(NUDGES), encoder=encode, score_fn=lambda x: -x * x,
-        models=AdaptiveModelGovernor(config=GovernorConfig(suspend_alpha=None)) if governance else RefittingModelManager(),
+        models=AdaptiveModelGovernor(config=GovernorConfig(suspend_alpha=None, local_alpha=None)) if governance else RefittingModelManager(),
         executor=GuardedExecutor(world.act, ActionValidator(frozenset(NUDGES))),
         reasoners=(inference,) if structure == "inferred" else (),
         recall=recall_window if structure == "inferred" else None,

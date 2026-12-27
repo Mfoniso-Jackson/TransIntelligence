@@ -6,7 +6,7 @@ linear     gradual_mild            whole:   296; 2.9  local 0.05:   128; 3.4  lo
 linear     abrupt_severe           whole:   441; 1.0  local 0.05:   429; 1.0  local 0.01:   436; 1.0 local 0.001:   425; 1.0
 linear     gradual_severe          whole:   731; 5.1  local 0.05:   384; 6.0  local 0.01:   559; 6.2 local 0.001:   673; 6.2
 linear     recurring               whole:  1259; 3.0  local 0.05:   999; 3.0  local 0.01:   999; 3.0 local 0.001:  1335; 3.2
-linear     high_noise              whole:   884; 1.1  local 0.05:   882; 1.0  local 0.01:  1000; 1.5 local 0.001:  1073; 1.9
+linear     high_noise              whole:   884; 1.1  local 0.05:   882; 1.0  local 0.01:  1005; 1.6 local 0.001:  1073; 1.9
 linear     sparse_feedback         whole:  2919; 1.0  local 0.05:  2846; 1.0  local 0.01:  2759; 1.0 local 0.001:  2806; 1.0
 linear     one_large               whole:   313; 1.0  local 0.05:   256; 1.0  local 0.01:   256; 1.0 local 0.001:   255; 1.0
 linear     one_small               whole:   186; 1.0  local 0.05:    66; 1.0  local 0.01:    59; 1.0 local 0.001:    51; 1.0

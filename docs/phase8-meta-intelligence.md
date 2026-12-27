@@ -1,7 +1,8 @@
 # Phase 8: meta-intelligence
 
 Status: **implemented** (`transintelligence/meta_intelligence/`). Tests:
-`tests/test_meta_intelligence.py`. How well it works is a separate
+`tests/test_meta_intelligence.py`,
+`tests/test_local_and_priced_revision.py`. How well it works is a separate
 question, answered in [adaptive-model-governance.md](adaptive-model-governance.md).
 
 "Meta-intelligence" here means one operational thing: keeping records
@@ -105,6 +106,18 @@ in which the incumbent keeps serving. See
 
 `RevisionAction`: retain, update, train_challenger, switch, rollback,
 suspend, request_evidence.
+
+Two parts decide how much to revise, and whether it is worth it
+(experiment 27):
+
+- `local_revision.py`: `still_valid` finds the actions whose newer data
+  does not contradict the older, so both can be used. On by default;
+  `GovernorConfig(local_alpha=None)` relearns every action.
+- `revision_value.py`: `RevisionValue` holds the price of a replacement,
+  how outcomes are valued and how long the agent will act. Optional.
+
+A decision's `overturned` lists the actions a refit stopped answering
+from data before the change.
 
 ## Investigation: `investigation.py`
 

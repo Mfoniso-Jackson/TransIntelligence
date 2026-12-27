@@ -76,7 +76,7 @@ def simulate(family: str, setting: float, scenario: str, environment: str, price
     investigator = FAMILIES[family][1](setting, price, seed)
     # Probes are scarce, so the governor reviews sooner and on fewer of them.
     models = AdaptiveModelGovernor([ModelSpec.of(form_for(gamma))],
-                                   GovernorConfig(review_interval=5, min_challenge_evaluations=5, suspend_alpha=None),
+                                   GovernorConfig(review_interval=5, min_challenge_evaluations=5, suspend_alpha=None, local_alpha=None),
                                    ModelDiagnostics(min_observations=10, recent=5, calibration_windows=(10, 20, 60)))
     # The same tracker watches every policy's probes, to score information alike.
     meter = UncertaintyInvestigator(math.inf, HAZARD, SHIFT_SIGMA)

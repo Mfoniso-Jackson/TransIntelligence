@@ -5,17 +5,19 @@
 
 **Short answer: partly.** In the synthetic environments tested, governed
 models are far more stable than the alternatives and recover old regimes
-cheaply. They are not reliably better than a simple reset whose detector
-is well calibrated, and under mild change they are worse than doing
-nothing.
+cheaply. The current version beat a simple reset with a well-calibrated
+detector in 13 of 24 settings and lost in 1 (experiment 27). Under mild
+linear change it is still worse than doing nothing.
 
 Mechanism: `transintelligence/meta_intelligence/controller.py`.
 Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.md),
 [22](../experiments/exp22_active_model_investigation/RESULTS.md),
-[23](../experiments/exp23_integrated_agency/RESULTS.md) [24](../experiments/exp24_noise_aware_suspension/RESULTS.md),
-[25](../experiments/exp25_learning_to_investigate/RESULTS.md) and
-[26](../experiments/exp26_local_and_costly_revision/RESULTS.md). Experiments
-21, 22, 23 and 25 used the governor's earlier suspension rule.
+[23](../experiments/exp23_integrated_agency/RESULTS.md), [24](../experiments/exp24_noise_aware_suspension/RESULTS.md),
+[25](../experiments/exp25_learning_to_investigate/RESULTS.md),
+[26](../experiments/exp26_local_and_costly_revision/RESULTS.md) and
+[27](../experiments/exp27_local_and_priced_revision/RESULTS.md). Experiments
+21, 22, 23 and 25 used the governor's earlier suspension rule, and all
+before 27 replaced the whole model at once.
 
 ## The mechanism
 
@@ -54,6 +56,11 @@ Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.
    `alpha`, however often one looks. The conditions hold only
    approximately, so measured false-revision rates are what to rely on.
 
+4. **Only what changed is relearned.** At each fit, an action's older data
+   is kept unless its newer data contradicts it.
+5. **A price can be set.** Given a `RevisionValue`, the governor replaces
+   a model only if that should repay its cost in the time left.
+
 The parts are established theory. The combination is this project's
 synthesis, close to existing multiple-model reinforcement learning and
 concept-drift work (`docs/related-work.md` section 7a). No part is
@@ -75,6 +82,10 @@ Further results:
 - **Self-monitoring needs a good representation.** Structure inference
   and governance showed no detectable benefit alone but a large one
   together (interaction -6041, p = .004; experiment 23).
+- **Revise only what changed.** This cut mean regret by 25 to 77% when
+  one action changed (significant in 4 of 6 settings) and was never
+  significantly worse. Telling the governor the price of a revision saved
+  most when the price was high (experiment 27).
 - **Not forgetting pays most when little has changed.** With one action
   changed, the governor had lower mean regret than the calibrated reset in
   all six settings, significantly in three (experiment 26).
@@ -107,7 +118,10 @@ This rests on one family of synthetic environments.
   fixed in experiment 24: regret there fell by 73 to 94%.)
 - Replacement takes about twice as long as with a calibrated reset.
 - The evidence test does not lower regret when revisions are free.
-- The controller replaces the whole model even if one action changed.
+- Under high noise in the nonlinear environment it loses to the
+  calibrated reset, and under mild linear change to not adapting
+  (experiment 27).
+- Refits that overturn old knowledge are not weighed against the price.
 - Investigation still costs a little when nothing changes, and no policy
   tested can know in advance that it will not.
 

@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty-six experiments in
+A standalone summary of what the first twenty-seven experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty-six `RESULTS.md` files and the
+who wants the result without reading twenty-seven `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1057,6 +1057,17 @@ for itself in the nonlinear environment once revisions cost something;
 in the linear one that is inconclusive.
 
 → [experiments/exp26_local_and_costly_revision/RESULTS.md](../experiments/exp26_local_and_costly_revision/RESULTS.md)
+
+## Experiment 27 — Should a governor revise only what changed, and only at a fair price?
+
+**Yes to the first, and to the second when the price is high.** Keeping
+the data of unchanged actions cut mean regret by 25 to 77% when one action
+changed (significant in 4 of 6 settings) and was never significantly
+worse. Knowing the price lowered total cost in 3 of 4 cases. The governor
+still loses to never adapting under mild linear change, and to a
+calibrated reset under high nonlinear noise.
+
+→ [experiments/exp27_local_and_priced_revision/RESULTS.md](../experiments/exp27_local_and_priced_revision/RESULTS.md)
 
 ## What isn't tested yet
 

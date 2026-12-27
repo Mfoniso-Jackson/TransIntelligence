@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All twenty-six experiments below have now run. For a standalone summary of
+All twenty-seven experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or twenty-six separate `RESULTS.md` files — see
+incremental updates or twenty-seven separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1605,6 +1605,15 @@ shrink toward zero as that noise shrinks toward zero?
   H2 supported in the nonlinear environment only. Full numbers in
   [RESULTS.md](../experiments/exp26_local_and_costly_revision/RESULTS.md).
 
+## 7x. Experiment 27 — Local and priced revision (Phase 8)
+
+- **Hypotheses:** revising per action has lower regret (H1) when one
+  action changes and (H2) under mild change, (H3) costs under 10% when all
+  change; (H4) knowing the price of a revision lowers total cost.
+- **Status: run.** H1 significant in 4 of 6 settings, H2 in 1 of 4, H3
+  shown in 8 of 10, H4 in 3 of 4. Full numbers in
+  [RESULTS.md](../experiments/exp27_local_and_priced_revision/RESULTS.md).
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1840,7 +1849,7 @@ shrink toward zero as that noise shrinks toward zero?
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-26~~ — **done**, see §7r-7w. Phases 7 and 8 built and
+22. ~~Experiments 21-27~~ — **done**, see §7r-7x. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1878,7 +1887,7 @@ shrink toward zero as that noise shrinks toward zero?
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All twenty-six experiments are now done** (§5-7w). If this program is
+- **All twenty-seven experiments are now done** (§5-7x). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

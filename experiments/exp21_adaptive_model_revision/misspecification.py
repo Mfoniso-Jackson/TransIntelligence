@@ -24,12 +24,12 @@ LINEAR, QUADRATIC = FunctionalForm.LINEAR, FunctionalForm.SIGNED_QUADRATIC
 
 
 def governor_with_both() -> AdaptiveModelGovernor:
-    return AdaptiveModelGovernor([ModelSpec.of(LINEAR), ModelSpec.of(QUADRATIC)], GovernorConfig(suspend_alpha=None))
+    return AdaptiveModelGovernor([ModelSpec.of(LINEAR), ModelSpec.of(QUADRATIC)], GovernorConfig(suspend_alpha=None, local_alpha=None))
 
 
 CONDITIONS = {
     "linear_cumulative": lambda form, schedule: RefittingModelManager(LINEAR),
-    "linear_governor": lambda form, schedule: AdaptiveModelGovernor([ModelSpec.of(LINEAR)], GovernorConfig(suspend_alpha=None)),
+    "linear_governor": lambda form, schedule: AdaptiveModelGovernor([ModelSpec.of(LINEAR)], GovernorConfig(suspend_alpha=None, local_alpha=None)),
     "form_seeking_governor": lambda form, schedule: governor_with_both(),
     "right_form_from_start": lambda form, schedule: RefittingModelManager(QUADRATIC),
 }
