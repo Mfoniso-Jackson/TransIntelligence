@@ -155,3 +155,11 @@ changes.
 - Value a sequence of probes jointly, across actions that change together.
 - Settings where only one action changes, which should favour choosing
   *what* to probe over probing everything.
+
+---
+
+**Later addendum (nothing above was changed).**
+[Experiment 25](../exp25_learning_to_investigate/RESULTS.md) built a
+policy that pays far less when nothing changes. It also tested the
+suggestion above that a wrongly assumed size of change was to blame, and
+found no support for it.

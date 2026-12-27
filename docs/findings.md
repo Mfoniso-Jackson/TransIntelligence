@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty-four experiments in
+A standalone summary of what the first twenty-six experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty-four `RESULTS.md` files and the
+who wants the result without reading twenty-six `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1037,10 +1037,31 @@ run, higher than experiment 21 found.
 
 → [experiments/exp24_noise_aware_suspension/RESULTS.md](../experiments/exp24_noise_aware_suspension/RESULTS.md)
 
+## Experiment 25 — Can an agent learn not to overpay for watching its world?
+
+**Yes, but not for the expected reason.** The new policy pays 50 to 68%
+less when nothing changes and copes when a single action changes, where
+the old one failed. Learning how often and how much the world changes,
+which motivated it, made no measurable difference. One joint belief about
+which actions changed did. Its mean loss was the lowest of all policies,
+though not significantly below the uncertainty-triggered one.
+
+→ [experiments/exp25_learning_to_investigate/RESULTS.md](../experiments/exp25_learning_to_investigate/RESULTS.md)
+
+## Experiment 26 — What if only one action changes, or revising costs something?
+
+**Keeping old knowledge pays when most of it is still true.** With one
+action changed the governor had lower mean regret than a calibrated reset
+in six settings of six, significantly in three. Its evidence test pays
+for itself in the nonlinear environment once revisions cost something;
+in the linear one that is inconclusive.
+
+→ [experiments/exp26_local_and_costly_revision/RESULTS.md](../experiments/exp26_local_and_costly_revision/RESULTS.md)
+
 ## What isn't tested yet
 
-- Governance when only one action's effect changes, when a wrong switch
-  is expensive, or outside one family of synthetic environments. Whether
+- Governance when some but not all actions change, or outside one family
+  of synthetic environments. Whether
   investigation reduces unnecessary model updates (RQ4).
 
 - A learned-embedding baseline that matches prior art's actual mechanism

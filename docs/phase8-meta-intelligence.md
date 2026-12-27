@@ -121,8 +121,9 @@ supply expected value and cost.
 | `PeriodicInvestigator` | on a schedule |
 | `UncertaintyInvestigator` | the least certain action, past a threshold |
 | `ValueOfInformationInvestigator` | when the expected improvement in later decisions exceeds the price (Howard 1966) |
+| `LearningInvestigator` (`learned_change.py`) | the same, with one joint belief about which actions changed. **Preferred** (experiment 25). It also learns the rate and size of change, which showed no measurable benefit |
 
-The last two share one belief: per action, the probability that its
+The uncertainty and value-of-information policies share one belief: per action, the probability that its
 effect has changed since the model learned it. The doubt is cleared once
 a new model has learned the action.
 

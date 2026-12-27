@@ -12,9 +12,10 @@ nothing.
 Mechanism: `transintelligence/meta_intelligence/controller.py`.
 Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.md),
 [22](../experiments/exp22_active_model_investigation/RESULTS.md),
-[23](../experiments/exp23_integrated_agency/RESULTS.md) and
-[24](../experiments/exp24_noise_aware_suspension/RESULTS.md). Experiments
-21 to 23 used the governor's earlier suspension rule.
+[23](../experiments/exp23_integrated_agency/RESULTS.md) [24](../experiments/exp24_noise_aware_suspension/RESULTS.md),
+[25](../experiments/exp25_learning_to_investigate/RESULTS.md) and
+[26](../experiments/exp26_local_and_costly_revision/RESULTS.md). Experiments
+21, 22, 23 and 25 used the governor's earlier suspension rule.
 
 ## The mechanism
 
@@ -69,11 +70,21 @@ claimed as new.
 | RQ5. Do versions and rollback preserve knowledge? | **Yes, when regimes recur.** Removing recall raises regret by 493 (p = .021) and 280 (p = .001) | Exp 21, ablation |
 | RQ6. Does it carry across linear and nonlinear environments? | **Not fully.** False-revision control and recall do. The advantage over a calibrated reset does not | Exp 21 |
 
-Two further results:
+Further results:
 
 - **Self-monitoring needs a good representation.** Structure inference
   and governance showed no detectable benefit alone but a large one
   together (interaction -6041, p = .004; experiment 23).
+- **Not forgetting pays most when little has changed.** With one action
+  changed, the governor had lower mean regret than the calibrated reset in
+  all six settings, significantly in three (experiment 26).
+- **The evidence test is insurance.** It pays once revisions cost
+  something in the nonlinear environment (p = .0002), and inconclusively
+  in the linear one (experiment 26).
+- **Related doubts need one joint belief.** A single belief about which
+  actions changed made investigation 50 to 68% cheaper in a world that
+  does not change. Learning the rate and size of change added nothing
+  measurable (experiment 25).
 - **Calibrate detectors on settled errors.** Experiment 19's missed
   detections came from setting CUSUM's threshold on the errors of the
   first, barely determined fits (follow-up to experiment 21).
@@ -95,9 +106,10 @@ This rests on one family of synthetic environments.
   reacts later when feedback is sparse. (Its harm in noise bursts was
   fixed in experiment 24: regret there fell by 73 to 94%.)
 - Replacement takes about twice as long as with a calibrated reset.
-- The evidence test cut false revisions but did not lower regret.
-- The controller assumes that all actions change together.
-- The value-of-information policy overpays when little is changing.
+- The evidence test does not lower regret when revisions are free.
+- The controller replaces the whole model even if one action changed.
+- Investigation still costs a little when nothing changes, and no policy
+  tested can know in advance that it will not.
 
 ## Next
 

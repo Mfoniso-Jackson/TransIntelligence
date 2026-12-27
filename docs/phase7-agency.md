@@ -56,7 +56,7 @@ All are protocols in `agents/interfaces.py` unless noted.
 | `Perceiver` | observations to `State` | `LatestValuePerceiver` |
 | `ReasoningComponent` | wraps any reasoner; `applicable()` decides whether it runs | `DriverInference` (experiment 23) |
 | `ModelManager` | owns the dynamics model: `predict`, `known_actions`, `reliable`, `observe` | `RefittingModelManager`, `AdaptiveModelGovernor` |
-| `Investigator` | may replace the chosen action by a `Probe`; told of outcomes and of model changes (`revised`) | four, see Phase 8 |
+| `Investigator` | may replace the chosen action by a `Probe`; told of outcomes and of model changes (`revised`) | five, see Phase 8 |
 | `ActionConstraint` (`actions.py`) | vetoes a request with a reason | `PredicateConstraint` |
 | `ActionValidator` (`actions.py`) | permitted actions plus constraints | - |
 | `GuardedExecutor` (`actions.py`) | the only path to the outside | - |
