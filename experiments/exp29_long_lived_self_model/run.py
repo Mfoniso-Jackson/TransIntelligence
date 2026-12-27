@@ -136,8 +136,8 @@ CONDITIONS = (*INVESTIGATORS, "told_changes")
 
 
 def simulate(condition: str, pattern: str, environment: str, seed: int, n_trials: int = N_TRIALS,
-             tilts: bool = False, make=None) -> dict[str, float]:
-    """`tilts` and `make`, a model manager given a functional form, are for experiment 30."""
+             tilts: float = 0.0, make=None) -> dict[str, float]:
+    """`tilts` and `make`, a model manager given a functional form, are for experiments 30 and 31."""
     gamma = GAMMAS[environment]
     env, form = LongLivedEnv(PATTERNS[pattern], n_trials, seed, gamma, tilts=tilts), form_for(gamma)
     told = condition == "told_changes"
