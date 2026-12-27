@@ -145,4 +145,5 @@ a new model has learned the action.
 - Automatic response to violated assumptions. `check_assumptions` reports
   them. The governor acts on diagnoses, not on that report.
 - Value estimates for investigations other than probing.
-- Any model of the system's own reasoning (Phase 9).
+- Any model of the system's own reasoning. Phase 9's first test covers
+  only its answers ([phase9-self-model.md](phase9-self-model.md)).

@@ -150,3 +150,10 @@ from the second run.
 - Weigh overturning refits against the price too.
 - Say how much a model's own detection delay and false-alarm rate matter:
   the entry question for Phase 9.
+
+---
+
+**Later addendum (nothing above was changed).**
+[Experiment 28](../exp28_self_model/RESULTS.md) found that the loss under
+high noise comes mostly from answers left unchecked after the switch, not
+from adapting late as suggested above.

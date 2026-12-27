@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty-seven experiments in
+A standalone summary of what the first twenty-eight experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty-seven `RESULTS.md` files and the
+who wants the result without reading twenty-eight `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1068,6 +1068,18 @@ still loses to never adapting under mild linear change, and to a
 calibrated reset under high nonlinear noise.
 
 → [experiments/exp27_local_and_priced_revision/RESULTS.md](../experiments/exp27_local_and_priced_revision/RESULTS.md)
+
+## Experiment 28 — Does an agent that models the limits of its own answers choose better?
+
+**In one environment of two, and not where it was meant to.** Knowing
+which answers were unchecked since a change beat a fixed schedule of
+retries in the nonlinear environment (p = .02) but not in the linear one.
+The three failures it targeted were not significantly reduced, so by the
+rule fixed in advance it was not adopted. The first idea for this phase,
+knowing one's own detection delay and false-alarm rate, could not have
+fixed them by choosing thresholds.
+
+→ [experiments/exp28_self_model/RESULTS.md](../experiments/exp28_self_model/RESULTS.md)
 
 ## What isn't tested yet
 

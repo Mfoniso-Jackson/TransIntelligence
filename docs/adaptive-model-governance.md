@@ -14,8 +14,9 @@ Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.
 [22](../experiments/exp22_active_model_investigation/RESULTS.md),
 [23](../experiments/exp23_integrated_agency/RESULTS.md), [24](../experiments/exp24_noise_aware_suspension/RESULTS.md),
 [25](../experiments/exp25_learning_to_investigate/RESULTS.md),
-[26](../experiments/exp26_local_and_costly_revision/RESULTS.md) and
-[27](../experiments/exp27_local_and_priced_revision/RESULTS.md). Experiments
+[26](../experiments/exp26_local_and_costly_revision/RESULTS.md),
+[27](../experiments/exp27_local_and_priced_revision/RESULTS.md) and
+[28](../experiments/exp28_self_model/RESULTS.md). Experiments
 21, 22, 23 and 25 used the governor's earlier suspension rule, and all
 before 27 replaced the whole model at once.
 
@@ -127,10 +128,10 @@ This rests on one family of synthetic environments.
 
 ## Next
 
-Phase 9 (recursive self-modelling) is **not started**. Its entry
-condition is a stated behavioural difference that a self-model should
-make. One candidate from these results: could an agent that models its
-own detection delay and false-alarm rate choose better between resetting,
-challenging and waiting? Phase 10 (transfer across domains) is **not
+Phase 9 has had **one narrow test**, and its self-model was not adopted
+([phase9-self-model.md](phase9-self-model.md)). The test corrected an
+earlier reading of the failures above: the governor is not mainly late
+under high noise. After switching it goes on trusting answers it has not
+checked since the change. Phase 10 (transfer across domains) is **not
 tested**. Carrying over between linear and nonlinear versions of one
 environment is not evidence for it.

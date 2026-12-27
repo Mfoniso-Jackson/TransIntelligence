@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Twenty-seven falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
+A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Twenty-eight falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
 
 Three pre-Phase-4 loose ends from this milestone are now closed too: `ObservationStore`/`ObservationQuery` (`transintelligence/core/observations/`) gained list-valued entity/property filters, `max_confidence`, `limit`, and two aggregation helpers (`latest_per_entity`, `group_by_entity`); `ReferenceFrame` gained a `validate()` method (structural sanity checks -- non-empty name/domain, non-inverted `time_window` -- returned as a tuple of issue strings, the same non-raising, traceable-output convention `VerificationResult`/`CalibrationResult` already use, not an exception); and `examples/growth_demo.py`/`examples/property_demo.py` were added alongside the existing finance/knowledge demos, exercising the `domains/growth/` and `domains/property/` adapters that already existed but had no runnable example.
 
@@ -40,7 +40,7 @@ Phase 8 (meta-intelligence) is implemented: beliefs, assumption checks, separate
 
 After Phase 8, in order of expected value:
 
-1. Phase 9 (strange loops): **not started**. It first needs a stated behavioural difference that a self-model should make; one candidate is in adaptive-model-governance.md. The remaining failures fit it: the governor adapts too readily under mild linear change and too late under high noise (experiment 27).
+1. Phase 9 (strange loops): **one narrow test run, not adopted** (experiment 28, [phase9-self-model.md](phase9-self-model.md)). Going further needs an agent that lives through many changes, so that a self-model can be learned from its own record.
 2. Done: suspension that mistook noise for change (experiment 24), investigation that overpaid when nothing changed (experiment 25), tests of single-action changes and priced revisions (experiment 26), and revising only what changed, at a known price (experiment 27).
 4. Phase 10 (cross-domain transfer): **not tested**. The kernel is domain-neutral by construction, which is not evidence of transfer.
 
