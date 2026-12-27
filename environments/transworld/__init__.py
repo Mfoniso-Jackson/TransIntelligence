@@ -7,6 +7,7 @@ from .delayed_regime_shift_env import DelayedRegimeShiftControlEnv
 from .nonlinear_regime_shift_env import NonlinearRegimeShiftControlEnv
 from .integrated_world import IntegratedWorld, SOURCES
 from .scheduled_regime_env import RegimeSchedule, ScheduledRegimeEnv
+from .long_lived_env import LongLivedEnv
 
 __all__ = [
     "FrameSwitchEnv", "StepInfo", "true_conclusion",
@@ -16,6 +17,6 @@ __all__ = [
     "NonlinearControlEnv",
     "DelayedRegimeShiftControlEnv",
     "NonlinearRegimeShiftControlEnv",
-    "RegimeSchedule", "ScheduledRegimeEnv",
+    "RegimeSchedule", "ScheduledRegimeEnv", "LongLivedEnv",
     "IntegratedWorld", "SOURCES",
 ]
