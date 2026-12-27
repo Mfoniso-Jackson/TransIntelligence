@@ -24,6 +24,7 @@ class RegimeSchedule:
     scale: Callable[[int], float]
     change_points: tuple[int, ...] = ()        # first trial of each new regime (or of a drift)
     noise_multiplier: Callable[[int], float] = lambda trial: 1.0
+    affected: frozenset[str] | None = None     # actions the schedule applies to; None: all of them
 
 
 class ScheduledRegimeEnv:
@@ -38,7 +39,9 @@ class ScheduledRegimeEnv:
         self.feedback = [feedback.random() < feedback_probability for _ in range(n_trials)]
 
     def expected_next(self, trial: int, state: float, action: str) -> float:
-        return state + self.schedule.scale(trial) * NUDGES[action] - self.gamma * state * abs(state)
+        affected = self.schedule.affected is None or action in self.schedule.affected
+        scale = self.schedule.scale(trial) if affected else 1.0
+        return state + scale * NUDGES[action] - self.gamma * state * abs(state)
 
     def outcome(self, trial: int, action: str) -> float:
         return self.expected_next(trial, self.states[trial], action) + self.noise[trial]
