@@ -67,3 +67,7 @@ First, a governor that detects and revises each action separately, since
 the present one misses or is late for many changes when they are frequent.
 If that closes most of the gap to a learner told what changed,
 experiment 29 should be repeated.
+
+That governor now exists and closes the gap
+([experiment 30](../experiments/exp30_per_action_governor/RESULTS.md)). The repeat has not
+been run.

@@ -119,6 +119,15 @@ Two parts decide how much to revise, and whether it is worth it
 A decision's `overturned` lists the actions a refit stopped answering
 from data before the change.
 
+## Per-action governor: `per_action.py`
+
+`PerActionGovernor` is another `ModelManager`. Each action has its own
+model, evidence and revisions, so several changes can be handled at once.
+It has much less regret than `AdaptiveModelGovernor` in the worlds tested
+(experiment 30), but takes one functional form as given and has no recall,
+pricing, suspension or registry. `revisions` is its audit trail. It is not
+the default; pass it to `AdaptiveAgent` as the model manager.
+
 ## Investigation: `investigation.py`
 
 `choose_investigation` is the general rule: take the option with the best

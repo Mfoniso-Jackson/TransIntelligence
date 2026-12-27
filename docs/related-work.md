@@ -732,6 +732,12 @@ baselines. Phase 9 still has none.)
 - **Testing whether two data sets share one regression.** Chow, *Tests of
   Equality Between Sets of Coefficients in Two Linear Regressions*,
   Econometrica 28(3), 1960. Used per action in experiment 27.
+- **Estimating a jump and its time by likelihood ratio.** Willsky, Jones,
+  *A Generalized Likelihood Ratio Approach to the Detection and Estimation
+  of Jumps in Linear Systems*, IEEE Trans. Automatic Control 21(1), 1976.
+  Experiment 30's per-action detector is a Bayesian relative of it. Its
+  allowance for outliers is the contaminated normal: Tukey, *A Survey of
+  Sampling from Contaminated Distributions*, 1960.
 - **Value of information.** Howard, *Information Value Theory*, IEEE
   Trans. Systems Science and Cybernetics 2(1), 1966.
 - **Multiple comparisons.** Holm, *A Simple Sequentially Rejective
