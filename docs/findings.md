@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty-eight experiments in
+A standalone summary of what the first thirty experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty-eight `RESULTS.md` files and the
+who wants the result without reading thirty `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1080,6 +1080,26 @@ knowing one's own detection delay and false-alarm rate, could not have
 fixed them by choosing thresholds.
 
 → [experiments/exp28_self_model/RESULTS.md](../experiments/exp28_self_model/RESULTS.md)
+
+## Experiment 29 — Can a long-lived agent learn a useful self-model from its own record?
+
+**No, and with this governor no self-model could.** Over about 40 changes,
+a learned self-model did no better than one with fixed assumptions or than
+a simple retry. Told every answer's exact error, the agent did worse. A
+learner told what had changed had 60 to 73% less regret. The limit is how
+slowly the governor notices and absorbs change.
+
+→ [experiments/exp29_long_lived_self_model/RESULTS.md](../experiments/exp29_long_lived_self_model/RESULTS.md)
+
+## Experiment 30 — Does revising each action separately remove the governor's main limit?
+
+**Yes, with one bet to watch.** Regret fell by 49% and 35% in the earlier
+scenarios and by 73% and 64% under frequent change, matching a learner told
+what changed. Part of that comes from assuming changes are constant moves.
+In linear worlds where they are not, the assumption costs 50% more regret
+than doing without it.
+
+→ [experiments/exp30_per_action_governor/RESULTS.md](../experiments/exp30_per_action_governor/RESULTS.md)
 
 ## What isn't tested yet
 

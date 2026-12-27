@@ -1,9 +1,11 @@
 # Phase 9: a first, narrow self-model
 
-Status: **one test run; not adopted.** The code is in
-`transintelligence/meta_intelligence/self_model.py`, is optional, and is
-off unless you use it. Tests: `tests/test_self_model.py`. Evidence:
-[experiment 28](../experiments/exp28_self_model/RESULTS.md).
+Status: **two tests run; not adopted.** The code is in
+`transintelligence/meta_intelligence/` (`self_model.py`,
+`self_record.py`), is optional, and is off unless you use it. Tests:
+`tests/test_self_model.py`, `tests/test_self_record.py`. Evidence:
+experiments [28](../experiments/exp28_self_model/RESULTS.md) and
+[29](../experiments/exp29_long_lived_self_model/RESULTS.md).
 
 "Self-model" means a record the agent keeps about its own answers and
 uses in decisions. It implies nothing about awareness or consciousness.
@@ -32,6 +34,7 @@ uses in decisions. It implies nothing about awareness or consciousness.
 | `AnswerSource`, `AdaptiveModelGovernor.answer_sources()` | Report where each answer comes from |
 | `SelfModel` | Turn that into `SelfAssessment`s |
 | `SelfModelInvestigator` | Retry when worth it. Fits `AdaptiveAgent`'s `investigator` slot |
+| `LearnedSelfModel`, `RecordKeepingInvestigator` | The same, with its assumptions revised from the record of which answers held or failed |
 | `RecheckInvestigator` | The rival without a self-model: retry everything a fixed number of times |
 
 Both investigators need a manager that reports its sources, so they work
@@ -48,12 +51,23 @@ with the governor and not with the plain learner.
 
 By the rule fixed in advance, that is not enough to adopt it.
 
+4. Learning the self-model from its own record, over about 40 changes, did
+   not help either (experiment 29).
+5. Even perfect knowledge of its answers' errors made the agent worse,
+   while a learner told what had changed had 60 to 73% less regret. The
+   limit is how fast the governor notices and absorbs change.
+
 The parts are established theory: value of information (Howard 1966) and
 Bayesian updating. Applying them to the provenance of an agent's own
 answers is this project's synthesis, not a claim of novelty.
 
 ## What would justify going further
 
-A self-model that is itself learned and revised, from the agent's record
-of being right or wrong. That needs runs with many changes, and should
-again be compared with a simple rule that has no self-model.
+First, a governor that detects and revises each action separately, since
+the present one misses or is late for many changes when they are frequent.
+If that closes most of the gap to a learner told what changed,
+experiment 29 should be repeated.
+
+That governor now exists and closes the gap
+([experiment 30](../experiments/exp30_per_action_governor/RESULTS.md)). The repeat has not
+been run.

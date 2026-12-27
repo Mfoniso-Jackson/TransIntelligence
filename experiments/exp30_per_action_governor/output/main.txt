@@ -1,0 +1,442 @@
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         per_action                  governor                  no_shift            A_never_adapts      C_cusum_recalibrated
+stationary                       0.8 [1, 1]                0.8 [1, 1]                0.8 [1, 1]                0.8 [1, 1]           138.4 [56, 240]
+noise_burst                   27.0 [12, 43]              10.4 [1, 22]             36.7 [10, 77]                1.1 [1, 1]          414.2 [360, 480]
+abrupt_mild                   29.1 [25, 33]             72.7 [56, 90]             37.8 [31, 46]             30.0 [29, 31]          192.8 [157, 239]
+gradual_mild                  15.5 [13, 19]           131.4 [95, 176]             21.8 [18, 26]             28.5 [28, 29]          348.0 [298, 406]
+abrupt_severe              237.9 [220, 257]          512.7 [407, 648]          330.2 [314, 346]       9411.7 [8824, 9968]         984.2 [719, 1404]
+gradual_severe             421.3 [287, 612]         835.6 [630, 1049]          426.8 [332, 529]      9560.2 [9029, 10094]       1655.4 [1499, 1815]
+recurring                  720.0 [686, 754]        1026.3 [875, 1205]         984.5 [910, 1095]    13631.3 [13200, 14047]       2294.6 [2074, 2629]
+high_noise                 369.1 [333, 407]        1200.0 [984, 1463]          670.2 [544, 829]       8981.1 [8383, 9594]        1022.3 [784, 1348]
+sparse_feedback         1820.9 [1648, 1981]       2978.4 [2801, 3151]       2275.1 [2103, 2447]    12856.3 [12262, 13431]    12856.3 [12262, 13431]
+one_large                     67.0 [63, 71]          280.2 [216, 387]             92.3 [88, 97]       2130.0 [2067, 2191]          511.7 [427, 614]
+one_small                     12.4 [12, 13]             60.6 [44, 82]             21.4 [18, 25]          123.8 [117, 132]          437.1 [374, 504]
+one_recurring              247.8 [234, 262]          633.3 [505, 773]          394.5 [348, 444]       1859.5 [1790, 1930]       1352.9 [1265, 1453]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         per_action                  governor                  no_shift            A_never_adapts      C_cusum_recalibrated
+stationary                      8.5 [3, 15]              14.0 [7, 23]               8.5 [3, 15]              13.3 [6, 22]             32.4 [15, 53]
+noise_burst                   19.6 [13, 28]             18.6 [11, 28]             23.6 [16, 32]              13.8 [7, 22]          215.0 [189, 244]
+abrupt_mild                   24.1 [17, 34]            90.2 [78, 104]             65.6 [58, 75]             85.4 [78, 95]            86.4 [69, 108]
+gradual_mild                  35.3 [27, 46]             77.3 [66, 90]             45.7 [38, 56]             66.3 [59, 76]            96.0 [79, 117]
+abrupt_severe              137.6 [132, 145]          234.3 [197, 277]          326.9 [307, 349]       1604.5 [1519, 1696]          221.3 [190, 261]
+gradual_severe               93.0 [83, 105]          258.4 [229, 292]          156.4 [143, 172]       1310.7 [1222, 1403]          398.9 [353, 451]
+recurring                  392.4 [384, 401]          376.4 [307, 451]          523.2 [501, 546]       2762.0 [2639, 2873]          616.5 [532, 759]
+high_noise                 328.3 [299, 361]          597.1 [557, 638]          624.1 [574, 683]       1731.2 [1620, 1851]          393.5 [351, 437]
+sparse_feedback            878.1 [825, 929]       1221.1 [1124, 1326]       1328.1 [1260, 1395]       2947.6 [2776, 3112]       2930.1 [2754, 3097]
+one_large                     52.6 [48, 58]          164.4 [137, 194]             87.9 [82, 96]          355.4 [339, 372]          167.3 [140, 200]
+one_small                     21.4 [13, 35]             73.7 [52, 98]             31.7 [23, 45]          272.2 [251, 301]          158.9 [138, 184]
+one_recurring              151.8 [147, 158]          159.9 [146, 177]          117.9 [108, 130]          303.8 [278, 331]          436.3 [402, 472]
+
+=== H1: mean regret over all scenarios, per_action minus each other ===
+linear     governor                 331 vs    645     -314 [-363, -268]  p=0.0002
+linear     no_shift                 331 vs    441     -110 [-130, -87]  p=0.0002
+linear     A_never_adapts           331 vs   4885    -4554 [-4685, -4400]  p=0.0002
+linear     C_cusum_recalibrated     331 vs   1851    -1520 [-1649, -1423]  p=0.0002
+nonlinear  governor                 179 vs    274      -95 [-111, -80]  p=0.0002
+nonlinear  no_shift                 179 vs    278     -100 [-107, -93]  p=0.0002
+nonlinear  A_never_adapts           179 vs    956     -777 [-810, -745]  p=0.0002
+nonlinear  C_cusum_recalibrated     179 vs    479     -301 [-326, -278]  p=0.0002
+
+=== H5: is per_action within 10% of the method that won there? ===
+linear     abrupt_mild   29 vs 30 (A_never_adapts): -2.8%, upper limit 12.2%   NOT SHOWN
+linear     gradual_mild  15 vs 29 (A_never_adapts): -45.8%, upper limit -36.4%   within
+nonlinear  high_noise    328 vs 393 (C_cusum_recalibrated): -16.6%, upper limit -4.9%   within
+
+=== per_action minus each other condition, regret (negative favours per_action) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+governor                linear      stationary              -0.1  [-0.2, 0.0]           1.0000  inconclusive
+governor                linear      noise_burst             16.6  [-0.6, 35.3]          1.0000  inconclusive
+governor                linear      abrupt_mild            -43.5  [-60.1, -27.7]        0.0019  better
+governor                linear      gradual_mild          -115.9  [-161.0, -78.8]       0.0019  better
+governor                linear      abrupt_severe         -274.7  [-399.8, -175.2]      0.0019  better
+governor                linear      gradual_severe        -414.3  [-701.1, -105.3]      0.1722  inconclusive
+governor                linear      recurring             -306.3  [-480.5, -149.8]      0.0019  better
+governor                linear      high_noise            -830.9  [-1087.0, -617.6]     0.0019  better
+governor                linear      sparse_feedback      -1157.6  [-1322.1, -991.7]     0.0019  better
+governor                linear      one_large             -213.1  [-317.8, -148.9]      0.0019  better
+governor                linear      one_small              -48.2  [-69.2, -31.6]        0.0019  better
+governor                linear      one_recurring         -385.5  [-526.3, -257.9]      0.0019  better
+governor                nonlinear   stationary              -5.5  [-10.7, -1.5]         0.0019  better
+governor                nonlinear   noise_burst              1.1  [-6.4, 8.3]           1.0000  inconclusive
+governor                nonlinear   abrupt_mild            -66.1  [-75.6, -57.2]        0.0019  better
+governor                nonlinear   gradual_mild           -42.0  [-52.6, -32.6]        0.0019  better
+governor                nonlinear   abrupt_severe          -96.7  [-139.3, -59.3]       0.0019  better
+governor                nonlinear   gradual_severe        -165.4  [-199.5, -134.1]      0.0019  better
+governor                nonlinear   recurring               16.0  [-60.9, 84.9]         1.0000  inconclusive
+governor                nonlinear   high_noise            -268.7  [-318.5, -219.0]      0.0019  better
+governor                nonlinear   sparse_feedback       -343.0  [-442.2, -252.9]      0.0019  better
+governor                nonlinear   one_large             -111.8  [-141.7, -85.7]       0.0019  better
+governor                nonlinear   one_small              -52.3  [-75.8, -31.4]        0.0019  better
+governor                nonlinear   one_recurring           -8.1  [-24.8, 5.9]          1.0000  inconclusive
+no_shift                linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_shift                linear      noise_burst             -9.7  [-40.7, 15.2]         1.0000  inconclusive
+no_shift                linear      abrupt_mild             -8.7  [-16.2, -2.8]         0.1027  inconclusive
+no_shift                linear      gradual_mild            -6.4  [-9.8, -2.7]          0.0334  better
+no_shift                linear      abrupt_severe          -92.3  [-112.6, -72.7]       0.0019  better
+no_shift                linear      gradual_severe          -5.5  [-174.3, 218.9]       1.0000  inconclusive
+no_shift                linear      recurring             -264.5  [-377.6, -187.6]      0.0019  better
+no_shift                linear      high_noise            -301.0  [-457.0, -179.0]      0.0019  better
+no_shift                linear      sparse_feedback       -454.3  [-642.5, -291.6]      0.0019  better
+no_shift                linear      one_large              -25.2  [-27.3, -23.3]        0.0019  better
+no_shift                linear      one_small               -9.0  [-12.1, -6.0]         0.0019  better
+no_shift                linear      one_recurring         -146.7  [-195.9, -101.4]      0.0019  better
+no_shift                nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_shift                nonlinear   noise_burst             -3.9  [-8.0, -0.2]          0.7531  inconclusive
+no_shift                nonlinear   abrupt_mild            -41.5  [-49.0, -34.1]        0.0019  better
+no_shift                nonlinear   gradual_mild           -10.4  [-14.6, -6.1]         0.0019  better
+no_shift                nonlinear   abrupt_severe         -189.3  [-212.5, -168.1]      0.0019  better
+no_shift                nonlinear   gradual_severe         -63.3  [-79.5, -47.4]        0.0019  better
+no_shift                nonlinear   recurring             -130.9  [-154.3, -107.8]      0.0019  better
+no_shift                nonlinear   high_noise            -295.7  [-337.6, -258.2]      0.0019  better
+no_shift                nonlinear   sparse_feedback       -449.9  [-506.1, -394.4]      0.0019  better
+no_shift                nonlinear   one_large              -35.3  [-39.1, -32.2]        0.0019  better
+no_shift                nonlinear   one_small              -10.4  [-12.6, -8.5]         0.0019  better
+no_shift                nonlinear   one_recurring           34.0  [21.5, 43.8]          0.0019  WORSE
+A_never_adapts          linear      stationary              -0.0  [-0.1, 0.0]           1.0000  inconclusive
+A_never_adapts          linear      noise_burst             26.0  [11.4, 42.3]          0.0021  WORSE
+A_never_adapts          linear      abrupt_mild             -0.8  [-5.2, 3.6]           1.0000  inconclusive
+A_never_adapts          linear      gradual_mild           -13.1  [-15.7, -10.4]        0.0019  better
+A_never_adapts          linear      abrupt_severe        -9173.8  [-9731.7, -8585.5]    0.0019  better
+A_never_adapts          linear      gradual_severe       -9138.9  [-9620.1, -8635.7]    0.0019  better
+A_never_adapts          linear      recurring           -12911.3  [-13319.5, -12482.1]  0.0019  better
+A_never_adapts          linear      high_noise           -8611.9  [-9205.1, -8011.4]    0.0019  better
+A_never_adapts          linear      sparse_feedback     -11035.4  [-11617.1, -10431.3]  0.0019  better
+A_never_adapts          linear      one_large            -2062.9  [-2124.1, -1999.0]    0.0019  better
+A_never_adapts          linear      one_small             -111.3  [-119.3, -104.6]      0.0019  better
+A_never_adapts          linear      one_recurring        -1611.7  [-1683.6, -1539.6]    0.0019  better
+A_never_adapts          nonlinear   stationary              -4.8  [-9.9, -1.0]          0.0334  better
+A_never_adapts          nonlinear   noise_burst              5.8  [0.1, 11.6]           0.7256  inconclusive
+A_never_adapts          nonlinear   abrupt_mild            -61.3  [-66.4, -56.4]        0.0019  better
+A_never_adapts          nonlinear   gradual_mild           -31.0  [-37.4, -25.1]        0.0019  better
+A_never_adapts          nonlinear   abrupt_severe        -1466.9  [-1555.7, -1382.3]    0.0019  better
+A_never_adapts          nonlinear   gradual_severe       -1217.7  [-1311.0, -1129.2]    0.0019  better
+A_never_adapts          nonlinear   recurring            -2369.6  [-2479.9, -2244.4]    0.0019  better
+A_never_adapts          nonlinear   high_noise           -1402.9  [-1511.4, -1298.3]    0.0019  better
+A_never_adapts          nonlinear   sparse_feedback      -2069.5  [-2231.0, -1909.4]    0.0019  better
+A_never_adapts          nonlinear   one_large             -302.7  [-319.5, -286.3]      0.0019  better
+A_never_adapts          nonlinear   one_small             -250.8  [-267.7, -236.5]      0.0019  better
+A_never_adapts          nonlinear   one_recurring         -151.9  [-177.9, -126.3]      0.0019  better
+C_cusum_recalibrated    linear      stationary            -137.7  [-238.9, -54.6]       0.0884  inconclusive
+C_cusum_recalibrated    linear      noise_burst           -387.2  [-453.8, -333.1]      0.0019  better
+C_cusum_recalibrated    linear      abrupt_mild           -163.7  [-212.2, -126.8]      0.0019  better
+C_cusum_recalibrated    linear      gradual_mild          -332.5  [-391.4, -282.7]      0.0019  better
+C_cusum_recalibrated    linear      abrupt_severe         -746.3  [-1173.4, -482.9]     0.0019  better
+C_cusum_recalibrated    linear      gradual_severe       -1234.1  [-1446.7, -982.7]     0.0019  better
+C_cusum_recalibrated    linear      recurring            -1574.6  [-1896.1, -1358.1]    0.0019  better
+C_cusum_recalibrated    linear      high_noise            -653.1  [-988.7, -418.8]      0.0019  better
+C_cusum_recalibrated    linear      sparse_feedback     -11035.4  [-11617.1, -10431.3]  0.0019  better
+C_cusum_recalibrated    linear      one_large             -444.7  [-547.6, -360.5]      0.0019  better
+C_cusum_recalibrated    linear      one_small             -424.6  [-491.3, -361.1]      0.0019  better
+C_cusum_recalibrated    linear      one_recurring        -1105.1  [-1201.2, -1016.4]    0.0019  better
+C_cusum_recalibrated    nonlinear   stationary             -23.9  [-42.9, -8.7]         0.0040  better
+C_cusum_recalibrated    nonlinear   noise_burst           -195.3  [-223.2, -167.9]      0.0019  better
+C_cusum_recalibrated    nonlinear   abrupt_mild            -62.3  [-82.0, -46.6]        0.0019  better
+C_cusum_recalibrated    nonlinear   gradual_mild           -60.7  [-79.3, -44.5]        0.0019  better
+C_cusum_recalibrated    nonlinear   abrupt_severe          -83.7  [-120.9, -53.3]       0.0019  better
+C_cusum_recalibrated    nonlinear   gradual_severe        -305.8  [-356.2, -255.1]      0.0019  better
+C_cusum_recalibrated    nonlinear   recurring             -224.1  [-365.1, -137.3]      0.0019  better
+C_cusum_recalibrated    nonlinear   high_noise             -65.2  [-109.4, -19.2]       0.1320  inconclusive
+C_cusum_recalibrated    nonlinear   sparse_feedback      -2051.9  [-2215.7, -1886.2]    0.0019  better
+C_cusum_recalibrated    nonlinear   one_large             -114.7  [-143.7, -88.8]       0.0019  better
+C_cusum_recalibrated    nonlinear   one_small             -137.5  [-163.2, -114.0]      0.0019  better
+C_cusum_recalibrated    nonlinear   one_recurring         -284.5  [-319.4, -250.5]      0.0019  better
+
+=== linear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       per_action                           0.986              0.039              0.009              0.000              0.000                nan                nan                nan              0.000          43114.733
+stationary       governor                             0.986              0.044              0.008              0.067              0.067                nan                nan                nan              0.000          68958.433
+stationary       no_shift                             0.986              0.039              0.009              0.000              0.000                nan                nan                nan              0.000          43114.733
+stationary       A_never_adapts                       0.986              0.041              0.007              0.000              0.000                nan                nan                nan              0.000          64800.000
+stationary       C_cusum_recalibrated                 0.977              0.047              0.007              0.333              0.333                nan                nan                nan            137.548          57375.933
+noise_burst      per_action                           0.980              0.079              0.012              1.167              1.167                nan                nan                nan              0.000          43325.367
+noise_burst      governor                             0.983              0.049              0.084              0.067              0.067                nan                nan                nan              9.370          67498.833
+noise_burst      no_shift                             0.977              0.079              0.011              1.200              1.200                nan                nan                nan              0.000          40411.067
+noise_burst      A_never_adapts                       0.984              0.047              0.103              0.000              0.000                nan                nan                nan              0.000          64800.000
+noise_burst      C_cusum_recalibrated                 0.937              0.385              0.138              1.200              1.200                nan                nan                nan            370.027          33754.667
+abrupt_mild      per_action                           0.959              0.117              0.016              0.000              4.067                nan              6.000             85.967              0.000          63493.700
+abrupt_mild      governor                             0.953              0.244              0.023              0.067              1.667             11.000             30.333             98.467              0.000          41450.967
+abrupt_mild      no_shift                             0.957              0.127              0.016              0.000              4.100                nan              6.000             91.900              0.000          37921.067
+abrupt_mild      A_never_adapts                       0.888              0.521              0.120              0.000              0.000                nan                nan             51.900              0.000          64800.000
+abrupt_mild      C_cusum_recalibrated                 0.948              0.158              0.013              0.100              1.167             19.714             19.714            109.867            183.155          33844.433
+gradual_mild     per_action                           0.949              0.142              0.039              0.000              9.100                nan            140.033             50.000              0.000          83143.167
+gradual_mild     governor                             0.935              0.322              0.048              0.067              2.867            126.667            193.000             50.000              0.000          41937.067
+gradual_mild     no_shift                             0.951              0.142              0.033              0.000              8.067                nan            140.033             50.000              0.000          33831.367
+gradual_mild     A_never_adapts                       0.900              0.479              0.193              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_mild     C_cusum_recalibrated                 0.930              0.173              0.030              0.100              1.267            242.333            242.333             50.000            341.390          31203.067
+abrupt_severe    per_action                           0.959              0.292              0.018              0.000              6.067                nan              4.833             91.833              0.000          77273.467
+abrupt_severe    governor                             0.947              0.490              0.019              0.067              1.400              9.000             35.000            111.167            169.856          39137.367
+abrupt_severe    no_shift                             0.953              0.350              0.017              0.000              6.100                nan              4.833            111.700              0.000          36166.233
+abrupt_severe    A_never_adapts                       0.572              1.518              0.054              0.000              0.000                nan                nan            965.067              0.000          64800.000
+abrupt_severe    C_cusum_recalibrated                 0.930              0.451              0.017              0.100              1.167             19.714             19.714            127.400            383.896          33994.600
+gradual_severe   per_action                           0.839              0.218              0.071              0.000             22.333                nan             60.400             50.000              0.000          76420.867
+gradual_severe   governor                             0.811              0.541              0.086              0.067              5.933             60.667             88.667             50.000              3.636          41021.533
+gradual_severe   no_shift                             0.842              0.229              0.056              0.000             19.600                nan             60.400             50.000              0.000          37245.200
+gradual_severe   A_never_adapts                       0.536              1.513              0.266              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_severe   C_cusum_recalibrated                 0.786              0.379              0.074              0.100              2.100             99.000             99.000             50.000            568.490          24216.267
+recurring        per_action                           0.902              0.506              0.044              0.000             17.600                nan              4.800            104.333              0.000         114799.933
+recurring        governor                             0.929              0.667              0.030              0.067              3.667              9.000             32.333             99.733            213.601          33702.467
+recurring        no_shift                             0.873              0.591              0.048              0.000             17.333                nan              4.800            136.967              0.000          32043.500
+recurring        A_never_adapts                       0.402              1.733              0.145              0.000              0.000                nan                nan            400.000              0.000          64800.000
+recurring        C_cusum_recalibrated                 0.859              0.712              0.030              0.067              3.033             19.000             19.000            116.267           1015.118          18254.900
+high_noise       per_action                           0.867              0.393              0.015              0.000              4.167                nan              6.067            182.267              0.000          72031.267
+high_noise       governor                             0.833              0.694              0.020              0.100              1.800             10.667             30.333            236.467              0.000          45439.033
+high_noise       no_shift                             0.842              0.432              0.017              0.000              4.133                nan              6.067            260.200              0.000          34363.133
+high_noise       A_never_adapts                       0.566              1.507              0.042              0.000              0.000                nan                nan            954.133              0.000          64800.000
+high_noise       C_cusum_recalibrated                 0.882              0.519              0.013              0.100              1.167             19.714             19.714            159.400            383.750          33781.833
+sparse_feedback  per_action                           0.816              0.573              0.054              0.000              4.967                nan             19.233            235.267            926.549          13442.133
+sparse_feedback  governor                             0.783              0.963              0.061              0.000              1.033             23.167            137.900            284.533           1815.402           3095.367
+sparse_feedback  no_shift                             0.780              0.663              0.059              0.000              5.033                nan             19.233            324.367            926.549           8055.567
+sparse_feedback  A_never_adapts                       0.378              1.642              0.107              0.000              0.000                nan                nan           1000.000           1263.672           3872.667
+sparse_feedback  C_cusum_recalibrated                 0.378              1.642              0.107              0.000              0.000                nan                nan           1000.000           1263.672           3872.667
+one_large        per_action                           0.986              0.182              0.010              0.000              1.000                nan              9.233             60.233              0.000          50021.667
+one_large        governor                             0.973              0.325              0.018              0.067              1.067              9.000             38.333             93.633             65.492          58403.433
+one_large        no_shift                             0.985              0.211              0.011              0.000              1.000                nan              9.233             65.133              0.000          38624.667
+one_large        A_never_adapts                       0.914              0.873              0.127              0.000              0.000                nan                nan            410.367              0.000          64800.000
+one_large        C_cusum_recalibrated                 0.956              0.308              0.018              0.100              1.133             20.429             20.429            111.700            311.232          34290.133
+one_small        per_action                           0.984              0.099              0.009              0.000              1.000                nan             37.100             70.500              0.000          46876.533
+one_small        governor                             0.977              0.189              0.015              0.067              1.100             23.333             65.786            112.967              0.000          64399.033
+one_small        no_shift                             0.984              0.127              0.009              0.000              1.067                nan             37.100             82.067              0.000          45191.767
+one_small        A_never_adapts                       0.957              0.265              0.057              0.000              0.000                nan                nan            192.433              0.000          64800.000
+one_small        C_cusum_recalibrated                 0.954              0.129              0.013              0.100              1.233             36.857             36.857            116.400            419.654          32749.633
+one_recurring    per_action                           0.973              0.311              0.013              0.000              3.000                nan              7.700             58.700              0.000          58144.567
+one_recurring    governor                             0.945              0.463              0.027              0.067              3.033              9.333             35.333             90.767             63.316          46415.567
+one_recurring    no_shift                             0.954              0.355              0.013              0.000              2.933                nan              7.700             61.367              0.000          37737.433
+one_recurring    A_never_adapts                       0.843              0.739              0.181              0.000              0.000                nan                nan            281.967              0.000          64800.000
+one_recurring    C_cusum_recalibrated                 0.899              0.476              0.020              0.067              3.033             26.586             26.586            106.300            894.757          17873.100
+
+=== nonlinear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       per_action                           0.960              0.055              0.009              0.033              0.033                nan                nan                nan              2.900          35880.033
+stationary       governor                             0.955              0.064              0.009              0.133              0.133                nan                nan                nan              7.165          69417.367
+stationary       no_shift                             0.960              0.055              0.009              0.033              0.033                nan                nan                nan              2.900          35880.033
+stationary       A_never_adapts                       0.958              0.060              0.008              0.000              0.000                nan                nan                nan              7.165          64800.000
+stationary       C_cusum_recalibrated                 0.953              0.096              0.008              0.167              0.167                nan                nan                nan             25.718          60369.433
+noise_burst      per_action                           0.932              0.076              0.013              1.233              1.233                nan                nan                nan              2.900          37025.000
+noise_burst      governor                             0.949              0.069              0.084              0.133              0.133                nan                nan                nan             11.336          67243.300
+noise_burst      no_shift                             0.918              0.070              0.012              1.000              1.000                nan                nan                nan              2.900          36074.900
+noise_burst      A_never_adapts                       0.952              0.067              0.102              0.000              0.000                nan                nan                nan              7.165          64800.000
+noise_burst      C_cusum_recalibrated                 0.823              0.777              0.134              1.200              1.200                nan                nan                nan            146.857          33740.467
+abrupt_mild      per_action                           0.871              0.129              0.019              0.033              4.567                nan             22.800             68.433              2.900          51754.500
+abrupt_mild      governor                             0.737              0.218              0.019              0.133              1.533             17.667             58.000            116.000              7.165          47049.200
+abrupt_mild      no_shift                             0.742              0.164              0.021              0.033              4.867                nan             22.800            126.700              2.900          31727.233
+abrupt_mild      A_never_adapts                       0.591              0.298              0.047              0.000              0.000                nan                nan             88.567              7.165          64800.000
+abrupt_mild      C_cusum_recalibrated                 0.866              0.191              0.014              0.067              1.200             41.759             41.759            123.667             68.110          33294.100
+gradual_mild     per_action                           0.827              0.148              0.037              0.033              7.767                nan            237.933             50.000              2.900          56785.633
+gradual_mild     governor                             0.764              0.194              0.029              0.133              1.567            201.000            330.000             50.000              7.165          53422.467
+gradual_mild     no_shift                             0.805              0.153              0.029              0.033              6.567                nan            237.933             50.000              2.900          33012.300
+gradual_mild     A_never_adapts                       0.692              0.276              0.079              0.000              0.000                nan                nan             50.000              7.165          64800.000
+gradual_mild     C_cusum_recalibrated                 0.819              0.213              0.031              0.067              1.100            414.172            414.172             50.000             66.626          36213.667
+abrupt_severe    per_action                           0.922              0.293              0.020              0.033              6.033                nan              8.467            125.067              2.900          70069.500
+abrupt_severe    governor                             0.859              0.464              0.027              0.133              1.400              9.333             42.667            167.567             76.370          39975.100
+abrupt_severe    no_shift                             0.832              0.385              0.021              0.033              6.200                nan              8.467            267.900              2.900          31313.233
+abrupt_severe    A_never_adapts                       0.513              0.870              0.016              0.000              0.000                nan                nan            916.600              7.165          64800.000
+abrupt_severe    C_cusum_recalibrated                 0.896              0.364              0.013              0.067              1.267             19.667             19.667            112.067            149.657          33047.800
+gradual_severe   per_action                           0.778              0.216              0.066              0.033             19.733                nan            110.700             50.000              2.900          77532.233
+gradual_severe   governor                             0.704              0.310              0.052              0.133              3.267             81.000            142.333             50.000              7.165          41751.733
+gradual_severe   no_shift                             0.749              0.217              0.045              0.033             14.400                nan            110.700             50.000              2.900          32969.133
+gradual_severe   A_never_adapts                       0.492              0.794              0.129              0.000              0.000                nan                nan             50.000              7.165          64800.000
+gradual_severe   C_cusum_recalibrated                 0.716              0.363              0.041              0.067              1.833            131.000            131.000             55.333            149.656          26321.700
+recurring        per_action                           0.853              0.499              0.048              0.033             17.833                nan              8.000            121.233              2.900         121306.367
+recurring        governor                             0.859              0.570              0.039              0.133              3.700              9.000             39.667            120.567             93.425          36228.733
+recurring        no_shift                             0.748              0.479              0.047              0.033             14.500                nan              8.000            198.167              2.900          34175.767
+recurring        A_never_adapts                       0.347              1.119              0.089              0.000              0.000                nan                nan            400.000              7.165          64800.000
+recurring        C_cusum_recalibrated                 0.799              0.565              0.026              0.067              2.933             19.000             19.000            115.867            337.532          18779.033
+high_noise       per_action                           0.668              0.416              0.020              0.033              4.833                nan             21.867            266.800              2.900          60090.000
+high_noise       governor                             0.633              0.540              0.018              0.100              1.300             19.333             65.333            394.067              7.165          40713.467
+high_noise       no_shift                             0.559              0.477              0.022              0.033              5.000                nan             21.867            635.767              2.900          39343.933
+high_noise       A_never_adapts                       0.438              0.898              0.021              0.000              0.000                nan                nan            886.400              7.165          64800.000
+high_noise       C_cusum_recalibrated                 0.702              0.670              0.011              0.100              1.267             39.667             39.667            181.767            156.744          32484.667
+sparse_feedback  per_action                           0.719              0.582              0.062              0.000              5.900                nan             34.200            302.867            369.899          14220.200
+sparse_feedback  governor                             0.647              0.920              0.077              0.000              1.133             27.200            169.133            397.133            668.883           3086.100
+sparse_feedback  no_shift                             0.604              0.763              0.074              0.000              5.967                nan             34.200            548.100            369.899           8859.433
+sparse_feedback  A_never_adapts                       0.309              1.115              0.075              0.000              0.000                nan                nan            989.233            452.929           3872.667
+sparse_feedback  C_cusum_recalibrated                 0.315              1.106              0.080              0.000              0.133            641.000            641.000            971.700            513.802           3714.400
+one_large        per_action                           0.960              0.187              0.010              0.033              1.067                nan             61.967             95.167              2.900          37660.700
+one_large        governor                             0.944              0.318              0.029              0.133              0.967             20.667            128.200            130.200             28.704          67754.767
+one_large        no_shift                             0.957              0.241              0.010              0.033              1.133                nan             61.967            112.833              2.900          36385.433
+one_large        A_never_adapts                       0.929              0.441              0.111              0.000              0.000                nan                nan            218.667              7.165          64800.000
+one_large        C_cusum_recalibrated                 0.906              0.230              0.009              0.067              1.200             31.000             31.000            119.400            136.107          33229.467
+one_small        per_action                           0.961              0.106              0.009              0.033              1.067                nan             14.600             60.233              2.900          45785.767
+one_small        governor                             0.942              0.200              0.017              0.133              1.467             25.000             55.333            110.800              7.165          62122.300
+one_small        no_shift                             0.960              0.137              0.010              0.033              1.167                nan             14.600             71.933              2.900          39508.167
+one_small        A_never_adapts                       0.877              0.392              0.079              0.000              0.000                nan                nan            376.833              7.165          64800.000
+one_small        C_cusum_recalibrated                 0.924              0.202              0.009              0.067              1.167             20.333             20.333            115.200            135.725          33661.367
+one_recurring    per_action                           0.951              0.313              0.011              0.033              3.033                nan             58.333             89.700              2.900          37430.100
+one_recurring    governor                             0.935              0.308              0.011              0.133              1.933             26.000            118.333            126.667             24.671          61798.267
+one_recurring    no_shift                             0.943              0.251              0.009              0.033              1.267                nan             58.333            112.200              2.900          36396.433
+one_recurring    A_never_adapts                       0.921              0.403              0.136              0.000              0.000                nan                nan            155.033              7.165          64800.000
+one_recurring    C_cusum_recalibrated                 0.856              0.363              0.018              0.067              2.833             32.571             32.571            113.367            349.851          19488.667
+
+=== long-lived worlds: regret [95% CI]; share 50 or more trials after a change; revisions ===
+moves  linear     all       per_action       6373 [5968, 6812]      22%   193
+moves  linear     all       governor        29192 [27549, 30817]    59%    48
+moves  linear     all       no_shift         8770 [8290, 9264]      29%   177
+moves  linear     all       told_changes     7183 [7013, 7385]       2%     0
+moves  linear     same_two  per_action       2134 [1960, 2325]      37%    56
+moves  linear     same_two  governor         4710 [4239, 5129]      53%    27
+moves  linear     same_two  no_shift         2962 [2721, 3196]      56%    32
+moves  linear     same_two  told_changes     2515 [2432, 2603]       2%     0
+moves  linear     any_one   per_action       1264 [958, 1650]       41%    35
+moves  linear     any_one   governor         5643 [4676, 6791]      59%    26
+moves  linear     any_one   no_shift         1935 [1438, 2570]      47%    35
+moves  linear     any_one   told_changes     1275 [1199, 1349]       4%     0
+moves  linear     handover  per_action       2812 [2415, 3231]      40%    58
+moves  linear     handover  governor         6610 [5650, 7549]      53%    32
+moves  linear     handover  no_shift         5202 [4158, 6469]      56%    48
+moves  linear     handover  told_changes     2419 [2320, 2519]       2%     0
+moves  linear     mean      per_action       3146 [2974, 3305]      30%    86
+moves  linear     mean      governor        11539 [10944, 12153]    58%    33
+moves  linear     mean      no_shift         4717 [4393, 5128]      43%    73
+moves  linear     mean      told_changes     3348 [3254, 3453]       2%     0
+moves  nonlinear  all       per_action       2985 [2840, 3123]      35%   184
+moves  nonlinear  all       governor         8774 [8034, 9464]      57%    52
+moves  nonlinear  all       no_shift         7179 [6523, 7834]      61%   104
+moves  nonlinear  all       told_changes     3350 [3253, 3455]      13%     0
+moves  nonlinear  same_two  per_action        839 [739, 978]        33%    54
+moves  nonlinear  same_two  governor         1443 [1100, 1855]      60%    21
+moves  nonlinear  same_two  no_shift          498 [416, 650]        66%     5
+moves  nonlinear  same_two  told_changes     1132 [1066, 1231]      12%     0
+moves  nonlinear  any_one   per_action        656 [537, 793]        42%    34
+moves  nonlinear  any_one   governor         3091 [2703, 3508]      64%    25
+moves  nonlinear  any_one   no_shift         3630 [2452, 5530]      69%    23
+moves  nonlinear  any_one   told_changes      673 [602, 764]        18%     0
+moves  nonlinear  handover  per_action        957 [861, 1062]       32%    60
+moves  nonlinear  handover  governor         1957 [1683, 2248]      58%    26
+moves  nonlinear  handover  no_shift         1348 [1188, 1537]      66%    12
+moves  nonlinear  handover  told_changes     1153 [1084, 1245]      12%     0
+moves  nonlinear  mean      per_action       1359 [1283, 1441]      35%    83
+moves  nonlinear  mean      governor         3816 [3559, 4056]      59%    31
+moves  nonlinear  mean      no_shift         3164 [2782, 3700]      64%    36
+moves  nonlinear  mean      told_changes     1577 [1516, 1646]      13%     0
+tilts  linear     all       per_action       8221 [7683, 8797]      52%   145
+tilts  linear     all       governor         9494 [8849, 10054]     62%    42
+tilts  linear     all       no_shift         6388 [6043, 6803]      52%   112
+tilts  linear     all       told_changes     9751 [9405, 10089]      1%     0
+tilts  linear     same_two  per_action       3614 [2759, 4625]      54%    61
+tilts  linear     same_two  governor         3256 [2717, 3875]      57%    33
+tilts  linear     same_two  no_shift         1835 [1661, 2030]      34%    53
+tilts  linear     same_two  told_changes     3390 [3217, 3575]       1%     0
+tilts  linear     any_one   per_action       3118 [2477, 3777]      61%    33
+tilts  linear     any_one   governor         3706 [2925, 4530]      65%    19
+tilts  linear     any_one   no_shift         2012 [1582, 2425]      59%    24
+tilts  linear     any_one   told_changes     1609 [1523, 1686]       1%     0
+tilts  linear     handover  per_action       3314 [2648, 4060]      53%    63
+tilts  linear     handover  governor         3230 [2686, 3818]      56%    30
+tilts  linear     handover  no_shift         1981 [1551, 2521]      41%    50
+tilts  linear     handover  told_changes     3469 [3293, 3656]       1%     0
+tilts  linear     mean      per_action       4567 [4131, 5052]      54%    75
+tilts  linear     mean      governor         4921 [4637, 5233]      61%    31
+tilts  linear     mean      no_shift         3054 [2864, 3260]      48%    60
+tilts  linear     mean      told_changes     4555 [4399, 4722]       1%     0
+tilts  nonlinear  all       per_action       4407 [4047, 4816]      53%   134
+tilts  nonlinear  all       governor         6366 [6135, 6613]      65%    28
+tilts  nonlinear  all       no_shift         3956 [3566, 4352]      49%   112
+tilts  nonlinear  all       told_changes     4128 [4011, 4267]       7%     0
+tilts  nonlinear  same_two  per_action        515 [413, 665]        64%    11
+tilts  nonlinear  same_two  governor         1352 [1143, 1572]      64%    22
+tilts  nonlinear  same_two  no_shift          479 [388, 631]        64%     7
+tilts  nonlinear  same_two  told_changes     1696 [1599, 1839]      10%     0
+tilts  nonlinear  any_one   per_action       1461 [1201, 1791]      63%    39
+tilts  nonlinear  any_one   governor         2368 [2020, 2789]      65%    19
+tilts  nonlinear  any_one   no_shift         1180 [1000, 1424]      59%    26
+tilts  nonlinear  any_one   told_changes      775 [726, 823]        13%     0
+tilts  nonlinear  handover  per_action       1099 [994, 1209]       64%    28
+tilts  nonlinear  handover  governor         1629 [1340, 1928]      64%    23
+tilts  nonlinear  handover  no_shift         1214 [1034, 1410]      67%    15
+tilts  nonlinear  handover  told_changes     1741 [1660, 1832]      11%     0
+tilts  nonlinear  mean      per_action       1870 [1742, 2004]      57%    53
+tilts  nonlinear  mean      governor         2929 [2757, 3110]      65%    23
+tilts  nonlinear  mean      no_shift         1707 [1578, 1847]      55%    40
+tilts  nonlinear  mean      told_changes     2085 [2021, 2158]       9%     0
+
+=== H2: per_action minus the midpoint of governor and told_changes (moves) ===
+linear     -4298 [-4585, -4004]   share of the gap closed: 102%
+nonlinear  -1337 [-1458, -1219]   share of the gap closed: 110%
+
+=== H3, H4: paired differences in regret (Holm over all lines) ===
+per_action - governor     moves  linear     mean         -8393 [-8969, -7814]       -73%  p=0.0032
+per_action - governor     moves  linear     all         -22819 [-24609, -20994]     -78%  p=0.0032
+per_action - governor     moves  linear     same_two     -2576 [-2926, -2165]       -55%  p=0.0032
+per_action - governor     moves  linear     any_one      -4379 [-5354, -3479]       -78%  p=0.0032
+per_action - governor     moves  linear     handover     -3798 [-4768, -2871]       -57%  p=0.0032
+per_action - governor     moves  nonlinear  mean         -2457 [-2700, -2210]       -64%  p=0.0032
+per_action - governor     moves  nonlinear  all          -5789 [-6505, -5041]       -66%  p=0.0032
+per_action - governor     moves  nonlinear  same_two      -604 [-932, -310]         -42%  p=0.0118
+per_action - governor     moves  nonlinear  any_one      -2435 [-2868, -2041]       -79%  p=0.0032
+per_action - governor     moves  nonlinear  handover      -999 [-1287, -702]        -51%  p=0.0032
+per_action - governor     tilts  linear     mean          -355 [-898, 271]           -7%  p=1.0000
+per_action - governor     tilts  linear     all          -1273 [-1803, -790]        -13%  p=0.0039
+per_action - governor     tilts  linear     same_two       358 [-634, 1539]          11%  p=1.0000
+per_action - governor     tilts  linear     any_one       -588 [-1445, 312]         -16%  p=1.0000
+per_action - governor     tilts  linear     handover        84 [-630, 843]            3%  p=1.0000
+per_action - governor     tilts  nonlinear  mean         -1058 [-1261, -842]        -36%  p=0.0032
+per_action - governor     tilts  nonlinear  all          -1959 [-2304, -1555]       -31%  p=0.0032
+per_action - governor     tilts  nonlinear  same_two      -838 [-1023, -660]        -62%  p=0.0032
+per_action - governor     tilts  nonlinear  any_one       -907 [-1367, -475]        -38%  p=0.0408
+per_action - governor     tilts  nonlinear  handover      -530 [-800, -291]         -33%  p=0.0050
+no_shift   - governor     moves  linear     mean         -6822 [-7562, -5948]       -59%  p=0.0032
+no_shift   - governor     moves  linear     all         -20423 [-22149, -18586]     -70%  p=0.0032
+no_shift   - governor     moves  linear     same_two     -1749 [-2101, -1378]       -37%  p=0.0032
+no_shift   - governor     moves  linear     any_one      -3708 [-4694, -2786]       -66%  p=0.0032
+no_shift   - governor     moves  linear     handover     -1407 [-2717, 225]         -21%  p=1.0000
+no_shift   - governor     moves  nonlinear  mean          -653 [-1075, -119]        -17%  p=0.3746
+no_shift   - governor     moves  nonlinear  all          -1595 [-2353, -861]        -18%  p=0.0291
+no_shift   - governor     moves  nonlinear  same_two      -946 [-1238, -667]        -66%  p=0.0032
+no_shift   - governor     moves  nonlinear  any_one        539 [-561, 2258]          17%  p=1.0000
+no_shift   - governor     moves  nonlinear  handover      -609 [-883, -348]         -31%  p=0.0070
+no_shift   - governor     tilts  linear     mean         -1867 [-2162, -1579]       -38%  p=0.0032
+no_shift   - governor     tilts  linear     all          -3105 [-3602, -2550]       -33%  p=0.0032
+no_shift   - governor     tilts  linear     same_two     -1421 [-1922, -950]        -44%  p=0.0044
+no_shift   - governor     tilts  linear     any_one      -1694 [-2513, -803]        -46%  p=0.0478
+no_shift   - governor     tilts  linear     handover     -1249 [-1724, -807]        -39%  p=0.0068
+no_shift   - governor     tilts  nonlinear  mean         -1222 [-1404, -1031]       -42%  p=0.0032
+no_shift   - governor     tilts  nonlinear  all          -2410 [-2784, -2063]       -38%  p=0.0032
+no_shift   - governor     tilts  nonlinear  same_two      -874 [-1068, -693]        -65%  p=0.0032
+no_shift   - governor     tilts  nonlinear  any_one      -1188 [-1636, -757]        -50%  p=0.0068
+no_shift   - governor     tilts  nonlinear  handover      -414 [-752, -92]          -25%  p=0.5848
+per_action - no_shift     moves  linear     mean         -1571 [-1967, -1261]       -33%  p=0.0032
+per_action - no_shift     moves  linear     all          -2396 [-2797, -1996]       -27%  p=0.0032
+per_action - no_shift     moves  linear     same_two      -828 [-1010, -636]        -28%  p=0.0032
+per_action - no_shift     moves  linear     any_one       -670 [-1012, -401]        -35%  p=0.0032
+per_action - no_shift     moves  linear     handover     -2391 [-3749, -1339]       -46%  p=0.0032
+per_action - no_shift     moves  nonlinear  mean         -1804 [-2318, -1439]       -57%  p=0.0032
+per_action - no_shift     moves  nonlinear  all          -4194 [-4853, -3530]       -58%  p=0.0032
+per_action - no_shift     moves  nonlinear  same_two       342 [272, 414]            69%  p=0.0032
+per_action - no_shift     moves  nonlinear  any_one      -2974 [-4768, -1828]       -82%  p=0.0032
+per_action - no_shift     moves  nonlinear  handover      -391 [-563, -223]         -29%  p=0.0291
+per_action - no_shift     tilts  linear     mean          1513 [1120, 1959]          50%  p=0.0032
+per_action - no_shift     tilts  linear     all           1833 [1421, 2278]          29%  p=0.0032
+per_action - no_shift     tilts  linear     same_two      1779 [956, 2746]           97%  p=0.0032
+per_action - no_shift     tilts  linear     any_one       1105 [638, 1679]           55%  p=0.0032
+per_action - no_shift     tilts  linear     handover      1333 [833, 1926]           67%  p=0.0032
+per_action - no_shift     tilts  nonlinear  mean           163 [1, 327]              10%  p=1.0000
+per_action - no_shift     tilts  nonlinear  all            451 [24, 899]             11%  p=1.0000
+per_action - no_shift     tilts  nonlinear  same_two        36 [-16, 85]              8%  p=1.0000
+per_action - no_shift     tilts  nonlinear  any_one        281 [-80, 630]            24%  p=1.0000
+per_action - no_shift     tilts  nonlinear  handover      -115 [-283, 51]            -9%  p=1.0000
+per_action - told_changes moves  linear     mean          -202 [-372, -55]           -6%  p=0.4092
+per_action - told_changes moves  linear     all           -810 [-1144, -462]        -11%  p=0.0284
+per_action - told_changes moves  linear     same_two      -381 [-566, -217]         -15%  p=0.0222
+per_action - told_changes moves  linear     any_one        -11 [-317, 368]           -1%  p=1.0000
+per_action - told_changes moves  linear     handover       393 [-59, 878]            16%  p=1.0000
+per_action - told_changes moves  nonlinear  mean          -218 [-265, -176]         -14%  p=0.0032
+per_action - told_changes moves  nonlinear  all           -365 [-483, -256]         -11%  p=0.0032
+per_action - told_changes moves  nonlinear  same_two      -293 [-353, -231]         -26%  p=0.0032
+per_action - told_changes moves  nonlinear  any_one        -18 [-85, 58]             -3%  p=1.0000
+per_action - told_changes moves  nonlinear  handover      -195 [-272, -106]         -17%  p=0.0335
+per_action - told_changes tilts  linear     mean            12 [-415, 530]            0%  p=1.0000
+per_action - told_changes tilts  linear     all          -1529 [-2160, -862]        -16%  p=0.0291
+per_action - told_changes tilts  linear     same_two       224 [-685, 1254]           7%  p=1.0000
+per_action - told_changes tilts  linear     any_one       1509 [889, 2166]           94%  p=0.0050
+per_action - told_changes tilts  linear     handover      -155 [-889, 637]           -4%  p=1.0000
+per_action - told_changes tilts  nonlinear  mean          -215 [-334, -85]          -10%  p=0.1131
+per_action - told_changes tilts  nonlinear  all            279 [-37, 598]             7%  p=1.0000
+per_action - told_changes tilts  nonlinear  same_two     -1181 [-1264, -1101]       -70%  p=0.0032
+per_action - told_changes tilts  nonlinear  any_one        686 [415, 998]            88%  p=0.0039
+per_action - told_changes tilts  nonlinear  handover      -642 [-748, -540]         -37%  p=0.0032
+
+real	14m12.142s
+user	55m45.816s
+sys	0m0.399s

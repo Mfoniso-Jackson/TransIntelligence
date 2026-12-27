@@ -1,0 +1,127 @@
+regret [95% CI]; first half; share of regret 50 or more trials after a change; retries; revisions; changes answered
+linear     all       governor        30437 [28707, 32094]    13396    60%      0    49    76%
+linear     all       recheck         27919 [26222, 29452]    11805    58%     44    45    76%
+linear     all       fixed           25895 [24170, 27619]    11264    55%   1742    55    80%
+linear     all       learned         27507 [25799, 29167]    12164    57%   1739    56    80%
+linear     all       true_errors     30916 [28685, 33606]    13028    56%   4333    70    86%
+linear     all       told_changes     6911 [6666, 7150]       3355     3%      0     0     0%
+linear     same_two  governor         5010 [4433, 5618]       2500    58%      0    28    60%
+linear     same_two  recheck          4930 [4369, 5563]       2664    55%     26    27    58%
+linear     same_two  fixed            5453 [4853, 6103]       2784    56%    249    28    59%
+linear     same_two  learned          5403 [4814, 5934]       2579    57%    296    29    62%
+linear     same_two  true_errors      9911 [8290, 11531]      4182    45%   1850    56    86%
+linear     same_two  told_changes     2384 [2285, 2482]       1141     2%      0     0     0%
+linear     any_one   governor         5327 [4247, 6612]       2120    56%      0    26    51%
+linear     any_one   recheck          5249 [4448, 6150]       2256    55%     21    25    53%
+linear     any_one   fixed            4828 [3869, 5999]       2082    52%    605    31    62%
+linear     any_one   learned          5349 [4295, 6537]       2282    56%    650    29    57%
+linear     any_one   true_errors      5669 [4681, 6715]       2146    36%   1246    41    73%
+linear     any_one   told_changes     1213 [1149, 1281]        601     4%      0     0     0%
+linear     handover  governor         6532 [5756, 7324]       2527    56%      0    31    64%
+linear     handover  recheck          7088 [6140, 8161]       2669    56%     33    32    63%
+linear     handover  fixed            6924 [6044, 7824]       2784    54%    425    33    65%
+linear     handover  learned          6263 [5341, 7211]       2588    54%    392    32    66%
+linear     handover  true_errors      8941 [7910, 9946]       4172    41%   1660    56    87%
+linear     handover  told_changes     2296 [2186, 2411]       1140     2%      0     0     0%
+linear     mean      governor        11827 [11061, 12652]     5136    59%      0    34    63%
+linear     mean      recheck         11297 [10647, 11993]     4848    57%     31    32    62%
+linear     mean      fixed           10775 [10123, 11385]     4728    55%    755    37    66%
+linear     mean      learned         11130 [10456, 11808]     4903    56%    769    37    66%
+linear     mean      true_errors     13859 [12979, 14767]     5882    50%   2272    56    83%
+linear     mean      told_changes     3201 [3098, 3304]       1559     3%      0     0     0%
+nonlinear  all       governor         9054 [8441, 9650]       4292    58%      0    51    82%
+nonlinear  all       recheck          9391 [8794, 10039]      4274    59%     37    46    77%
+nonlinear  all       fixed            9822 [9419, 10248]      4551    59%   1989    50    77%
+nonlinear  all       learned          8862 [8256, 9541]       3937    56%   1751    55    83%
+nonlinear  all       true_errors     10053 [9512, 10590]      4480    60%   4430    56    81%
+nonlinear  all       told_changes     3208 [3090, 3330]       1571    13%      0     0     0%
+nonlinear  same_two  governor         1149 [937, 1385]         636    59%      0    19    43%
+nonlinear  same_two  recheck          1613 [1302, 1948]        816    58%     15    21    47%
+nonlinear  same_two  fixed            1599 [1345, 1862]        824    58%    235    26    56%
+nonlinear  same_two  learned          1860 [1638, 2061]        944    56%    293    30    63%
+nonlinear  same_two  true_errors      2694 [2317, 3151]       1211    48%   1154    44    81%
+nonlinear  same_two  told_changes     1044 [997, 1090]         506     8%      0     0     0%
+nonlinear  any_one   governor         2767 [2214, 3377]       1116    64%      0    22    46%
+nonlinear  any_one   recheck          2483 [1935, 3133]        948    62%     22    25    52%
+nonlinear  any_one   fixed            2304 [1938, 2757]       1040    58%    676    29    58%
+nonlinear  any_one   learned          2110 [1782, 2463]        893    57%    648    31    60%
+nonlinear  any_one   true_errors      3224 [2701, 3802]       1209    56%   1503    34    62%
+nonlinear  any_one   told_changes      611 [545, 685]          279    18%      0     0     0%
+nonlinear  handover  governor         1904 [1697, 2118]        645    60%      0    24    53%
+nonlinear  handover  recheck          1961 [1614, 2353]        816    60%     16    24    52%
+nonlinear  handover  fixed            2326 [2154, 2520]        825    56%    420    34    67%
+nonlinear  handover  learned          2857 [2468, 3244]        942    59%    509    35    66%
+nonlinear  handover  true_errors      3160 [2688, 3659]       1203    48%   1401    46    81%
+nonlinear  handover  told_changes     1076 [1021, 1131]        508     9%      0     0     0%
+nonlinear  mean      governor         3718 [3515, 3922]       1672    59%      0    29    56%
+nonlinear  mean      recheck          3862 [3579, 4189]       1714    59%     23    29    57%
+nonlinear  mean      fixed            4013 [3859, 4172]       1810    58%    830    35    65%
+nonlinear  mean      learned          3922 [3679, 4189]       1679    57%    800    37    68%
+nonlinear  mean      true_errors      4783 [4527, 5050]       2026    56%   2122    45    76%
+nonlinear  mean      told_changes     1485 [1431, 1544]        716    12%      0     0     0%
+
+=== H1-H3: paired differences in regret (Holm over all lines) ===
+learned      - fixed     linear     mean           355 [-507, 1272]          3.3%  p=1.0000
+learned      - fixed     linear     all           1611 [-1114, 4116]         6.2%  p=1.0000
+learned      - fixed     linear     same_two       -50 [-662, 489]          -0.9%  p=1.0000
+learned      - fixed     linear     any_one        521 [-753, 1919]         10.8%  p=1.0000
+learned      - fixed     linear     handover      -661 [-1346, 119]         -9.6%  p=1.0000
+learned      - fixed     nonlinear  mean           -91 [-363, 175]          -2.3%  p=1.0000
+learned      - fixed     nonlinear  all           -960 [-1836, -22]         -9.8%  p=1.0000
+learned      - fixed     nonlinear  same_two       261 [32, 469]            16.3%  p=1.0000
+learned      - fixed     nonlinear  any_one       -194 [-579, 187]          -8.4%  p=1.0000
+learned      - fixed     nonlinear  handover       531 [95, 962]            22.8%  p=1.0000
+learned      - recheck   linear     mean          -166 [-861, 649]          -1.5%  p=1.0000
+learned      - recheck   linear     all           -413 [-2323, 1721]        -1.5%  p=1.0000
+learned      - recheck   linear     same_two       473 [-433, 1274]          9.6%  p=1.0000
+learned      - recheck   linear     any_one         99 [-995, 1290]          1.9%  p=1.0000
+learned      - recheck   linear     handover      -825 [-2021, 249]        -11.6%  p=1.0000
+learned      - recheck   nonlinear  mean            60 [-185, 302]           1.6%  p=1.0000
+learned      - recheck   nonlinear  all           -529 [-1299, 221]         -5.6%  p=1.0000
+learned      - recheck   nonlinear  same_two       247 [-57, 569]           15.3%  p=1.0000
+learned      - recheck   nonlinear  any_one       -373 [-859, 85]          -15.0%  p=1.0000
+learned      - recheck   nonlinear  handover       897 [270, 1486]          45.7%  p=0.6295
+learned      - governor  linear     mean          -696 [-1871, 331]         -5.9%  p=1.0000
+learned      - governor  linear     all          -2930 [-5412, -462]        -9.6%  p=1.0000
+learned      - governor  linear     same_two       393 [-513, 1254]          7.8%  p=1.0000
+learned      - governor  linear     any_one         22 [-1509, 1543]         0.4%  p=1.0000
+learned      - governor  linear     handover      -269 [-1370, 743]         -4.1%  p=1.0000
+learned      - governor  nonlinear  mean           204 [-121, 536]           5.5%  p=1.0000
+learned      - governor  nonlinear  all           -192 [-1023, 674]         -2.1%  p=1.0000
+learned      - governor  nonlinear  same_two       711 [438, 975]           61.9%  p=0.0106
+learned      - governor  nonlinear  any_one       -657 [-1390, -25]        -23.8%  p=1.0000
+learned      - governor  nonlinear  handover       954 [547, 1390]          50.1%  p=0.0078
+recheck      - governor  linear     mean          -530 [-1344, 239]         -4.5%  p=1.0000
+recheck      - governor  linear     all          -2518 [-4584, -509]        -8.3%  p=1.0000
+recheck      - governor  linear     same_two       -80 [-789, 714]          -1.6%  p=1.0000
+recheck      - governor  linear     any_one        -78 [-1515, 1222]        -1.5%  p=1.0000
+recheck      - governor  linear     handover       556 [-600, 1813]          8.5%  p=1.0000
+recheck      - governor  nonlinear  mean           144 [-154, 490]           3.9%  p=1.0000
+recheck      - governor  nonlinear  all            337 [-265, 1058]          3.7%  p=1.0000
+recheck      - governor  nonlinear  same_two       464 [266, 655]           40.4%  p=0.0248
+recheck      - governor  nonlinear  any_one       -284 [-956, 424]         -10.3%  p=1.0000
+recheck      - governor  nonlinear  handover        57 [-308, 425]           3.0%  p=1.0000
+true_errors  - recheck   linear     mean          2563 [1595, 3529]         22.7%  p=0.0235
+true_errors  - recheck   linear     all           2997 [757, 5570]          10.7%  p=1.0000
+true_errors  - recheck   linear     same_two      4981 [3311, 6687]        101.0%  p=0.0024
+true_errors  - recheck   linear     any_one        420 [-748, 1602]          8.0%  p=1.0000
+true_errors  - recheck   linear     handover      1853 [131, 3529]          26.1%  p=1.0000
+true_errors  - recheck   nonlinear  mean           921 [510, 1325]          23.8%  p=0.0458
+true_errors  - recheck   nonlinear  all            662 [-232, 1543]          7.0%  p=1.0000
+true_errors  - recheck   nonlinear  same_two      1080 [716, 1488]          67.0%  p=0.0060
+true_errors  - recheck   nonlinear  any_one        741 [37, 1380]           29.9%  p=1.0000
+true_errors  - recheck   nonlinear  handover      1200 [707, 1665]          61.2%  p=0.0288
+told_changes - governor  linear     mean         -8626 [-9403, -7913]      -72.9%  p=0.0024
+told_changes - governor  linear     all         -23526 [-25025, -21911]    -77.3%  p=0.0024
+told_changes - governor  linear     same_two     -2626 [-3243, -2029]      -52.4%  p=0.0024
+told_changes - governor  linear     any_one      -4114 [-5403, -3034]      -77.2%  p=0.0024
+told_changes - governor  linear     handover     -4237 [-4995, -3482]      -64.9%  p=0.0024
+told_changes - governor  nonlinear  mean         -2233 [-2429, -2045]      -60.1%  p=0.0024
+told_changes - governor  nonlinear  all          -5846 [-6444, -5230]      -64.6%  p=0.0024
+told_changes - governor  nonlinear  same_two      -105 [-346, 126]          -9.1%  p=1.0000
+told_changes - governor  nonlinear  any_one      -2156 [-2763, -1636]      -77.9%  p=0.0024
+told_changes - governor  nonlinear  handover      -827 [-1024, -630]       -43.5%  p=0.0024
+
+real	13m26.764s
+user	53m30.122s
+sys	0m0.328s

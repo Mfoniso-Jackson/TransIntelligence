@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from typing import Callable, Hashable, Protocol, Sequence
 
 from transintelligence.agents.interfaces import Probe
-from transintelligence.prediction import Prediction
+from transintelligence.prediction import Prediction, Transition
 from .controller import AnswerSource
 from .investigation import _Investigator, expected_value_of_probing
 
@@ -52,6 +52,8 @@ class SelfModel:
         if shift <= 0:
             raise ValueError("shift must be positive")
         self.shift = shift
+        # Running sums per action, valid for one model: (model id, checks, last one, errors, variances)
+        self._sums: dict[Hashable, tuple[str, int, Transition, float, float]] = {}
 
     def assess(self, models: SelfReporting) -> dict[Hashable, SelfAssessment]:
         """Answers learned since the change are not doubted. For the others
@@ -62,10 +64,18 @@ class SelfModel:
             return {a: SelfAssessment(False, 0, 0.0, 0.0, s.unlearned) for a, s in sources.items()}
         relearned = sum(not s.from_before for s in sources.values())
         held = sum(s.from_before and len(s.since) > 1 for s in sources.values())
-        prior = (1 + relearned) / (2 + relearned + held)
         return {a: SelfAssessment(s.from_before, len(s.since),
-                                  *(self._doubt(models, a, s, prior) if s.from_before else (0.0, 0.0)), s.unlearned)
+                                  *(self._doubt(models, a, s, self.prior(a, relearned, held)) if s.from_before else (0.0, 0.0)), s.unlearned)
                 for a, s in sources.items()}
+
+    def prior(self, action: Hashable, relearned: int, held: int) -> float:
+        """Probability that an unchecked answer about `action` is out of
+        date, given how many answers have failed and held since the change."""
+        return (1 + relearned) / (2 + relearned + held)
+
+    def horizon(self, time: int, total_steps: int) -> float:
+        """For how many more steps an answer found now would be of use."""
+        return max(total_steps - time, 0)
 
     def _doubt(self, models: SelfReporting, action: Hashable, source: AnswerSource, prior: float) -> tuple[float, float]:
         """Bayes' rule: an outdated answer misses by one common offset,
@@ -73,16 +83,30 @@ class SelfModel:
         n, prior_variance = len(source.since), self.shift ** 2
         if not n:
             return prior, prior_variance
-        errors, variance = 0.0, 0.0
-        for t in source.since:
-            p = models.predict(t.state, action)
-            errors += t.next_state - p.mean
-            variance += p.total_sigma ** 2 / n
+        errors, variance = self._add_up(models, action, source.since)
+        variance /= n
         wide = variance + n * prior_variance
         offset, offset_variance = errors * prior_variance / wide, prior_variance * variance / wide
         log_odds = (math.log(prior / (1 - prior)) + 0.5 * math.log(variance / wide)
                     + 0.5 * errors ** 2 * prior_variance / (variance * wide))
         return 1.0 / (1.0 + math.exp(-min(log_odds, 50.0))), offset ** 2 + offset_variance
+
+
+    def _add_up(self, models: SelfReporting, action: Hashable, since: tuple[Transition, ...]) -> tuple[float, float]:
+        """Sums of the answers' errors and stated variances over the
+        checks, without revisiting those already counted."""
+        model = models.predict(0.0, action).model_id
+        known = self._sums.get(action)
+        if model and known and known[0] == model and known[1] <= len(since) and since[known[1] - 1] is known[2]:
+            _, done, _, errors, variance = known
+        else:
+            done, errors, variance = 0, 0.0, 0.0
+        for t in since[done:]:
+            p = models.predict(t.state, action)
+            errors += t.next_state - p.mean
+            variance += p.total_sigma ** 2
+        self._sums[action] = (model, len(since), since[-1], errors, variance)
+        return errors, variance
 
 
 class RecheckInvestigator(_Investigator):
@@ -120,18 +144,24 @@ class SelfModelInvestigator(_Investigator):
             return None
         own = self.assess(models)
         now = {a: self.utility(p.mean) for a in actions for p in (models.predict(state, a),) if p is not None}
-        gain, usual_cost = dict.fromkeys(now, 0.0), dict.fromkeys(now, 0.0)
+        best, forecasts, usual_cost = max(now.values()), [], dict.fromkeys(now, 0.0)
         for s in self._states:
             predictions = {a: models.predict(s, a) for a in now}
+            forecasts.append(predictions)
+            worths = {a: self.utility(p.mean) for a, p in predictions.items()}
+            top = max(worths.values())
+            for a, worth in worths.items():
+                usual_cost[a] += top - worth
+        n, remaining = len(self._states), self.self_model.horizon(time, self.total_steps)
+        # Not what a greedy agent would do anyway, and no dearer here than usual.
+        gain = {a: 0.0 for a in now if 0 < best - now[a] <= usual_cost[a] / n}
+        for predictions in forecasts if gain else ():
             means = {a: p.mean for a, p in predictions.items()}
             variances = {a: self._variance(p, own[a]) for a, p in predictions.items()}
-            best = max(self.utility(m) for m in means.values())
-            for a, p in predictions.items():
-                gain[a] += expected_value_of_probing(means, variances, a, p.aleatoric_sigma ** 2, self.batch, self.utility)
-                usual_cost[a] += best - self.utility(p.mean)
-        n, remaining, best = len(self._states), max(self.total_steps - time, 0), max(now.values())
-        net = {a: gain[a] * remaining / n - (best - now[a]) * self.batch for a in now
-               if 0 < best - now[a] <= usual_cost[a] / n}  # not greedy anyway, and no dearer than usual here
+            for a in gain:
+                gain[a] += expected_value_of_probing(means, variances, a, predictions[a].aleatoric_sigma ** 2,
+                                                     self.batch, self.utility)
+        net = {a: g * remaining / n - (best - now[a]) * self.batch for a, g in gain.items()}
         if not net:
             return None
         action = max(net, key=net.get)
