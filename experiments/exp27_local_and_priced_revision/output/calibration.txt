@@ -1,0 +1,27 @@
+mean regret; mean number of replacements
+linear     stationary              whole:     1; 0.0  local 0.05:     1; 0.0  local 0.01:     1; 0.0 local 0.001:     1; 0.0
+linear     noise_burst             whole:    19; 0.0  local 0.05:    19; 0.0  local 0.01:    19; 0.0 local 0.001:    19; 0.0
+linear     abrupt_mild             whole:   149; 1.0  local 0.05:   215; 1.2  local 0.01:    51; 1.0 local 0.001:    44; 1.1
+linear     gradual_mild            whole:   296; 2.9  local 0.05:   128; 3.4  local 0.01:   115; 2.5 local 0.001:   153; 2.6
+linear     abrupt_severe           whole:   441; 1.0  local 0.05:   429; 1.0  local 0.01:   436; 1.0 local 0.001:   425; 1.0
+linear     gradual_severe          whole:   731; 5.1  local 0.05:   384; 6.0  local 0.01:   559; 6.2 local 0.001:   673; 6.2
+linear     recurring               whole:  1259; 3.0  local 0.05:   999; 3.0  local 0.01:   999; 3.0 local 0.001:  1335; 3.2
+linear     high_noise              whole:   884; 1.1  local 0.05:   882; 1.0  local 0.01:  1005; 1.6 local 0.001:  1073; 1.9
+linear     sparse_feedback         whole:  2919; 1.0  local 0.05:  2846; 1.0  local 0.01:  2759; 1.0 local 0.001:  2806; 1.0
+linear     one_large               whole:   313; 1.0  local 0.05:   256; 1.0  local 0.01:   256; 1.0 local 0.001:   255; 1.0
+linear     one_small               whole:   186; 1.0  local 0.05:    66; 1.0  local 0.01:    59; 1.0 local 0.001:    51; 1.0
+linear     one_recurring           whole:   819; 3.1  local 0.05:   955; 3.2  local 0.01:   730; 3.2 local 0.001:   969; 3.5
+linear     mean                    whole:   668       local 0.05:   598       local 0.01:   582      local 0.001:   650     
+nonlinear  stationary              whole:     6; 0.1  local 0.05:     6; 0.1  local 0.01:     6; 0.1 local 0.001:     6; 0.1
+nonlinear  noise_burst             whole:    18; 0.1  local 0.05:    18; 0.1  local 0.01:    18; 0.1 local 0.001:    18; 0.1
+nonlinear  abrupt_mild             whole:    93; 1.6  local 0.05:    96; 1.6  local 0.01:    86; 1.6 local 0.001:    76; 1.5
+nonlinear  gradual_mild            whole:    54; 1.6  local 0.05:    60; 2.0  local 0.01:    64; 1.8 local 0.001:    63; 1.4
+nonlinear  abrupt_severe           whole:   191; 1.2  local 0.05:   182; 1.4  local 0.01:   184; 1.2 local 0.001:   207; 1.1
+nonlinear  gradual_severe          whole:   502; 2.6  local 0.05:   343; 3.4  local 0.01:   372; 2.8 local 0.001:   291; 2.4
+nonlinear  recurring               whole:   355; 3.6  local 0.05:   392; 3.4  local 0.01:   392; 3.4 local 0.001:   372; 3.4
+nonlinear  high_noise              whole:   615; 1.4  local 0.05:   620; 1.2  local 0.01:   662; 1.5 local 0.001:   643; 1.9
+nonlinear  sparse_feedback         whole:  1230; 1.1  local 0.05:  1200; 1.2  local 0.01:  1181; 1.0 local 0.001:  1198; 1.1
+nonlinear  one_large               whole:   144; 1.4  local 0.05:   128; 1.1  local 0.01:   128; 1.1 local 0.001:   128; 1.1
+nonlinear  one_small               whole:   101; 1.9  local 0.05:    41; 1.1  local 0.01:    41; 1.1 local 0.001:    37; 1.1
+nonlinear  one_recurring           whole:   181; 1.6  local 0.05:   148; 1.4  local 0.01:   147; 1.4 local 0.001:   147; 1.4
+nonlinear  mean                    whole:   291       local 0.05:   270       local 0.01:   273      local 0.001:   265     

@@ -1,0 +1,163 @@
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         E_governor                 no_recall          no_evidence_test            no_calibration                  no_cusum             no_suspension
+stationary                       0.6 [0, 1]                0.6 [0, 1]               9.3 [1, 21]                0.6 [0, 1]                0.5 [0, 1]                0.6 [0, 1]
+noise_burst                194.6 [154, 228]          194.6 [154, 228]          219.8 [187, 249]          190.1 [147, 227]          148.3 [108, 189]                0.7 [1, 1]
+abrupt_mild                316.9 [172, 490]          285.7 [169, 417]          242.2 [166, 323]          324.6 [205, 457]          163.2 [101, 240]          316.9 [172, 490]
+abrupt_severe              501.2 [450, 567]          501.2 [450, 567]          507.3 [447, 583]         993.4 [440, 2079]          578.8 [527, 630]          859.7 [751, 986]
+gradual_severe           1125.7 [817, 1445]        1065.6 [784, 1363]         924.5 [664, 1234]       2618.5 [1502, 4011]        1030.7 [746, 1361]        1197.8 [888, 1509]
+recurring               1355.3 [1033, 1742]       1848.5 [1527, 2217]        1166.2 [934, 1441]       2673.0 [1430, 4103]       1321.1 [1185, 1514]       1832.2 [1450, 2253]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         E_governor                 no_recall          no_evidence_test            no_calibration                  no_cusum             no_suspension
+stationary                      5.2 [2, 10]               5.2 [2, 10]               8.4 [4, 13]               5.2 [2, 10]                4.6 [2, 9]               5.2 [2, 10]
+noise_burst                   65.3 [52, 79]             65.3 [52, 79]             57.6 [45, 71]             62.7 [49, 77]             60.3 [46, 75]               5.8 [3, 10]
+abrupt_mild                   84.4 [73, 96]            89.7 [76, 105]            91.9 [78, 107]             81.0 [69, 94]             79.9 [68, 92]             84.4 [73, 96]
+abrupt_severe              195.3 [164, 244]          195.3 [164, 244]          250.4 [205, 300]          189.4 [164, 226]          192.2 [168, 218]          425.8 [363, 520]
+gradual_severe             361.3 [301, 427]          356.2 [294, 424]          351.9 [307, 399]          478.4 [378, 601]          333.2 [278, 403]          361.3 [301, 427]
+recurring                  384.6 [278, 553]          664.5 [558, 811]          370.6 [295, 457]          499.8 [340, 695]          335.4 [289, 397]          514.1 [453, 583]
+
+=== E_governor minus each other condition, regret (negative favours E_governor) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+no_recall               linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               linear      noise_burst              0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               linear      abrupt_mild             31.2  [-15.2, 95.9]         1.0000  inconclusive
+no_recall               linear      abrupt_severe            0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               linear      gradual_severe          60.1  [0.0, 166.1]          1.0000  inconclusive
+no_recall               linear      recurring             -493.2  [-753.2, -271.7]      0.0209  better
+no_recall               nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               nonlinear   noise_burst              0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               nonlinear   abrupt_mild             -5.4  [-16.2, 0.0]          1.0000  inconclusive
+no_recall               nonlinear   abrupt_severe            0.0  [0.0, 0.0]            1.0000  inconclusive
+no_recall               nonlinear   gradual_severe           5.1  [0.4, 11.1]           1.0000  inconclusive
+no_recall               nonlinear   recurring             -279.9  [-339.1, -218.1]      0.0012  better
+no_evidence_test        linear      stationary              -8.8  [-20.6, 0.0]          1.0000  inconclusive
+no_evidence_test        linear      noise_burst            -25.2  [-57.7, 2.9]          1.0000  inconclusive
+no_evidence_test        linear      abrupt_mild             74.7  [-45.4, 245.1]        1.0000  inconclusive
+no_evidence_test        linear      abrupt_severe           -6.1  [-64.7, 66.4]         1.0000  inconclusive
+no_evidence_test        linear      gradual_severe         201.2  [-100.1, 504.6]       1.0000  inconclusive
+no_evidence_test        linear      recurring              189.1  [53.4, 342.0]         0.8078  inconclusive
+no_evidence_test        nonlinear   stationary              -3.1  [-6.1, -0.8]          1.0000  inconclusive
+no_evidence_test        nonlinear   noise_burst              7.7  [1.2, 16.0]           1.0000  inconclusive
+no_evidence_test        nonlinear   abrupt_mild             -7.6  [-22.8, 9.3]          1.0000  inconclusive
+no_evidence_test        nonlinear   abrupt_severe          -55.0  [-102.9, -10.4]       1.0000  inconclusive
+no_evidence_test        nonlinear   gradual_severe           9.3  [-75.5, 89.9]         1.0000  inconclusive
+no_evidence_test        nonlinear   recurring               14.0  [-110.4, 200.3]       1.0000  inconclusive
+no_calibration          linear      stationary              -0.0  [-0.0, 0.0]           1.0000  inconclusive
+no_calibration          linear      noise_burst              4.5  [0.0, 13.4]           1.0000  inconclusive
+no_calibration          linear      abrupt_mild             -7.7  [-95.6, 79.4]         1.0000  inconclusive
+no_calibration          linear      abrupt_severe         -492.2  [-1545.3, 68.7]       1.0000  inconclusive
+no_calibration          linear      gradual_severe       -1492.8  [-2884.7, -404.4]     0.6105  inconclusive
+no_calibration          linear      recurring            -1317.7  [-2499.7, -302.4]     1.0000  inconclusive
+no_calibration          nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_calibration          nonlinear   noise_burst              2.6  [0.0, 6.8]            1.0000  inconclusive
+no_calibration          nonlinear   abrupt_mild              3.4  [-3.6, 12.8]          1.0000  inconclusive
+no_calibration          nonlinear   abrupt_severe            5.9  [-0.0, 17.8]          1.0000  inconclusive
+no_calibration          nonlinear   gradual_severe        -117.1  [-241.5, -16.4]       1.0000  inconclusive
+no_calibration          nonlinear   recurring             -115.1  [-212.9, -30.8]       1.0000  inconclusive
+no_cusum                linear      stationary               0.0  [-0.0, 0.1]           1.0000  inconclusive
+no_cusum                linear      noise_burst             46.3  [10.6, 81.7]          1.0000  inconclusive
+no_cusum                linear      abrupt_mild            153.6  [-16.9, 344.4]        1.0000  inconclusive
+no_cusum                linear      abrupt_severe          -77.6  [-140.3, 5.2]         1.0000  inconclusive
+no_cusum                linear      gradual_severe          95.1  [-162.5, 336.3]       1.0000  inconclusive
+no_cusum                linear      recurring               34.2  [-340.9, 428.8]       1.0000  inconclusive
+no_cusum                nonlinear   stationary               0.6  [0.1, 1.3]            0.0756  inconclusive
+no_cusum                nonlinear   noise_burst              5.0  [-4.5, 14.9]          1.0000  inconclusive
+no_cusum                nonlinear   abrupt_mild              4.5  [-2.5, 12.4]          1.0000  inconclusive
+no_cusum                nonlinear   abrupt_severe            3.2  [-42.7, 64.4]         1.0000  inconclusive
+no_cusum                nonlinear   gradual_severe          28.1  [-24.5, 91.4]         1.0000  inconclusive
+no_cusum                nonlinear   recurring               49.2  [-83.4, 230.9]        1.0000  inconclusive
+no_suspension           linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_suspension           linear      noise_burst            193.8  [153.6, 227.6]        0.0023  WORSE
+no_suspension           linear      abrupt_mild              0.0  [0.0, 0.0]            1.0000  inconclusive
+no_suspension           linear      abrupt_severe         -358.5  [-456.1, -271.3]      0.0012  better
+no_suspension           linear      gradual_severe         -72.0  [-191.7, 0.0]         1.0000  inconclusive
+no_suspension           linear      recurring             -476.9  [-805.6, -203.5]      0.0763  inconclusive
+no_suspension           nonlinear   stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+no_suspension           nonlinear   noise_burst             59.5  [47.5, 71.4]          0.0023  WORSE
+no_suspension           nonlinear   abrupt_mild              0.0  [0.0, 0.0]            1.0000  inconclusive
+no_suspension           nonlinear   abrupt_severe         -230.5  [-327.5, -158.3]      0.0012  better
+no_suspension           nonlinear   gradual_severe           0.0  [0.0, 0.0]            1.0000  inconclusive
+no_suspension           nonlinear   recurring             -129.4  [-245.8, 35.7]        1.0000  inconclusive
+
+=== linear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       E_governor                           0.989              0.042              0.011              0.000              0.000                nan                nan                nan              0.000          60508.800
+stationary       no_recall                            0.989              0.042              0.011              0.000              0.000                nan                nan                nan              0.000          60508.800
+stationary       no_evidence_test                     0.987              0.062              0.010              0.250              0.250                nan                nan                nan              0.000          59322.500
+stationary       no_calibration                       0.989              0.042              0.010              0.000              0.000                nan                nan                nan              0.000          61471.050
+stationary       no_cusum                             0.989              0.040              0.011              0.000              0.000                nan                nan                nan              0.000          63720.450
+stationary       no_suspension                        0.989              0.042              0.011              0.000              0.000                nan                nan                nan              0.000          60508.800
+noise_burst      E_governor                           0.971              0.050              0.075              0.000              0.000                nan                nan                nan            193.590          58421.750
+noise_burst      no_recall                            0.971              0.050              0.075              0.000              0.000                nan                nan                nan            193.590          58421.750
+noise_burst      no_evidence_test                     0.968              0.131              0.083              0.700              0.700                nan                nan                nan            172.422          57280.750
+noise_burst      no_calibration                       0.971              0.050              0.076              0.000              0.000                nan                nan                nan            189.105          58452.700
+noise_burst      no_cusum                             0.974              0.047              0.077              0.000              0.000                nan                nan                nan            147.419          60640.150
+noise_burst      no_suspension                        0.986              0.046              0.076              0.000              0.000                nan                nan                nan              0.000          58512.950
+abrupt_mild      E_governor                           0.920              0.430              0.019              0.000              1.650             10.000             34.500            146.200              0.000          39922.250
+abrupt_mild      no_recall                            0.922              0.428              0.017              0.000              1.450             10.000             34.500            143.400              0.000          38556.000
+abrupt_mild      no_evidence_test                     0.927              0.431              0.015              0.250              2.250             10.500             32.500            149.450              0.000          38240.000
+abrupt_mild      no_calibration                       0.914              0.442              0.028              0.000              1.150             10.579             31.632            146.700              0.000          45231.700
+abrupt_mild      no_cusum                             0.941              0.339              0.019              0.000              1.350             16.000             36.000            156.050              0.000          42750.800
+abrupt_mild      no_suspension                        0.920              0.430              0.019              0.000              1.650             10.000             34.500            146.200              0.000          39922.250
+abrupt_severe    E_governor                           0.951              0.490              0.025              0.000              1.000              9.000             40.500            118.050            251.510          35559.750
+abrupt_severe    no_recall                            0.951              0.490              0.025              0.000              1.000              9.000             40.500            118.050            251.510          35559.750
+abrupt_severe    no_evidence_test                     0.949              0.493              0.023              0.250              1.600              9.500             39.000            115.600            241.499          34624.550
+abrupt_severe    no_calibration                       0.938              0.525              0.028              0.000              1.050             40.000             69.500            145.100            236.134          35232.100
+abrupt_severe    no_cusum                             0.951              0.507              0.025              0.000              1.050             15.500             39.500            110.850            186.598          37650.050
+abrupt_severe    no_suspension                        0.930              0.614              0.031              0.000              1.550              9.000             33.000            178.750              0.000          40144.450
+gradual_severe   E_governor                           0.794              0.733              0.090              0.000              4.100             69.500             97.500             50.000              1.462          47706.300
+gradual_severe   no_recall                            0.793              0.683              0.090              0.000              3.750             69.500             97.500             50.000              1.462          48313.300
+gradual_severe   no_evidence_test                     0.809              0.647              0.094              0.250              4.600             71.000             91.000             50.000              1.462          44138.200
+gradual_severe   no_calibration                       0.722              0.823              0.109              0.000              1.850             86.500            104.000             50.000              0.613          74382.300
+gradual_severe   no_cusum                             0.794              0.692              0.087              0.000              3.450             76.000             97.000             50.000              1.462          57110.700
+gradual_severe   no_suspension                        0.788              0.761              0.090              0.000              4.150             69.500             97.500             50.000              0.000          50867.900
+recurring        E_governor                           0.909              0.753              0.030              0.000              3.600              9.000             41.000            110.600            301.387          33860.250
+recurring        no_recall                            0.869              0.933              0.052              0.000              3.400              9.000             41.000            112.150            630.019          25339.700
+recurring        no_evidence_test                     0.913              0.711              0.031              0.100              4.050              9.000             36.500            123.950            254.620          34763.600
+recurring        no_calibration                       0.855              0.880              0.048              0.000              3.150              9.000             54.500            113.100            290.314          41048.700
+recurring        no_cusum                             0.924              0.752              0.054              0.000              3.250             15.500             39.000            105.050            154.473          34036.200
+recurring        no_suspension                        0.874              0.856              0.032              0.000              4.050              9.000             31.000            225.600              0.000          40243.000
+
+=== nonlinear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       E_governor                           0.960              0.058              0.011              0.050              0.050                nan                nan                nan              1.836          60305.400
+stationary       no_recall                            0.960              0.058              0.011              0.050              0.050                nan                nan                nan              1.836          60305.400
+stationary       no_evidence_test                     0.959              0.072              0.009              0.500              0.500                nan                nan                nan              1.836          57621.650
+stationary       no_calibration                       0.960              0.058              0.011              0.050              0.050                nan                nan                nan              1.836          60305.400
+stationary       no_cusum                             0.963              0.053              0.009              0.000              0.000                nan                nan                nan              1.836          64664.000
+stationary       no_suspension                        0.960              0.058              0.011              0.050              0.050                nan                nan                nan              1.836          60305.400
+noise_burst      E_governor                           0.937              0.158              0.076              0.050              0.050                nan                nan                nan             60.753          58168.050
+noise_burst      no_recall                            0.937              0.158              0.076              0.050              0.050                nan                nan                nan             60.753          58168.050
+noise_burst      no_evidence_test                     0.937              0.341              0.086              0.600              0.600                nan                nan                nan             48.585          54768.050
+noise_burst      no_calibration                       0.937              0.158              0.078              0.050              0.050                nan                nan                nan             58.121          58344.000
+noise_burst      no_cusum                             0.940              0.062              0.073              0.000              0.000                nan                nan                nan             56.396          60392.000
+noise_burst      no_suspension                        0.953              0.064              0.078              0.050              0.050                nan                nan                nan              1.836          58180.650
+abrupt_mild      E_governor                           0.730              0.225              0.023              0.050              1.250             19.000             66.500            111.150              1.836          43551.300
+abrupt_mild      no_recall                            0.727              0.234              0.022              0.050              1.300             19.000             66.500            111.150              1.836          44474.100
+abrupt_mild      no_evidence_test                     0.722              0.231              0.018              0.300              2.050             20.000             46.000            113.300              1.836          40817.150
+abrupt_mild      no_calibration                       0.740              0.214              0.021              0.050              1.100             28.000             89.000             97.600              1.836          43003.500
+abrupt_mild      no_cusum                             0.736              0.208              0.017              0.000              1.150             27.000             65.500            125.900              1.836          42083.100
+abrupt_mild      no_suspension                        0.730              0.225              0.023              0.050              1.250             19.000             66.500            111.150              1.836          43551.300
+abrupt_severe    E_governor                           0.897              0.536              0.025              0.050              1.100              9.500             45.000            142.450             79.092          34342.600
+abrupt_severe    no_recall                            0.897              0.536              0.025              0.050              1.100              9.500             45.000            142.450             79.092          34342.600
+abrupt_severe    no_evidence_test                     0.882              0.569              0.023              0.300              1.850              9.500             33.500            142.900             54.319          35252.600
+abrupt_severe    no_calibration                       0.895              0.533              0.026              0.050              1.050             10.000             45.000            131.350             79.092          37350.250
+abrupt_severe    no_cusum                             0.905              0.447              0.026              0.000              1.000             16.000             46.500            116.350             73.659          37366.900
+abrupt_severe    no_suspension                        0.817              0.470              0.028              0.050              1.500              9.500             43.000            261.800              1.836          38928.500
+gradual_severe   E_governor                           0.657              0.393              0.044              0.050              1.750            104.000            146.000             50.000              1.836          59857.950
+gradual_severe   no_recall                            0.663              0.391              0.045              0.050              1.800            104.000            146.000             50.000              1.836          58468.300
+gradual_severe   no_evidence_test                     0.671              0.385              0.039              0.300              2.550            108.500            126.500             51.200              1.836          59415.900
+gradual_severe   no_calibration                       0.642              0.449              0.054              0.050              1.600            127.000            174.000             50.000              1.836          69195.650
+gradual_severe   no_cusum                             0.659              0.362              0.041              0.000              1.450            129.000            153.500             50.000              1.836          64013.150
+gradual_severe   no_suspension                        0.657              0.393              0.044              0.050              1.750            104.000            146.000             50.000              1.836          59857.950
+recurring        E_governor                           0.859              0.578              0.029              0.000              3.550              9.500             50.000            137.800            106.324          33928.300
+recurring        no_recall                            0.780              4.192              0.068              0.000              3.900              9.500             50.000            137.800            224.962          22747.450
+recurring        no_evidence_test                     0.856              1.623              0.030              0.200              4.350              9.500             42.000            113.350             90.145          32858.850
+recurring        no_calibration                       0.820              0.619              0.033              0.000              3.800              9.500             53.000            155.000            104.508          39388.450
+recurring        no_cusum                             0.875              0.542              0.024              0.000              3.200             16.000             45.500            116.250             69.014          34526.600
+recurring        no_suspension                        0.816              0.540              0.027              0.000              3.700              9.500             40.500            217.650              1.836          30502.550
+
+real	1m37.152s
+user	6m6.113s
+sys	0m0.165s

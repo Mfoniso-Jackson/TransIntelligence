@@ -1,0 +1,14 @@
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                  linear_cumulative           linear_governor     form_seeking_governor     right_form_from_start
+stationary               1068.3 [992, 1153]       1079.5 [1004, 1163]             55.0 [48, 62]               5.8 [2, 12]
+
+=== form_seeking_governor minus each other condition, regret (negative favours form_seeking_governor) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+linear_cumulative       nonlinear   stationary           -1013.3  [-1098.3, -937.6]     0.0001  better
+linear_governor         nonlinear   stationary           -1024.4  [-1104.9, -950.1]     0.0001  better
+right_form_from_start   nonlinear   stationary              49.2  [38.2, 57.8]          0.0001  WORSE
+
+linear truth: final form {'linear': 19, 'signed_quadratic': 1}; ever quadratic 1/20, first at trial 229 on average; diagnosis at that point {'abrupt_change': 1}
+
+nonlinear truth: final form {'signed_quadratic': 20}; ever quadratic 20/20, first at trial 125 on average; diagnosis at that point {'misspecification': 20}

@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All twenty experiments below have now run. For a standalone summary of
+All twenty-eight experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or twenty separate `RESULTS.md` files — see
+incremental updates or twenty-eight separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1547,6 +1547,82 @@ shrink toward zero as that noise shrinks toward zero?
   lookahead depth, and beam width) in
   [experiments/exp20_noise_sweep_compounding_error/RESULTS.md](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
+## 7r. Experiment 21 — Adaptive model revision (Phase 8)
+
+- **Hypotheses:** keeping the incumbent while challengers are tested (H1)
+  lowers regret against a hard reset, (H2) without more false revisions,
+  (H3) with a gain from recalling retired models, (H4) in linear and
+  nonlinear environments alike.
+- **Status: run.** H1 partly supported (6 better, 2 worse, 12
+  inconclusive against a calibrated reset). H2 supported. H3 supported by
+  ablation. H4 not supported.
+- **Falsification:** regret no lower than a hard reset's, or as many
+  false revisions in a noise burst. Full numbers in
+  [RESULTS.md](../experiments/exp21_adaptive_model_revision/RESULTS.md).
+
+## 7s. Experiment 22 — Active model investigation (Phase 8)
+
+- **Hypotheses:** value-of-information probing (H1) gives lower total
+  loss than random, periodic and uncertainty-triggered probing, (H2)
+  needs less retuning; (H3) nothing beats never looking in a world that
+  does not change.
+- **Status: run.** H1 partly supported (8 better, 0 worse, 16
+  inconclusive). H2 not supported. H3 supported. Full numbers in
+  [RESULTS.md](../experiments/exp22_active_model_investigation/RESULTS.md).
+
+## 7t. Experiment 23 — Integrated agency (Phases 7 and 8)
+
+- **Hypotheses:** structure inference and model governance (H1) each
+  lower regret alone and (H2) interact.
+- **Status: run.** H1 not supported. H2 supported (p = .004). Full
+  numbers in
+  [RESULTS.md](../experiments/exp23_integrated_agency/RESULTS.md).
+
+## 7u. Experiment 24 — Noise-aware suspension (Phase 8)
+
+- **Hypotheses:** suspending only when each action's errors lean one way
+  (H1) lowers regret in noise bursts, (H2) costs under 10% after real
+  change, (H3) still beats never suspending after severe change.
+- **Status: run.** H1 and H3 supported. H2 shown in 9 of 12 settings.
+  Full numbers in
+  [RESULTS.md](../experiments/exp24_noise_aware_suspension/RESULTS.md).
+
+## 7v. Experiment 25 — Learning to investigate (Phase 8)
+
+- **Hypotheses:** an investigator that learns how its world changes (H1)
+  loses less than experiment 22's when little changes, (H2) costs under
+  10% after larger changes, (H3) beats every other policy on average.
+- **Status: run.** H1 and H3 partly supported. H2 shown in 3 of 6
+  settings. The gain came from a joint belief, not from learning the rate
+  or size. Full numbers in
+  [RESULTS.md](../experiments/exp25_learning_to_investigate/RESULTS.md).
+
+## 7w. Experiment 26 — Local changes and costly revisions (Phase 8)
+
+- **Hypotheses:** (H1) the governor beats a calibrated reset when one
+  action changes; (H2) its evidence test pays if a revision costs 100.
+- **Status: run.** H1 partly supported (3 of 6 settings significant).
+  H2 supported in the nonlinear environment only. Full numbers in
+  [RESULTS.md](../experiments/exp26_local_and_costly_revision/RESULTS.md).
+
+## 7x. Experiment 27 — Local and priced revision (Phase 8)
+
+- **Hypotheses:** revising per action has lower regret (H1) when one
+  action changes and (H2) under mild change, (H3) costs under 10% when all
+  change; (H4) knowing the price of a revision lowers total cost.
+- **Status: run.** H1 significant in 4 of 6 settings, H2 in 1 of 4, H3
+  shown in 8 of 10, H4 in 3 of 4. Full numbers in
+  [RESULTS.md](../experiments/exp27_local_and_priced_revision/RESULTS.md).
+
+## 7y. Experiment 28 — A narrow self-model (Phase 9)
+
+- **Hypotheses:** (H1) no threshold fixes the governor's three failures;
+  a self-model of unchecked answers (H2) reduces them, (H3) costs under
+  10% elsewhere, (H4) beats a fixed schedule of retries.
+- **Status: run.** H1 supported, H2 not, H3 shown in 17 of 21 settings,
+  H4 in the nonlinear environment only. Not adopted. Full numbers in
+  [RESULTS.md](../experiments/exp28_self_model/RESULTS.md).
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1782,6 +1858,10 @@ shrink toward zero as that noise shrinks toward zero?
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
+22. ~~Experiments 21-28~~ — **done**, see §7r-7y. Phases 7 and 8 built and
+    tested, with mixed results summarised in
+    [adaptive-model-governance.md](adaptive-model-governance.md).
+
 ## 9. What would make this publishable, and what would make a reviewer skeptical
 
 - **Publishable:** a positive experiment 1 result that survives the
@@ -1816,7 +1896,7 @@ shrink toward zero as that noise shrinks toward zero?
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All twenty experiments are now done** (§5-7q). If this program is
+- **All twenty-eight experiments are now done** (§5-7y). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

@@ -1,7 +1,8 @@
 # Agent Loop
 
-The first agent abstraction is intentionally minimal and simulated:
+Two agents exist:
 
-Observe → Represent → Reason → Plan → Act → Observe outcome → Update memory.
+- `KernelAgent` (`agents/base.py`): the original minimal loop. `run_once` records an observation-oriented step into memory.
+- `AdaptiveAgent` (`agents/adaptive.py`): the full loop, Observe → Represent → Reason → Predict → Plan → Act → Learn. See [phase7-agency.md](phase7-agency.md).
 
-`KernelAgent.run_once` records an observation-oriented step into memory. It does not connect to live external systems or perform consequential actions.
+Neither connects to live external systems. Every action of `AdaptiveAgent` passes a validator, and an irreversible one also needs an approver.

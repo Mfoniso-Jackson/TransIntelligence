@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first twenty experiments in
+A standalone summary of what the first twenty-eight experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading twenty `RESULTS.md` files and the
+who wants the result without reading twenty-eight `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -230,7 +230,7 @@ same session, sharpened exactly how much harder:
 
 ## The meta-finding
 
-Across the twenty experiments, the same discipline applied every time: build
+Across the first twenty experiments, the same discipline applied every time: build
 the control that could kill the result, then run it, and don't stop at the
 first configuration that looks clean. Every single result got a real
 qualifier once that happened. Three times the headline *number* shrank —
@@ -983,7 +983,109 @@ run.
 
 → [experiments/exp20_noise_sweep_compounding_error/RESULTS.md](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md)
 
+## Experiment 21 — Can an agent govern the revision of its own models?
+
+**Partly. It is much safer, not reliably better.** The governor keeps its
+current model serving while challengers, including retired models, must
+out-predict it. It beat never adapting, sliding windows and plain
+parallel challengers in most settings with a real change. Against a hard
+reset whose detector was first calibrated properly it won 6 of 20
+comparisons, lost 2 and was inconclusive in 12. Under mild change, never
+adapting was better in the linear environment.
+
+**What survives:** almost no false revisions in noise bursts (0 to 0.05
+per run against about 1.1 for the calibrated reset), and recall of old
+models when a regime returns. **What does not:** the sequential evidence
+test cut false revisions but bought no measurable regret, and suspending
+a failing model helps after severe change but hurts in noise bursts.
+
+**It also explains experiment 19's missed detections.** The first
+explanation tried (opposite-sign errors cancelling) was refuted. The
+detector had set its threshold on the errors of the first, barely
+determined fits. Calibrated on settled errors, it missed none.
+
+→ [experiments/exp21_adaptive_model_revision/RESULTS.md](../experiments/exp21_adaptive_model_revision/RESULTS.md)
+
+## Experiment 22 — When looking costs something, when is it worth looking?
+
+**Weighing the value of an answer was never significantly worse than
+probing at random, on a schedule or when uncertain** (8 better, 16
+inconclusive of 24). But when nothing changed, or only mildly, never
+looking beat every policy, and the value-based one failed to notice. The
+predicted advantage in needing less retuning was not supported.
+
+→ [experiments/exp22_active_model_investigation/RESULTS.md](../experiments/exp22_active_model_investigation/RESULTS.md)
+
+## Experiment 23 — Do the parts help each other once assembled?
+
+**Yes, and each looks useless without the other.** Inferring hidden
+structure alone did not help, and governing models alone gave no
+significant benefit. Together they cut regret by 56%, with a clear
+interaction (p = .004). Being told the structure is still better than
+inferring it.
+
+→ [experiments/exp23_integrated_agency/RESULTS.md](../experiments/exp23_integrated_agency/RESULTS.md)
+
+## Experiment 24 — Can the governor tell a loud world from a broken model?
+
+**Yes, by looking at which way errors point, not only at their size.**
+Regret in noise bursts fell by 73 to 94%, and suspension kept its benefit
+after severe change. Being no more than 10% worse than the old rule after
+real change was shown in 9 of 12 settings; sparse feedback probably costs
+something. False revisions on these fresh seeds were 0.15 to 0.20 per
+run, higher than experiment 21 found.
+
+→ [experiments/exp24_noise_aware_suspension/RESULTS.md](../experiments/exp24_noise_aware_suspension/RESULTS.md)
+
+## Experiment 25 — Can an agent learn not to overpay for watching its world?
+
+**Yes, but not for the expected reason.** The new policy pays 50 to 68%
+less when nothing changes and copes when a single action changes, where
+the old one failed. Learning how often and how much the world changes,
+which motivated it, made no measurable difference. One joint belief about
+which actions changed did. Its mean loss was the lowest of all policies,
+though not significantly below the uncertainty-triggered one.
+
+→ [experiments/exp25_learning_to_investigate/RESULTS.md](../experiments/exp25_learning_to_investigate/RESULTS.md)
+
+## Experiment 26 — What if only one action changes, or revising costs something?
+
+**Keeping old knowledge pays when most of it is still true.** With one
+action changed the governor had lower mean regret than a calibrated reset
+in six settings of six, significantly in three. Its evidence test pays
+for itself in the nonlinear environment once revisions cost something;
+in the linear one that is inconclusive.
+
+→ [experiments/exp26_local_and_costly_revision/RESULTS.md](../experiments/exp26_local_and_costly_revision/RESULTS.md)
+
+## Experiment 27 — Should a governor revise only what changed, and only at a fair price?
+
+**Yes to the first, and to the second when the price is high.** Keeping
+the data of unchanged actions cut mean regret by 25 to 77% when one action
+changed (significant in 4 of 6 settings) and was never significantly
+worse. Knowing the price lowered total cost in 3 of 4 cases. The governor
+still loses to never adapting under mild linear change, and to a
+calibrated reset under high nonlinear noise.
+
+→ [experiments/exp27_local_and_priced_revision/RESULTS.md](../experiments/exp27_local_and_priced_revision/RESULTS.md)
+
+## Experiment 28 — Does an agent that models the limits of its own answers choose better?
+
+**In one environment of two, and not where it was meant to.** Knowing
+which answers were unchecked since a change beat a fixed schedule of
+retries in the nonlinear environment (p = .02) but not in the linear one.
+The three failures it targeted were not significantly reduced, so by the
+rule fixed in advance it was not adopted. The first idea for this phase,
+knowing one's own detection delay and false-alarm rate, could not have
+fixed them by choosing thresholds.
+
+→ [experiments/exp28_self_model/RESULTS.md](../experiments/exp28_self_model/RESULTS.md)
+
 ## What isn't tested yet
+
+- Governance when some but not all actions change, or outside one family
+  of synthetic environments. Whether
+  investigation reduces unnecessary model updates (RQ4).
 
 - A learned-embedding baseline that matches prior art's actual mechanism
   more closely than either the hard-EM mixture or the vanilla RNN built
@@ -1079,7 +1181,6 @@ run.
   13's dramatic sign-flip, reused rather than re-derived); combining
   regime-adaptation with the nonlinear dynamics model (experiment 15)
   remains untested.
-- The master context's remaining later phases (agency; meta-intelligence;
-  strange loops; cross-domain transfer) — all still pre-formalization,
-  per `research-agenda.md`'s own sequencing. World models (Phase 6) has
-  now started (experiments 11-16).
+- The master context's remaining later phases: strange loops (Phase 9)
+  still has no agreed measurement, and cross-domain transfer of the
+  assembled architecture (Phase 10) has not been tested.

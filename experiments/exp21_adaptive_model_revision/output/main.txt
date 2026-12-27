@@ -1,0 +1,380 @@
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                     A_never_adapts             B_sliding_200             B_sliding_800             C_cusum_reset      C_cusum_recalibrated          D_challenger_200          D_challenger_800                E_governor              oracle_reset
+stationary                       0.5 [0, 1]          436.4 [386, 492]              19.8 [7, 35]            57.8 [13, 114]             37.0 [0, 110]          286.1 [235, 332]              10.9 [5, 18]                0.6 [0, 1]                0.5 [0, 1]
+noise_burst                      0.7 [1, 1]          578.9 [489, 667]             51.9 [28, 77]          354.6 [293, 419]          356.0 [293, 436]          351.7 [298, 408]             41.1 [22, 62]          194.6 [154, 228]                0.7 [1, 1]
+abrupt_mild                   29.0 [28, 30]          680.9 [627, 735]             65.0 [52, 79]          183.5 [138, 229]          177.4 [129, 247]          464.9 [399, 528]             69.3 [55, 84]          316.9 [172, 490]          188.4 [164, 214]
+abrupt_severe          9428.2 [8865, 10051]       1763.4 [1648, 1897]       5365.8 [5174, 5565]          731.9 [667, 801]        1055.3 [658, 1788]       1639.5 [1539, 1740]       5563.3 [5353, 5774]          501.2 [450, 567]          393.5 [356, 435]
+gradual_mild                  27.3 [26, 28]          664.1 [604, 732]             63.9 [50, 80]          289.7 [240, 343]          342.3 [280, 429]          495.7 [441, 546]             56.1 [45, 69]          313.6 [216, 423]          403.2 [344, 462]
+gradual_severe        10263.6 [9533, 10952]         962.1 [858, 1101]       3165.6 [2885, 3522]       1425.3 [1070, 1808]       1863.5 [1512, 2272]          853.9 [753, 969]       3258.0 [2983, 3583]        1125.7 [817, 1445]       3854.8 [3457, 4319]
+recurring            13956.7 [13660, 14292]       4536.6 [4233, 4828]    12999.2 [12535, 13505]       8969.6 [8518, 9345]       2020.0 [1886, 2145]       4700.3 [4418, 4978]    11149.5 [10788, 11504]       1355.3 [1033, 1742]       1226.1 [1135, 1327]
+high_noise             9435.7 [8717, 10238]       2548.8 [2341, 2773]       5409.7 [5177, 5645]         919.4 [819, 1028]        1089.2 [751, 1687]       2194.1 [2034, 2359]       5551.8 [5378, 5725]        1220.4 [964, 1575]          456.8 [414, 497]
+sparse_feedback      12702.0 [11856, 13614]       8164.7 [7718, 8590]    12702.0 [11856, 13614]       3285.1 [2916, 3643]    12749.8 [11908, 13636]       8634.5 [8132, 9108]    12702.0 [11856, 13614]       2623.5 [2397, 2852]       2702.3 [2468, 2943]
+delayed_feedback      10486.8 [9830, 11233]       2686.0 [2534, 2844]       6287.6 [6109, 6498]       1391.3 [1296, 1505]       1770.1 [1329, 2411]       2639.4 [2418, 2844]       6449.0 [6291, 6626]        1055.6 [964, 1167]       1091.3 [1027, 1154]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                     A_never_adapts             B_sliding_200             B_sliding_800             C_cusum_reset      C_cusum_recalibrated          D_challenger_200          D_challenger_800                E_governor              oracle_reset
+stationary                      5.8 [2, 12]           112.8 [90, 136]             22.5 [16, 32]             50.3 [23, 79]              12.0 [2, 27]             74.1 [61, 88]             17.9 [13, 25]               5.2 [2, 10]               5.8 [2, 12]
+noise_burst                     6.5 [3, 13]          125.6 [100, 151]             25.0 [19, 32]          191.9 [168, 217]          193.2 [171, 217]            84.1 [65, 106]             21.5 [15, 30]             65.3 [52, 79]               6.5 [3, 13]
+abrupt_mild                   76.9 [72, 84]          125.6 [110, 141]             79.1 [72, 87]           101.8 [78, 127]             55.0 [50, 61]           104.6 [93, 117]             77.9 [72, 86]             84.4 [73, 96]             58.8 [54, 65]
+abrupt_severe           1545.2 [1436, 1651]          459.0 [426, 491]        1043.3 [990, 1094]          269.3 [201, 365]          186.9 [167, 206]          436.1 [403, 473]       1079.2 [1027, 1124]          195.3 [164, 244]          155.1 [138, 173]
+gradual_mild                  57.3 [53, 64]           107.9 [96, 120]             58.5 [51, 68]           104.5 [82, 127]             78.3 [68, 90]             78.2 [68, 89]             56.1 [50, 65]             62.5 [52, 75]          166.4 [157, 176]
+gradual_severe          1325.0 [1229, 1428]          242.8 [213, 271]          406.6 [361, 458]          299.0 [228, 380]          327.7 [287, 364]          227.9 [206, 251]          408.8 [376, 442]          361.3 [301, 427]          866.8 [809, 924]
+recurring               2805.0 [2649, 2964]       1217.2 [1154, 1281]       2595.0 [2436, 2770]       1448.8 [1241, 1664]          546.5 [523, 572]       1234.1 [1161, 1306]       2381.4 [2244, 2543]          384.6 [278, 553]          434.7 [412, 459]
+high_noise              1606.0 [1470, 1755]          784.5 [728, 844]       1097.4 [1049, 1147]          701.9 [538, 885]          383.4 [352, 417]          690.2 [640, 740]       1124.9 [1072, 1184]          580.1 [509, 649]          252.5 [229, 281]
+sparse_feedback         2928.4 [2788, 3074]       1993.8 [1912, 2090]       2928.4 [2788, 3074]       1210.9 [1034, 1431]       2937.3 [2804, 3079]       2044.9 [1958, 2131]       2928.4 [2788, 3074]        1132.9 [964, 1338]         955.7 [859, 1054]
+delayed_feedback        1973.1 [1859, 2097]          723.3 [673, 775]       1301.0 [1267, 1340]          512.5 [377, 682]          354.5 [333, 378]          662.1 [625, 703]       1359.8 [1324, 1396]          374.5 [322, 440]          298.5 [280, 316]
+
+=== E_governor minus each other condition, regret (negative favours E_governor) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+A_never_adapts          linear      stationary               0.1  [-0.0, 0.2]           1.0000  inconclusive
+A_never_adapts          linear      noise_burst            193.9  [153.6, 227.6]        0.0028  WORSE
+A_never_adapts          linear      abrupt_mild            287.9  [143.8, 461.1]        0.0028  WORSE
+A_never_adapts          linear      abrupt_severe        -8927.0  [-9538.9, -8363.3]    0.0028  better
+A_never_adapts          linear      gradual_mild           286.4  [188.7, 395.4]        0.0028  WORSE
+A_never_adapts          linear      gradual_severe       -9137.9  [-9865.8, -8401.4]    0.0028  better
+A_never_adapts          linear      recurring           -12601.3  [-13002.3, -12181.6]  0.0028  better
+A_never_adapts          linear      high_noise           -8215.3  [-8962.6, -7471.8]    0.0028  better
+A_never_adapts          linear      sparse_feedback     -10078.6  [-10908.4, -9271.7]   0.0028  better
+A_never_adapts          linear      delayed_feedback     -9431.2  [-10130.6, -8796.2]   0.0028  better
+A_never_adapts          nonlinear   stationary              -0.6  [-3.4, 1.2]           1.0000  inconclusive
+A_never_adapts          nonlinear   noise_burst             58.8  [46.9, 71.0]          0.0029  WORSE
+A_never_adapts          nonlinear   abrupt_mild              7.5  [-5.9, 21.5]          1.0000  inconclusive
+A_never_adapts          nonlinear   abrupt_severe        -1349.9  [-1459.7, -1234.7]    0.0028  better
+A_never_adapts          nonlinear   gradual_mild             5.2  [-6.2, 18.3]          1.0000  inconclusive
+A_never_adapts          nonlinear   gradual_severe        -963.8  [-1070.5, -862.4]     0.0028  better
+A_never_adapts          nonlinear   recurring            -2420.4  [-2609.6, -2223.7]    0.0028  better
+A_never_adapts          nonlinear   high_noise           -1025.9  [-1185.2, -873.0]     0.0028  better
+A_never_adapts          nonlinear   sparse_feedback      -1795.5  [-2011.6, -1572.7]    0.0028  better
+A_never_adapts          nonlinear   delayed_feedback     -1598.6  [-1735.0, -1469.7]    0.0028  better
+B_sliding_200           linear      stationary            -435.8  [-490.8, -384.5]      0.0028  better
+B_sliding_200           linear      noise_burst           -384.3  [-482.2, -287.4]      0.0028  better
+B_sliding_200           linear      abrupt_mild           -364.0  [-514.1, -192.9]      0.0552  inconclusive
+B_sliding_200           linear      abrupt_severe        -1262.2  [-1385.2, -1144.9]    0.0028  better
+B_sliding_200           linear      gradual_mild          -350.5  [-465.6, -223.9]      0.0095  better
+B_sliding_200           linear      gradual_severe         163.7  [-192.7, 516.3]       1.0000  inconclusive
+B_sliding_200           linear      recurring            -3181.3  [-3610.3, -2755.1]    0.0028  better
+B_sliding_200           linear      high_noise           -1328.5  [-1604.6, -1040.9]    0.0028  better
+B_sliding_200           linear      sparse_feedback      -5541.2  [-6002.2, -5104.6]    0.0028  better
+B_sliding_200           linear      delayed_feedback     -1630.4  [-1818.0, -1448.7]    0.0028  better
+B_sliding_200           nonlinear   stationary            -107.6  [-130.5, -85.3]       0.0028  better
+B_sliding_200           nonlinear   noise_burst            -60.2  [-88.8, -31.4]        0.0384  better
+B_sliding_200           nonlinear   abrupt_mild            -41.2  [-55.7, -27.0]        0.0029  better
+B_sliding_200           nonlinear   abrupt_severe         -263.7  [-307.6, -201.1]      0.0028  better
+B_sliding_200           nonlinear   gradual_mild           -45.4  [-58.3, -31.9]        0.0028  better
+B_sliding_200           nonlinear   gradual_severe         118.5  [50.0, 190.2]         0.1729  inconclusive
+B_sliding_200           nonlinear   recurring             -832.6  [-977.3, -646.4]      0.0028  better
+B_sliding_200           nonlinear   high_noise            -204.4  [-281.1, -126.9]      0.0104  better
+B_sliding_200           nonlinear   sparse_feedback       -860.9  [-998.7, -691.5]      0.0028  better
+B_sliding_200           nonlinear   delayed_feedback      -348.8  [-424.5, -267.7]      0.0028  better
+B_sliding_800           linear      stationary             -19.3  [-34.2, -6.1]         0.0028  better
+B_sliding_800           linear      noise_burst            142.7  [101.6, 180.1]        0.0029  WORSE
+B_sliding_800           linear      abrupt_mild            251.9  [105.7, 426.4]        0.0250  WORSE
+B_sliding_800           linear      abrupt_severe        -4864.6  [-5084.5, -4654.0]    0.0028  better
+B_sliding_800           linear      gradual_mild           249.7  [146.4, 361.8]        0.0077  WORSE
+B_sliding_800           linear      gradual_severe       -2039.9  [-2557.9, -1575.8]    0.0028  better
+B_sliding_800           linear      recurring           -11643.9  [-12279.9, -11012.7]  0.0028  better
+B_sliding_800           linear      high_noise           -4189.4  [-4536.2, -3754.6]    0.0028  better
+B_sliding_800           linear      sparse_feedback     -10078.6  [-10908.4, -9271.7]   0.0028  better
+B_sliding_800           linear      delayed_feedback     -5232.0  [-5476.4, -4996.3]    0.0028  better
+B_sliding_800           nonlinear   stationary             -17.3  [-23.3, -11.8]        0.0028  better
+B_sliding_800           nonlinear   noise_burst             40.3  [28.1, 53.6]          0.0037  WORSE
+B_sliding_800           nonlinear   abrupt_mild              5.3  [-7.8, 18.9]          1.0000  inconclusive
+B_sliding_800           nonlinear   abrupt_severe         -847.9  [-910.2, -773.6]      0.0028  better
+B_sliding_800           nonlinear   gradual_mild             4.0  [-7.6, 16.4]          1.0000  inconclusive
+B_sliding_800           nonlinear   gradual_severe         -45.3  [-95.9, 5.4]          1.0000  inconclusive
+B_sliding_800           nonlinear   recurring            -2210.4  [-2437.4, -1978.8]    0.0028  better
+B_sliding_800           nonlinear   high_noise            -517.3  [-596.0, -442.8]      0.0028  better
+B_sliding_800           nonlinear   sparse_feedback      -1795.5  [-2011.6, -1572.7]    0.0028  better
+B_sliding_800           nonlinear   delayed_feedback      -926.5  [-986.0, -863.1]      0.0028  better
+C_cusum_reset           linear      stationary             -57.2  [-112.8, -12.5]       1.0000  inconclusive
+C_cusum_reset           linear      noise_burst           -160.0  [-224.5, -99.3]       0.0037  better
+C_cusum_reset           linear      abrupt_mild            133.4  [-26.8, 321.7]        1.0000  inconclusive
+C_cusum_reset           linear      abrupt_severe         -230.7  [-306.4, -148.7]      0.0037  better
+C_cusum_reset           linear      gradual_mild            23.9  [-101.8, 155.7]       1.0000  inconclusive
+C_cusum_reset           linear      gradual_severe        -299.6  [-828.4, 222.7]       1.0000  inconclusive
+C_cusum_reset           linear      recurring            -7614.3  [-8028.6, -7156.0]    0.0028  better
+C_cusum_reset           linear      high_noise             301.0  [2.4, 666.4]          1.0000  inconclusive
+C_cusum_reset           linear      sparse_feedback       -661.6  [-921.2, -386.9]      0.0068  better
+C_cusum_reset           linear      delayed_feedback      -335.7  [-423.4, -246.0]      0.0029  better
+C_cusum_reset           nonlinear   stationary             -45.0  [-73.8, -17.5]        0.3216  inconclusive
+C_cusum_reset           nonlinear   noise_burst           -126.6  [-149.9, -103.1]      0.0028  better
+C_cusum_reset           nonlinear   abrupt_mild            -17.4  [-46.9, 10.0]         1.0000  inconclusive
+C_cusum_reset           nonlinear   abrupt_severe          -73.9  [-170.6, 18.5]        1.0000  inconclusive
+C_cusum_reset           nonlinear   gradual_mild           -42.1  [-68.0, -16.8]        0.1729  inconclusive
+C_cusum_reset           nonlinear   gradual_severe          62.2  [-35.2, 156.6]        1.0000  inconclusive
+C_cusum_reset           nonlinear   recurring            -1064.2  [-1314.4, -816.0]     0.0028  better
+C_cusum_reset           nonlinear   high_noise            -121.8  [-301.7, 52.7]        1.0000  inconclusive
+C_cusum_reset           nonlinear   sparse_feedback        -78.0  [-355.0, 193.5]       1.0000  inconclusive
+C_cusum_reset           nonlinear   delayed_feedback      -138.0  [-326.9, 16.7]        1.0000  inconclusive
+C_cusum_recalibrated    linear      stationary             -36.4  [-109.5, 0.1]         1.0000  inconclusive
+C_cusum_recalibrated    linear      noise_burst           -161.4  [-249.2, -87.2]       0.0068  better
+C_cusum_recalibrated    linear      abrupt_mild            139.5  [-32.7, 331.0]        1.0000  inconclusive
+C_cusum_recalibrated    linear      abrupt_severe         -554.1  [-1249.5, -173.7]     0.0029  better
+C_cusum_recalibrated    linear      gradual_mild           -28.7  [-124.0, 81.7]        1.0000  inconclusive
+C_cusum_recalibrated    linear      gradual_severe        -737.8  [-1158.0, -316.1]     0.2025  inconclusive
+C_cusum_recalibrated    linear      recurring             -664.7  [-992.0, -280.8]      0.1241  inconclusive
+C_cusum_recalibrated    linear      high_noise             131.2  [-456.8, 623.8]       1.0000  inconclusive
+C_cusum_recalibrated    linear      sparse_feedback     -10126.4  [-10942.6, -9314.7]   0.0028  better
+C_cusum_recalibrated    linear      delayed_feedback      -714.5  [-1305.5, -288.5]     0.0029  better
+C_cusum_recalibrated    nonlinear   stationary              -6.8  [-20.4, 1.0]          1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   noise_burst           -127.9  [-150.5, -104.3]      0.0028  better
+C_cusum_recalibrated    nonlinear   abrupt_mild             29.3  [15.9, 43.5]          0.0323  WORSE
+C_cusum_recalibrated    nonlinear   abrupt_severe            8.5  [-27.2, 65.9]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   gradual_mild           -15.8  [-32.4, 0.4]          1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   gradual_severe          33.6  [-20.4, 94.3]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   recurring             -161.9  [-270.5, 6.5]         1.0000  inconclusive
+C_cusum_recalibrated    nonlinear   high_noise             196.7  [113.5, 276.8]        0.0029  WORSE
+C_cusum_recalibrated    nonlinear   sparse_feedback      -1804.3  [-2020.4, -1578.5]    0.0028  better
+C_cusum_recalibrated    nonlinear   delayed_feedback        20.1  [-38.5, 87.2]         1.0000  inconclusive
+D_challenger_200        linear      stationary            -285.6  [-331.5, -234.1]      0.0028  better
+D_challenger_200        linear      noise_burst           -157.1  [-235.0, -90.8]       0.0086  better
+D_challenger_200        linear      abrupt_mild           -148.0  [-307.4, 36.6]        1.0000  inconclusive
+D_challenger_200        linear      abrupt_severe        -1138.3  [-1251.5, -1023.5]    0.0028  better
+D_challenger_200        linear      gradual_mild          -182.0  [-290.7, -59.8]       0.3323  inconclusive
+D_challenger_200        linear      gradual_severe         271.8  [-79.0, 621.6]        1.0000  inconclusive
+D_challenger_200        linear      recurring            -3345.0  [-3784.5, -2899.3]    0.0028  better
+D_challenger_200        linear      high_noise            -973.7  [-1303.5, -564.3]     0.0163  better
+D_challenger_200        linear      sparse_feedback      -6011.0  [-6478.0, -5553.0]    0.0028  better
+D_challenger_200        linear      delayed_feedback     -1583.8  [-1816.5, -1349.5]    0.0028  better
+D_challenger_200        nonlinear   stationary             -68.9  [-82.5, -55.9]        0.0028  better
+D_challenger_200        nonlinear   noise_burst            -18.8  [-38.7, -0.0]         1.0000  inconclusive
+D_challenger_200        nonlinear   abrupt_mild            -20.3  [-36.3, -3.4]         1.0000  inconclusive
+D_challenger_200        nonlinear   abrupt_severe         -240.8  [-292.3, -176.8]      0.0029  better
+D_challenger_200        nonlinear   gradual_mild           -15.7  [-27.4, -4.2]         0.7585  inconclusive
+D_challenger_200        nonlinear   gradual_severe         133.4  [64.2, 206.4]         0.0558  inconclusive
+D_challenger_200        nonlinear   recurring             -849.4  [-983.4, -668.5]      0.0028  better
+D_challenger_200        nonlinear   high_noise            -110.1  [-211.6, -9.5]        1.0000  inconclusive
+D_challenger_200        nonlinear   sparse_feedback       -912.0  [-1054.1, -738.6]     0.0028  better
+D_challenger_200        nonlinear   delayed_feedback      -287.6  [-355.6, -207.2]      0.0029  better
+D_challenger_800        linear      stationary             -10.4  [-17.4, -4.2]         0.0028  better
+D_challenger_800        linear      noise_burst            153.5  [111.7, 189.2]        0.0029  WORSE
+D_challenger_800        linear      abrupt_mild            247.5  [101.5, 422.5]        0.0526  inconclusive
+D_challenger_800        linear      abrupt_severe        -5062.1  [-5294.4, -4840.8]    0.0028  better
+D_challenger_800        linear      gradual_mild           257.5  [156.3, 367.1]        0.0037  WORSE
+D_challenger_800        linear      gradual_severe       -2132.3  [-2580.2, -1723.4]    0.0028  better
+D_challenger_800        linear      recurring            -9794.2  [-10315.5, -9206.9]   0.0028  better
+D_challenger_800        linear      high_noise           -4331.4  [-4614.5, -3960.8]    0.0028  better
+D_challenger_800        linear      sparse_feedback     -10078.6  [-10908.4, -9271.7]   0.0028  better
+D_challenger_800        linear      delayed_feedback     -5393.4  [-5609.6, -5186.9]    0.0028  better
+D_challenger_800        nonlinear   stationary             -12.7  [-16.5, -9.0]         0.0028  better
+D_challenger_800        nonlinear   noise_burst             43.8  [30.7, 58.2]          0.0029  WORSE
+D_challenger_800        nonlinear   abrupt_mild              6.5  [-7.6, 21.2]          1.0000  inconclusive
+D_challenger_800        nonlinear   abrupt_severe         -883.9  [-940.5, -819.1]      0.0028  better
+D_challenger_800        nonlinear   gradual_mild             6.4  [-6.6, 21.0]          1.0000  inconclusive
+D_challenger_800        nonlinear   gradual_severe         -47.5  [-100.2, 16.6]        1.0000  inconclusive
+D_challenger_800        nonlinear   recurring            -1996.8  [-2208.6, -1782.3]    0.0028  better
+D_challenger_800        nonlinear   high_noise            -544.8  [-630.6, -465.0]      0.0028  better
+D_challenger_800        nonlinear   sparse_feedback      -1795.5  [-2011.6, -1572.7]    0.0028  better
+D_challenger_800        nonlinear   delayed_feedback      -985.3  [-1053.8, -911.1]     0.0028  better
+
+=== linear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       A_never_adapts                       0.989              0.039              0.010              0.000              0.000                nan                nan                nan              0.000          64800.000
+stationary       B_sliding_200                        0.938              0.411              0.013              0.000              0.000                nan                nan                nan             27.948          15100.000
+stationary       B_sliding_800                        0.983              0.066              0.010              0.000              0.000                nan                nan                nan              0.000          48400.000
+stationary       C_cusum_reset                        0.984              0.046              0.010              0.200              0.200                nan                nan                nan             57.168          60864.950
+stationary       C_cusum_recalibrated                 0.986              0.042              0.009              0.050              0.050                nan                nan                nan             36.457          63538.750
+stationary       D_challenger_200                     0.948              0.368              0.013             21.250             21.250                nan                nan                nan              6.720          46526.000
+stationary       D_challenger_800                     0.984              0.057              0.010             13.250             13.250                nan                nan                nan              0.000         114013.500
+stationary       E_governor                           0.989              0.042              0.011              0.000              0.000                nan                nan                nan              0.000          60508.800
+stationary       oracle_reset                         0.989              0.039              0.010              0.000              0.000                nan                nan                nan              0.000          64800.000
+noise_burst      A_never_adapts                       0.986              0.044              0.097              0.000              0.000                nan                nan                nan              0.000          64800.000
+noise_burst      B_sliding_200                        0.923              0.505              0.017              0.000              0.000                nan                nan                nan             63.049          15100.000
+noise_burst      B_sliding_800                        0.977              0.125              0.091              0.000              0.000                nan                nan                nan              0.000          48400.000
+noise_burst      C_cusum_reset                        0.939              0.324              0.136              1.150              1.150                nan                nan                nan            307.577          34746.700
+noise_burst      C_cusum_recalibrated                 0.939              0.310              0.137              1.100              1.100                nan                nan                nan            314.578          34373.100
+noise_burst      D_challenger_200                     0.940              0.435              0.019             20.300             20.300                nan                nan                nan             13.004          46995.000
+noise_burst      D_challenger_800                     0.978              0.107              0.093             11.350             11.350                nan                nan                nan              0.000         114419.500
+noise_burst      E_governor                           0.971              0.050              0.075              0.000              0.000                nan                nan                nan            193.590          58421.750
+noise_burst      oracle_reset                         0.986              0.044              0.097              0.000              0.000                nan                nan                nan              0.000          64800.000
+abrupt_mild      A_never_adapts                       0.893              0.519              0.121              0.000              0.000                nan                nan             53.150              0.000          64800.000
+abrupt_mild      B_sliding_200                        0.869              0.769              0.022              0.000              0.000                nan                nan             87.950            260.230          15100.000
+abrupt_mild      B_sliding_800                        0.920              0.459              0.079              0.000              0.000                nan                nan             53.150              0.000          48400.000
+abrupt_mild      C_cusum_reset                        0.952              0.144              0.015              0.100              1.150             22.000             22.000            114.800            179.792          34022.200
+abrupt_mild      C_cusum_recalibrated                 0.951              0.144              0.016              0.050              1.100             19.000             19.000            105.200            174.017          34693.200
+abrupt_mild      D_challenger_200                     0.897              0.618              0.025              6.150             23.900                nan             24.000             62.800            196.356          46046.500
+abrupt_mild      D_challenger_800                     0.919              0.463              0.079              0.000             17.800                nan            239.000             53.150              0.000         113674.500
+abrupt_mild      E_governor                           0.920              0.430              0.019              0.000              1.650             10.000             34.500            146.200              0.000          39922.250
+abrupt_mild      oracle_reset                         0.954              0.065              0.010              0.000              1.000                nan              0.000            108.300            178.455          34801.000
+abrupt_severe    A_never_adapts                       0.567              1.508              0.051              0.000              0.000                nan                nan            988.000              0.000          64800.000
+abrupt_severe    B_sliding_200                        0.870              0.868              0.010              0.000              0.000                nan                nan            178.550             53.056          15100.000
+abrupt_severe    B_sliding_800                        0.736              1.294              0.010              0.000              0.000                nan                nan            555.300              0.000          48400.000
+abrupt_severe    C_cusum_reset                        0.949              0.401              0.014              0.100              1.100             19.000             19.000            107.400            362.080          35041.400
+abrupt_severe    C_cusum_recalibrated                 0.923              0.422              0.021              0.050              1.050             19.000             19.000            141.600            363.987          35034.750
+abrupt_severe    D_challenger_200                     0.881              0.819              0.010              6.150             22.950                nan             24.500            186.300             41.252          46190.500
+abrupt_severe    D_challenger_800                     0.732              1.309              0.011              0.000             18.200                nan            239.000            564.500              0.000         113649.000
+abrupt_severe    E_governor                           0.951              0.490              0.025              0.000              1.000              9.000             40.500            118.050            251.510          35559.750
+abrupt_severe    oracle_reset                         0.958              0.111              0.009              0.000              1.000                nan              0.000             98.750            369.855          34801.000
+gradual_mild     A_never_adapts                       0.906              0.479              0.194              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_mild     B_sliding_200                        0.888              0.708              0.031              0.000              0.000                nan                nan             65.050            134.759          15100.000
+gradual_mild     B_sliding_800                        0.925              0.394              0.126              0.000              0.000                nan                nan             50.000              0.000          48400.000
+gradual_mild     C_cusum_reset                        0.935              0.185              0.040              0.100              1.150            261.000            261.000             50.000            281.083          32719.400
+gradual_mild     C_cusum_recalibrated                 0.933              0.173              0.036              0.050              1.350            244.000            244.000             50.000            335.254          30564.200
+gradual_mild     D_challenger_200                     0.905              0.657              0.036              6.150             26.550                nan             38.000             71.150            120.511          45760.500
+gradual_mild     D_challenger_800                     0.925              0.394              0.127              0.000             19.800                nan            239.000             50.000              0.000         113589.000
+gradual_mild     E_governor                           0.922              0.469              0.037              0.000              2.600            151.500            192.500             50.000              0.000          40243.350
+gradual_mild     oracle_reset                         0.912              0.278              0.063              0.000              1.000                nan              0.000             98.350            391.909          34801.000
+gradual_severe   A_never_adapts                       0.522              1.534              0.282              0.000              0.000                nan                nan             50.000              0.000          64800.000
+gradual_severe   B_sliding_200                        0.816              0.625              0.102              0.000              0.000                nan                nan             66.050            151.058          15100.000
+gradual_severe   B_sliding_800                        0.714              1.023              0.104              0.000              0.000                nan                nan             50.000              0.000          48400.000
+gradual_severe   C_cusum_reset                        0.772              0.315              0.061              0.100              2.450            120.000            120.000             50.000            558.519          25306.300
+gradual_severe   C_cusum_recalibrated                 0.752              0.359              0.066              0.050              1.850            105.000            105.000             50.000            495.746          26235.400
+gradual_severe   D_challenger_200                     0.829              0.566              0.106              6.150             27.000                nan             35.500             73.400            223.630          45640.500
+gradual_severe   D_challenger_800                     0.710              1.035              0.104              0.000             19.850                nan            239.000             50.000              0.000         113603.000
+gradual_severe   E_governor                           0.794              0.733              0.090              0.000              4.100             69.500             97.500             50.000              1.462          47706.300
+gradual_severe   oracle_reset                         0.635              0.684              0.066              0.000              1.000                nan              0.000             98.400            365.502          34801.000
+recurring        A_never_adapts                       0.403              1.770              0.167              0.000              0.000                nan                nan            400.000              0.000          64800.000
+recurring        B_sliding_200                        0.733              1.307              0.013              0.000              0.000                nan                nan            182.200            265.737          15100.000
+recurring        B_sliding_800                        0.333              1.636              0.118              0.000              0.000                nan                nan            400.000              0.000          48400.000
+recurring        C_cusum_reset                        0.579              1.436              0.099              0.100              1.500             19.000             19.000            107.150            484.924          36039.450
+recurring        C_cusum_recalibrated                 0.880              0.702              0.033              0.000              3.050             19.000             19.000            106.250            933.867          17968.700
+recurring        D_challenger_200                     0.729              1.296              0.014              3.050             27.800                nan             24.000            176.400            253.638          45553.500
+recurring        D_challenger_800                     0.400              1.581              0.081              0.000              7.500                nan                nan            400.000              0.000         116783.500
+recurring        E_governor                           0.909              0.753              0.030              0.000              3.600              9.000             41.000            110.600            301.387          33860.250
+recurring        oracle_reset                         0.900              0.178              0.010              0.000              3.000                nan              0.000             98.500           1165.124          16803.000
+high_noise       A_never_adapts                       0.542              1.505              0.044              0.000              0.000                nan                nan            962.350              0.000          64800.000
+high_noise       B_sliding_200                        0.775              1.134              0.008              0.000              0.000                nan                nan            168.300            395.254          15100.000
+high_noise       B_sliding_800                        0.710              1.315              0.022              0.000              0.000                nan                nan            548.800              0.000          48400.000
+high_noise       C_cusum_reset                        0.887              0.495              0.015              0.150              1.150             22.000             22.000            152.200            397.769          34378.750
+high_noise       C_cusum_recalibrated                 0.886              0.487              0.016              0.050              1.050             19.000             19.000            144.550            397.845          34903.300
+high_noise       D_challenger_200                     0.799              1.066              0.012              6.550             23.850                nan             24.000            182.650            321.473          46189.500
+high_noise       D_challenger_800                     0.706              1.324              0.021              0.000             17.150                nan            240.000            553.600              0.000         113655.000
+high_noise       E_governor                           0.854              0.748              0.018              0.000              1.300             10.000             33.000            273.550              0.000          41788.000
+high_noise       oracle_reset                         0.916              0.225              0.010              0.000              1.000                nan              0.000            119.700            369.855          34801.000
+sparse_feedback  A_never_adapts                       0.399              1.628              0.098              0.000              0.000                nan                nan            990.550           1082.449           3924.000
+sparse_feedback  B_sliding_200                        0.584              1.518              0.027              0.000              0.000                nan                nan            651.200           1214.362           2960.000
+sparse_feedback  B_sliding_800                        0.399              1.628              0.098              0.000              0.000                nan                nan            990.550           1082.449           3924.000
+sparse_feedback  C_cusum_reset                        0.787              0.555              0.025              0.150              1.150             35.650             35.650            253.900           2604.193           2177.400
+sparse_feedback  C_cusum_recalibrated                 0.397              1.628              0.103              0.000              0.050            612.000            612.000            984.400           1155.637           3866.750
+sparse_feedback  D_challenger_200                     0.571              1.544              0.031              0.000              4.150                nan            345.800            666.450           1118.886           7094.500
+sparse_feedback  D_challenger_800                     0.399              1.628              0.098              0.000              0.000                nan                nan            990.550           1082.449           3924.000
+sparse_feedback  E_governor                           0.808              0.939              0.070              0.000              1.000             20.550            143.100            276.450           1975.084           2788.750
+sparse_feedback  oracle_reset                         0.807              0.222              0.016              0.000              1.000                nan              2.950            242.400           2623.489           2061.350
+delayed_feedback A_never_adapts                       0.538              1.604              0.083              0.000              0.000                nan                nan            952.400            101.329          61620.000
+delayed_feedback B_sliding_200                        0.823              1.027              0.028              0.000              0.000                nan                nan            215.350            229.031          14700.000
+delayed_feedback B_sliding_800                        0.693              1.426              0.015              0.000              0.000                nan                nan            566.450            101.329          46800.000
+delayed_feedback C_cusum_reset                        0.918              0.607              0.024              0.050              1.050             44.000             44.000            145.650            551.931          33222.900
+delayed_feedback C_cusum_recalibrated                 0.890              0.647              0.029              0.100              1.000             44.000             44.000            166.000            533.791          33837.550
+delayed_feedback D_challenger_200                     0.831              1.036              0.031              5.650             22.650                nan             23.000            221.650            173.725          45332.500
+delayed_feedback D_challenger_800                     0.689              1.426              0.015              0.000             17.500                nan            264.000            580.150            101.329         109549.000
+delayed_feedback E_governor                           0.928              0.659              0.033              0.000              1.400              9.500             59.000            144.800            250.381          31198.100
+delayed_feedback oracle_reset                         0.928              0.465              0.017              0.000              1.000                nan             25.000            136.800            605.056          32821.000
+
+=== nonlinear: secondary metrics, means over seeds (nan: not applicable or never happened) ===
+scenario         condition                 optimal_fraction    prediction_rmse     coverage_error    false_revisions          revisions  detection_latency  adaptation_latenc      recovery_time  cold_start_regret        rows_fitted
+stationary       A_never_adapts                       0.963              0.054              0.010              0.000              0.000                nan                nan                nan              3.052          64800.000
+stationary       B_sliding_200                        0.903              1.472              0.009              0.000              0.000                nan                nan                nan             45.939          15100.000
+stationary       B_sliding_800                        0.954              0.115              0.008              0.000              0.000                nan                nan                nan              3.052          48400.000
+stationary       C_cusum_reset                        0.947              0.078              0.010              0.400              0.400                nan                nan                nan             46.691          58135.200
+stationary       C_cusum_recalibrated                 0.961              0.056              0.009              0.050              0.050                nan                nan                nan              8.939          63412.200
+stationary       D_challenger_200                     0.910              1.301              0.008             20.500             20.500                nan                nan                nan             22.269          46596.500
+stationary       D_challenger_800                     0.955              0.103              0.008             13.300             13.300                nan                nan                nan              3.052         114041.000
+stationary       E_governor                           0.960              0.058              0.011              0.050              0.050                nan                nan                nan              1.836          60305.400
+stationary       oracle_reset                         0.963              0.054              0.010              0.000              0.000                nan                nan                nan              3.052          64800.000
+noise_burst      A_never_adapts                       0.955              0.061              0.097              0.000              0.000                nan                nan                nan              3.052          64800.000
+noise_burst      B_sliding_200                        0.887              2.073              0.022              0.000              0.000                nan                nan                nan             48.049          15100.000
+noise_burst      B_sliding_800                        0.941              0.124              0.094              0.000              0.000                nan                nan                nan              3.052          48400.000
+noise_burst      C_cusum_reset                        0.835              2.162              0.131              1.200              1.200                nan                nan                nan            139.580          36450.000
+noise_burst      C_cusum_recalibrated                 0.827              2.707              0.133              1.050              1.050                nan                nan                nan            130.432          34698.950
+noise_burst      D_challenger_200                     0.897              1.581              0.025             18.950             18.950                nan                nan                nan             23.561          47277.500
+noise_burst      D_challenger_800                     0.942              0.115              0.094             11.950             11.950                nan                nan                nan              3.052         114314.000
+noise_burst      E_governor                           0.937              0.158              0.076              0.050              0.050                nan                nan                nan             60.753          58168.050
+noise_burst      oracle_reset                         0.955              0.061              0.097              0.000              0.000                nan                nan                nan              3.052          64800.000
+abrupt_mild      A_never_adapts                       0.599              0.299              0.047              0.000              0.000                nan                nan             86.150              3.052          64800.000
+abrupt_mild      B_sliding_200                        0.753              1.785              0.013              0.000              0.000                nan                nan             53.850             22.969          15100.000
+abrupt_mild      B_sliding_800                        0.673              0.267              0.030              0.000              0.000                nan                nan             86.150              3.052          48400.000
+abrupt_mild      C_cusum_reset                        0.765              0.207              0.025              0.300              1.000            114.385            114.385            100.800             65.585          41595.750
+abrupt_mild      C_cusum_recalibrated                 0.885              0.191              0.016              0.000              1.000             47.000             47.000            121.000             40.078          34618.450
+abrupt_mild      D_challenger_200                     0.752              0.294              0.012              5.250             22.650                nan             27.000             70.050             11.560          46358.000
+abrupt_mild      D_challenger_800                     0.661              0.265              0.030              0.000             17.000                nan            239.000             86.150              3.052         113636.500
+abrupt_mild      E_governor                           0.730              0.225              0.023              0.050              1.250             19.000             66.500            111.150              1.836          43551.300
+abrupt_mild      oracle_reset                         0.901              0.087              0.011              0.000              1.000                nan              0.000            105.500             50.557          34801.000
+abrupt_severe    A_never_adapts                       0.520              0.865              0.015              0.000              0.000                nan                nan            937.000              3.052          64800.000
+abrupt_severe    B_sliding_200                        0.822             10.856              0.008              0.000              0.000                nan                nan            206.500            108.536          15100.000
+abrupt_severe    B_sliding_800                        0.706              0.741              0.019              0.000              0.000                nan                nan            471.400              5.802          48400.000
+abrupt_severe    C_cusum_reset                        0.895              1.025              0.019              0.300              1.300             31.000             31.000            127.550            155.381          34111.200
+abrupt_severe    C_cusum_recalibrated                 0.911              1.068              0.016              0.000              1.000             19.000             19.000            113.000            115.631          35310.000
+abrupt_severe    D_challenger_200                     0.827              4.336              0.010              5.250             21.850                nan             19.500            216.700             82.886          46331.500
+abrupt_severe    D_challenger_800                     0.703              0.754              0.018              0.000             17.050                nan            239.500            505.400              3.052         113589.500
+abrupt_severe    E_governor                           0.897              0.536              0.025              0.050              1.100              9.500             45.000            142.450             79.092          34342.600
+abrupt_severe    oracle_reset                         0.914              0.104              0.013              0.000              1.000                nan              0.000            106.150            142.270          34801.000
+gradual_mild     A_never_adapts                       0.699              0.278              0.080              0.000              0.000                nan                nan             50.000              3.052          64800.000
+gradual_mild     B_sliding_200                        0.808              1.111              0.013              0.000              0.000                nan                nan             52.000             18.200          15100.000
+gradual_mild     B_sliding_800                        0.756              0.235              0.047              0.000              0.000                nan                nan             50.000              3.052          48400.000
+gradual_mild     C_cusum_reset                        0.788              0.249              0.044              0.300              1.050            439.000            439.000             50.000             70.247          41832.650
+gradual_mild     C_cusum_recalibrated                 0.840              0.225              0.030              0.000              1.050            409.000            409.000             50.000             56.215          35751.600
+gradual_mild     D_challenger_200                     0.817              0.718              0.012              5.250             23.100                nan             50.000             50.950              9.827          46237.000
+gradual_mild     D_challenger_800                     0.755              0.231              0.048              0.000             18.250                nan            240.000             50.000              3.052         113479.500
+gradual_mild     E_governor                           0.770              0.197              0.030              0.050              1.350            262.500            364.000             50.000              1.836          45448.600
+gradual_mild     oracle_reset                         0.724              0.181              0.024              0.000              1.000                nan              0.000            103.850            127.349          34801.000
+gradual_severe   A_never_adapts                       0.494              0.804              0.130              0.000              0.000                nan                nan             50.000              3.052          64800.000
+gradual_severe   B_sliding_200                        0.738              3.232              0.048              0.000              0.000                nan                nan             51.350             70.737          15100.000
+gradual_severe   B_sliding_800                        0.660              0.490              0.043              0.000              0.000                nan                nan             50.000              3.052          48400.000
+gradual_severe   C_cusum_reset                        0.727              0.325              0.052              0.300              1.950            224.000            224.000             50.000            136.906          27531.750
+gradual_severe   C_cusum_recalibrated                 0.723              0.350              0.041              0.000              1.650            158.000            158.000             50.000            117.122          27769.150
+gradual_severe   D_challenger_200                     0.736              1.093              0.045              5.250             24.650                nan             43.000             52.450             52.543          46069.000
+gradual_severe   D_challenger_800                     0.656              0.495              0.042              0.000             18.700                nan            239.000             50.000              3.052         113547.000
+gradual_severe   E_governor                           0.657              0.393              0.044              0.050              1.750            104.000            146.000             50.000              1.836          59857.950
+gradual_severe   oracle_reset                         0.559              0.533              0.031              0.000              1.000                nan              0.000            103.900            114.200          34801.000
+recurring        A_never_adapts                       0.359              1.133              0.085              0.000              0.000                nan                nan            400.000              3.052          64800.000
+recurring        B_sliding_200                        0.654             37.104              0.017              0.000              0.000                nan                nan            237.050            224.451          15100.000
+recurring        B_sliding_800                        0.341              1.157              0.054              0.000              0.000                nan                nan            400.000              5.695          48400.000
+recurring        C_cusum_reset                        0.641              0.828              0.066              0.200              2.350             23.000             23.000            114.400            267.533          27124.750
+recurring        C_cusum_recalibrated                 0.818              0.444              0.029              0.000              3.050             19.000             19.000            113.050            331.357          17849.000
+recurring        D_challenger_200                     0.649             12.571              0.013              2.750             25.850                nan             24.500            245.750            184.115          45826.500
+recurring        D_challenger_800                     0.393              1.064              0.048              0.000              6.850                nan                nan            400.000              3.052         117041.000
+recurring        E_governor                           0.859              0.578              0.029              0.000              3.550              9.500             50.000            137.800            106.324          33928.300
+recurring        oracle_reset                         0.840              0.152              0.011              0.000              3.000                nan              0.000            106.550            409.691          16803.000
+high_noise       A_never_adapts                       0.452              0.874              0.020              0.000              0.000                nan                nan            805.300              3.052          64800.000
+high_noise       B_sliding_200                        0.619             26.339              0.011              0.000              0.000                nan                nan            222.350            252.730          15100.000
+high_noise       B_sliding_800                        0.583              0.749              0.015              0.000              0.000                nan                nan            497.200             18.451          48400.000
+high_noise       C_cusum_reset                        0.637              0.756              0.020              0.300              1.400             68.412             68.412            320.850            181.500          36567.900
+high_noise       C_cusum_recalibrated                 0.711              0.931              0.015              0.000              1.050             40.000             40.000            198.050            124.132          34575.850
+high_noise       D_challenger_200                     0.640             32.350              0.010              5.450             22.000                nan             25.000            225.200            177.269          46240.500
+high_noise       D_challenger_800                     0.578              0.758              0.016              0.000             15.250                nan            240.000            491.600             13.914         113784.000
+high_noise       E_governor                           0.638              0.532              0.019              0.000              1.050             22.000             71.000            311.550              1.836          34565.200
+high_noise       oracle_reset                         0.750              0.272              0.011              0.000              1.000                nan              0.000            144.300            142.270          34801.000
+sparse_feedback  A_never_adapts                       0.308              1.083              0.075              0.000              0.000                nan                nan           1000.000            397.532           3924.000
+sparse_feedback  B_sliding_200                        0.502              0.933              0.023              0.000              0.000                nan                nan            671.950            469.580           2960.000
+sparse_feedback  B_sliding_800                        0.308              1.083              0.075              0.000              0.000                nan                nan           1000.000            397.532           3924.000
+sparse_feedback  C_cusum_reset                        0.665              0.473              0.040              0.200              1.100             67.000             67.000            260.000            890.148           2203.400
+sparse_feedback  C_cusum_recalibrated                 0.307              1.084              0.077              0.000              0.050            826.000            826.000           1000.000            416.382           3891.200
+sparse_feedback  D_challenger_200                     0.492              1.945              0.027              0.000              3.950                nan            351.900            694.300            445.499           7108.500
+sparse_feedback  D_challenger_800                     0.308              1.083              0.075              0.000              0.000                nan                nan           1000.000            397.532           3924.000
+sparse_feedback  E_governor                           0.664              2.397              0.089              0.000              1.300             27.550            168.750            383.150            656.747           2426.850
+sparse_feedback  oracle_reset                         0.723              0.209              0.017              0.000              1.000                nan              2.950            261.400            919.445           2061.350
+delayed_feedback A_never_adapts                       0.462              0.957              0.037              0.000              0.000                nan                nan            989.500             56.063          61620.000
+delayed_feedback B_sliding_200                        0.775              5.323              0.018              0.000              0.000                nan                nan            250.250            216.979          14700.000
+delayed_feedback B_sliding_800                        0.667              0.822              0.008              0.000              0.000                nan                nan            534.300             56.063          46800.000
+delayed_feedback C_cusum_reset                        0.839              0.974              0.028              0.350              1.300             45.111             45.111            198.150            230.597          33564.550
+delayed_feedback C_cusum_recalibrated                 0.879              2.400              0.027              0.000              1.050             44.000             44.000            146.900            190.326          33050.550
+delayed_feedback D_challenger_200                     0.789              5.302              0.017              4.450             21.300                nan             28.000            230.050            172.586          45452.500
+delayed_feedback D_challenger_800                     0.653              0.835              0.011              0.000             16.000                nan            264.000            562.600             56.063         109593.000
+delayed_feedback E_governor                           0.862              1.240              0.037              0.200              1.350              9.500             70.000            183.050            114.189          35458.150
+delayed_feedback oracle_reset                         0.890              0.739              0.018              0.000              1.000                nan             25.000            137.000            205.689          32821.000
+
+=== recurring regimes: regret in the first 100 trials of each regime ===
+environment condition                     first_shift   return_to_first  return_to_second  rollbacks
+linear      A_never_adapts                     1947.0            1055.4            1799.7        nan
+linear      B_sliding_200                      1325.8            1195.5            1255.5        nan
+linear      B_sliding_800                      1947.0            1245.9             958.0        nan
+linear      C_cusum_reset                       702.5            1859.7             662.2        nan
+linear      C_cusum_recalibrated                682.2             638.4             673.5        nan
+linear      D_challenger_200                   1337.7            1282.8            1343.0        nan
+linear      D_challenger_800                   1947.0            1175.8            1091.7        nan
+linear      E_governor                          484.0             334.7             447.5       2.25
+linear      oracle_reset                        422.6             370.8             431.5        nan
+nonlinear   A_never_adapts                      372.1             268.1             369.6        nan
+nonlinear   B_sliding_200                       267.1             291.8             283.6        nan
+nonlinear   B_sliding_800                       372.1             294.7             193.9        nan
+nonlinear   C_cusum_reset                       187.1             328.3             281.0        nan
+nonlinear   C_cusum_recalibrated                179.6             180.6             169.9        nan
+nonlinear   D_challenger_200                    267.5             301.0             288.6        nan
+nonlinear   D_challenger_800                    372.1             290.0             252.2        nan
+nonlinear   E_governor                          169.4              53.4              67.2       2.05
+nonlinear   oracle_reset                        144.9             138.5             141.5        nan
+
+real	2m19.190s
+user	8m28.998s
+sys	0m0.260s
