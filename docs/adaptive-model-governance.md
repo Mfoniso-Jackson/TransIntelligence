@@ -15,8 +15,9 @@ Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.
 [23](../experiments/exp23_integrated_agency/RESULTS.md), [24](../experiments/exp24_noise_aware_suspension/RESULTS.md),
 [25](../experiments/exp25_learning_to_investigate/RESULTS.md),
 [26](../experiments/exp26_local_and_costly_revision/RESULTS.md),
-[27](../experiments/exp27_local_and_priced_revision/RESULTS.md) and
-[28](../experiments/exp28_self_model/RESULTS.md). Experiments
+[27](../experiments/exp27_local_and_priced_revision/RESULTS.md),
+[28](../experiments/exp28_self_model/RESULTS.md) and
+[29](../experiments/exp29_long_lived_self_model/RESULTS.md). Experiments
 21, 22, 23 and 25 used the governor's earlier suspension rule, and all
 before 27 replaced the whole model at once.
 
@@ -122,13 +123,16 @@ This rests on one family of synthetic environments.
 - Under high noise in the nonlinear environment it loses to the
   calibrated reset, and under mild linear change to not adapting
   (experiment 27).
+- When changes are frequent (every 200 trials) it answers only 56 to 63%
+  of them before the next. A learner told what changed had 60 to 73% less
+  regret (experiment 29).
 - Refits that overturn old knowledge are not weighed against the price.
 - Investigation still costs a little when nothing changes, and no policy
   tested can know in advance that it will not.
 
 ## Next
 
-Phase 9 has had **one narrow test**, and its self-model was not adopted
+Phase 9 has had **two tests**, and neither self-model was adopted
 ([phase9-self-model.md](phase9-self-model.md)). The test corrected an
 earlier reading of the failures above: the governor is not mainly late
 under high noise. After switching it goes on trusting answers it has not
