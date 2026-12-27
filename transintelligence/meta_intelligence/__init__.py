@@ -7,11 +7,13 @@ from .investigation import (
     ValueOfInformationInvestigator, choose_investigation, expected_value_of_probing,
 )
 from .learned_change import LearningInvestigator
+from .local_revision import still_valid
 from .model_registry import DataReference, Evaluation, ModelRecord, ModelRegistry, ModelStatus
 from .monitor import (
     Assumption, AssumptionCheck, AssumptionMonitor, AssumptionStatus, Belief, BeliefMonitor, BeliefRevision,
     ValidityCondition, combine_evidence,
 )
+from .revision_value import RevisionValue
 from .uncertainty import ResidualRecord, UncertaintyReport, assess_uncertainty
 
 __all__ = [
@@ -23,5 +25,6 @@ __all__ = [
     "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
     "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
     "BeliefRevision", "ValidityCondition", "combine_evidence",
+    "RevisionValue", "still_valid",
     "ResidualRecord", "UncertaintyReport", "assess_uncertainty",
 ]

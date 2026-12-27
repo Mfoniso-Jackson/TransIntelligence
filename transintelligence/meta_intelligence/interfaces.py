@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Hashable
 
 from transintelligence.world_models import FunctionalForm
 from .diagnostics import Diagnosis
@@ -43,3 +44,4 @@ class GovernanceDecision:
     diagnosis: Diagnosis | None = None
     log_evidence: float | None = None  # log likelihood ratio in favour of a promoted challenger
     reason: str = ""
+    overturned: frozenset[Hashable] = frozenset()  # actions an UPDATE stopped answering from pre-change data

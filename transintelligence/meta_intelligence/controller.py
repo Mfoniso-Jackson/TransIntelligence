@@ -32,8 +32,10 @@ from transintelligence.prediction import Prediction, Transition
 from transintelligence.world_models import FunctionalForm, ProbabilisticDynamicsModel
 from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics, consistent_error_p_value
 from .interfaces import GovernanceDecision, ModelSpec, RevisionAction
+from .local_revision import by_action, still_valid
 from .model_registry import DataReference, ModelRecord, ModelRegistry, ModelStatus
 from .monitor import AssumptionCheck, AssumptionMonitor
+from .revision_value import RevisionValue
 from .uncertainty import ResidualRecord, UncertaintyReport, assess_uncertainty
 
 
@@ -53,6 +55,7 @@ class GovernorConfig:
     require_evidence: bool = True    # False: promote on any lead after the minimum evaluations
     suspend_mean_z2: float | None = 25.0  # None: never suspend
     suspend_alpha: float | None = 0.05   # also require errors that lean one way per action; None: size alone suffices
+    local_alpha: float | None = None  # keep pre-change data of actions not shown to differ at this level; None: discard all
 
 
 @dataclass
@@ -60,16 +63,21 @@ class _Challenger:
     record: ModelRecord
     spec: ModelSpec
     recalled: bool
+    data: list[Transition] = field(default_factory=list, repr=False)  # what a fresh challenger was fitted to
     log_evidence: float = 0.0
     evaluations: int = 0
     own_squared_error: float = 0.0
     incumbent_squared_error: float = 0.0
 
 
+Older = dict[Hashable, list[Transition]]  # pre-change data by action
+
+
 @dataclass
 class _Challenge:
     onset: int
     diagnosis: Diagnosis
+    older: Older = field(default_factory=dict)
     challengers: list[_Challenger] = field(default_factory=list)
     outcomes: int = 0
 
@@ -77,15 +85,17 @@ class _Challenge:
 class AdaptiveModelGovernor:
     def __init__(self, specs: Sequence[ModelSpec] = (ModelSpec.of(FunctionalForm.LINEAR),),
                  config: GovernorConfig = GovernorConfig(), diagnostics: ModelDiagnostics | None = None,
-                 registry: ModelRegistry | None = None) -> None:
+                 registry: ModelRegistry | None = None, value: RevisionValue | None = None) -> None:
         """`specs[0]` is the initial model family; the others are tried
-        as challengers whenever a challenge opens."""
+        as challengers whenever a challenge opens. With `value`, a
+        challenger must also be worth the price of replacing the model."""
         if not specs:
             raise ValueError("at least one model specification is required")
         self.specs = tuple(specs)
         self.config = config
         self.diagnostics = diagnostics or ModelDiagnostics()
         self.registry = registry or ModelRegistry()
+        self.value = value
         self.decisions: list[GovernanceDecision] = []
         self.suspended = False
         self.rows_fitted = 0
@@ -93,6 +103,11 @@ class AdaptiveModelGovernor:
         self._times: list[int] = []
         self._spec_of: dict[str, ModelSpec] = {}
         self._intervals: list[tuple[int, int | None]] = [(0, None)]  # log times the serving model may train on
+        self._older: Older = {}  # data from before those intervals, used for actions found unchanged
+        # Each served model's own-regime log times and older data. Its training
+        # reference would not do: that also covers older data it pooled.
+        self._regime_of: dict[str, tuple[tuple[tuple[int, int], ...], Older]] = {}
+        self._on_older: set[Hashable] = set()  # actions still answered using data from before the last change
         self._residuals: list[ResidualRecord] = []  # serving model's, since it began to serve
         self._predictions: list[Prediction] = []
         self._challenge: _Challenge | None = None
@@ -187,7 +202,7 @@ class AdaptiveModelGovernor:
     def _refit(self, now: int, diagnosis: Diagnosis) -> GovernanceDecision | None:
         """A new version of the serving model on data from its own regime."""
         serving = self.registry.serving
-        data = self._training_data(self._intervals)
+        data = self._with_older(self._training_data(self._intervals), self._older, self._spec_of[serving.id])
         if diagnosis.pattern is ErrorPattern.TRANSIENT_NOISE:
             # Do not learn from the disturbance itself.
             data = [t for t in data if t.time < diagnosis.onset_time or t.time > now - self.diagnostics.recent]
@@ -196,14 +211,17 @@ class AdaptiveModelGovernor:
         if record is None:
             return None
         self.registry.promote(record.id, now, "refit", supersede=True)
-        return GovernanceDecision(now, RevisionAction.UPDATE, record.id, diagnosis, reason="refit on in-regime data")
+        self._regime_of[record.id] = (_reference(self._training_data(self._intervals)).intervals, self._older)
+        previously, self._on_older = self._on_older, self._answered_by_older(data)
+        return GovernanceDecision(now, RevisionAction.UPDATE, record.id, diagnosis, reason="refit on in-regime data",
+                                  overturned=frozenset(previously - self._on_older))
 
     # -- challenges ----------------------------------------------------
 
     def _open_challenge(self, now: int, diagnosis: Diagnosis) -> GovernanceDecision:
         serving = self.registry.serving
         self.registry.set_status(serving.id, ModelStatus.DEGRADED, now, diagnosis.pattern.value)
-        self._challenge = _Challenge(diagnosis.onset_time, diagnosis)
+        self._challenge = _Challenge(diagnosis.onset_time, diagnosis, self._data_before(diagnosis))
         if self.config.recall_retired:
             retired = self.registry.records(ModelStatus.RETIRED)
             retired.sort(key=lambda r: r.status_history[-1][0], reverse=True)
@@ -227,18 +245,19 @@ class AdaptiveModelGovernor:
         version that existed before that outcome was seen."""
         challenge = self._challenge
         start = 0 if challenge.diagnosis.pattern is ErrorPattern.MISSPECIFICATION else challenge.onset
-        data = self._training_data([(start, None)])
+        recent = self._training_data([(start, None)])
         for spec in self.specs:
+            data = self._with_older(recent, challenge.older, spec)
             old = next((c for c in challenge.challengers if not c.recalled and c.spec is spec), None)
             record = self._fit(spec, data, now, old.record.id if old else self._serving_id,
                                f"challenger after {challenge.diagnosis.pattern.value}")
             if record is None:
                 continue
             if old is None:
-                challenge.challengers.append(_Challenger(record, spec, recalled=False))
+                challenge.challengers.append(_Challenger(record, spec, recalled=False, data=data))
             else:
                 self.registry.set_status(old.record.id, ModelStatus.REJECTED, now, "replaced by a newer refit")
-                old.record = record
+                old.record, old.data = record, data
 
     def _score_challengers(self, transition: Transition, incumbent: Prediction) -> None:
         if self._challenge is None:
@@ -287,7 +306,7 @@ class AdaptiveModelGovernor:
             return None
         best = max(eligible, key=lambda c: c.log_evidence)
         threshold = math.log(len(challenge.challengers) / self.config.alpha) if self.config.require_evidence else 0.0
-        if best.log_evidence <= threshold:
+        if best.log_evidence <= threshold or not self._worth_it(best, now):
             return None
         outgoing = self._serving_id
         self.registry.evaluate(best.record.id, now, {"log_evidence": best.log_evidence, "n": best.evaluations},
@@ -296,11 +315,14 @@ class AdaptiveModelGovernor:
         start = 0 if challenge.diagnosis.pattern is ErrorPattern.MISSPECIFICATION else challenge.onset
         if best.recalled:
             # Its own old data plus everything since the change back.
-            self._intervals = [*((a, b) for a, b in best.record.training_data.intervals), (start, None)]
+            own, self._older = self._regime_of.get(best.record.id, (best.record.training_data.intervals, {}))
+            self._intervals = [*own, (start, None)]
             self.registry.rollback(now, "recalled for a returning regime", to=best.record.id)
         else:
-            self._intervals = [(start, None)]
+            self._intervals, self._older = [(start, None)], challenge.older
+            self._regime_of[best.record.id] = (_reference(self._training_data(self._intervals)).intervals, self._older)
             self.registry.promote(best.record.id, now, "challenger outpredicted the incumbent")
+        self._on_older = self._answered_by_older(best.data)  # empty data if recalled
         self._residuals, self._predictions = [], []
         self._challenge = None
         self.suspended = False
@@ -308,6 +330,18 @@ class AdaptiveModelGovernor:
         action = RevisionAction.ROLLBACK if best.recalled else RevisionAction.SWITCH
         return GovernanceDecision(now, action, best.record.id, challenge.diagnosis, best.log_evidence,
                                   f"replaced {outgoing} on likelihood evidence")
+
+    def _worth_it(self, challenger: _Challenger, now: int) -> bool:
+        if self.value is None:
+            return True
+        model, actions = challenger.record.model, self._coverage()
+        known = model.known_actions()
+        forecasts = []
+        for t in self._log[-50:]:
+            incumbent = {a: self.predict(t.state, a).mean for a in actions}
+            forecasts.append((incumbent, {a: model.predict(t.state, a) if a in known else m
+                                          for a, m in incumbent.items()}))
+        return self.value.net(now, challenger.log_evidence, len(self._challenge.challengers), forecasts) > 0
 
     def _close_challenge(self, now: int) -> GovernanceDecision:
         """No challenger earned promotion: reinstate the incumbent."""
@@ -369,6 +403,30 @@ class AdaptiveModelGovernor:
             high = len(self._times) if end is None else bisect_left(self._times, end + 1)
             picked.update(range(low, high))
         return [self._log[i] for i in sorted(picked)[-self.config.max_training_samples:]]
+
+    def _data_before(self, diagnosis: Diagnosis) -> Older:
+        """What the incumbent was trained on, up to the suspected change."""
+        if self.config.local_alpha is None or diagnosis.pattern is ErrorPattern.MISSPECIFICATION:
+            return {}
+        spec = self._spec_of[self._serving_id]
+        data = self._with_older(self._training_data(self._intervals), self._older, spec)
+        return by_action([t for t in data if t.time < diagnosis.onset_time])
+
+    def _with_older(self, recent: list[Transition], older: Older, spec: ModelSpec) -> list[Transition]:
+        """Adds pre-change data for the actions it still describes. Asked
+        again at every fit, so more evidence can overturn the answer."""
+        if not older:
+            return recent
+        sigma = self.registry.serving.model.noise_sigma
+        kept = still_valid(older, by_action(recent), spec.form, sigma, self.config.local_alpha)
+        return sorted([*recent, *(t for a in kept for t in older[a])], key=lambda t: t.time)
+
+    def _answered_by_older(self, data: Sequence[Transition]) -> set[Hashable]:
+        """Actions the serving model, trained on `data`, answers for with
+        help from before the change: by inheritance or by pooling."""
+        used = {id(t) for t in data}
+        pooled = {a for a, ts in self._older.items() if ts and id(ts[0]) in used}
+        return pooled | {a for a, record in self._coverage().items() if record.id != self._serving_id}
 
     def _fit(self, spec: ModelSpec, data: list[Transition], now: int, parent_id: str | None,
              reason: str) -> ModelRecord | None:

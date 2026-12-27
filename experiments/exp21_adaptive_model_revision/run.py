@@ -167,6 +167,7 @@ def simulate(factory: ManagerFactory, scenario: str, gamma: float, seed: int) ->
                   and first <= d.time < end]
         metrics["detection_latency"] = float(opened[0] - first) if opened else nan
         metrics["rollbacks"] = float(sum(d.action is RevisionAction.ROLLBACK for d in models.decisions))
+        metrics["overturning_refits"] = float(sum(bool(d.overturned) for d in models.decisions))  # for experiment 27
     if scenario == "recurring":
         for label, start in (("first_shift", 400), ("return_to_first", 800), ("return_to_second", 1200)):
             metrics[f"early_regret_{label}"] = sum(regrets[start:start + 100])
