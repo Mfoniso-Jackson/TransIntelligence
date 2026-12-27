@@ -1,0 +1,264 @@
+
+calibration, linear: mean total loss by setting
+  never       0: 8340   -> 0
+  random      0.1: 3205  0.2: 2678  0.4: 1375  0.8: 1150  1: 1177   -> 0.8
+  periodic    20: 4129  10: 3062  5: 1306  2: 1310  1: 1484   -> 5
+  uncertainty 0.1: 1288  0.2: 1222  0.3: 1141  0.5: 1315  0.8: 2191   -> 0.3
+  voi         0.00025: 1683  0.0005: 1762  0.001: 1849  0.002: 2216  0.005: 2480   -> 0.00025
+  learn       0.00025: 1459  0.0005: 1122  0.001: 778  0.002: 867  0.004: 794   -> 0.001
+
+calibration, nonlinear: mean total loss by setting
+  never       0: 1340   -> 0
+  random      0.1: 1036  0.2: 781  0.4: 536  0.8: 749  1: 857   -> 0.4
+  periodic    20: 1134  10: 852  5: 598  2: 547  1: 832   -> 2
+  uncertainty 0.1: 893  0.2: 769  0.3: 625  0.5: 626  0.8: 574   -> 0.8
+  voi         0.00025: 727  0.0005: 751  0.001: 898  0.002: 811  0.005: 1005   -> 0.00025
+  learn       0.00025: 446  0.0005: 424  0.001: 445  0.002: 461  0.004: 428   -> 0.0005
+
+=== linear: total loss [95% CI], regret, probes, share of runs revised after the change, trials to it ===
+stationary     never                 2 [1, 2]                  2        0     0.00      nan
+stationary     random              593 [590, 596]              0     1185     0.00      nan
+stationary     periodic            149 [149, 149]              1      296     0.00      nan
+stationary     uncertainty         429 [344, 515]              1      857     0.00      nan
+stationary     voi                 119 [66, 194]               1      235     0.00      nan
+stationary     learn                38 [35, 42]                1       74     0.00      nan
+stationary     fixed_rate           38 [33, 45]                1       74     0.00      nan
+stationary     fixed_size           38 [35, 42]                1       74     0.00      nan
+stationary     never_shared         36 [31, 41]                1       69     0.00      nan
+stationary     always_shared        42 [38, 48]                1       82     0.00      nan
+abrupt_mild    never                77 [74, 80]               77        0     0.00      nan
+abrupt_mild    random              605 [599, 612]             13     1185     1.00       42
+abrupt_mild    periodic            189 [174, 206]             41      296     1.00      186
+abrupt_mild    uncertainty         453 [384, 526]             52      802     1.00       31
+abrupt_mild    voi                 203 [152, 270]             18      370     1.00       48
+abrupt_mild    learn               145 [131, 161]             19      252     1.00       57
+abrupt_mild    fixed_rate          150 [130, 174]             20      259     1.00       51
+abrupt_mild    fixed_size          140 [123, 157]             14      252     1.00       57
+abrupt_mild    never_shared        243 [191, 305]            120      245     1.00       55
+abrupt_mild    always_shared       139 [125, 155]             22      233     1.00       85
+abrupt_severe  never             18850 [18685, 19026]      18850        0     0.00      nan
+abrupt_severe  random             1157 [1010, 1337]          565     1185     1.00       38
+abrupt_severe  periodic           1793 [1718, 1862]         1645      296     1.00      140
+abrupt_severe  uncertainty        1267 [1063, 1518]          866      802     1.00       20
+abrupt_severe  voi                1051 [902, 1207]           893      316     1.00       33
+abrupt_severe  learn              1247 [1034, 1490]         1094      306     1.00       46
+abrupt_severe  fixed_rate         1252 [1031, 1519]         1087      330     1.00       38
+abrupt_severe  fixed_size         1175 [960, 1423]          1056      238     1.00       46
+abrupt_severe  never_shared       2159 [1628, 2742]         2014      289     1.00       47
+abrupt_severe  always_shared      1321 [1110, 1540]         1164      314     1.00       44
+recurring      never             15054 [14905, 15201]      15054        0     0.00      nan
+recurring      random             2219 [1723, 2831]         1627     1185     1.00       36
+recurring      periodic           3711 [3052, 4845]         3563      296     1.00      138
+recurring      uncertainty        2019 [1719, 2391]         1652      734     1.00       19
+recurring      voi                3374 [2475, 4428]         3222      306     1.00       28
+recurring      learn              1915 [1558, 2350]         1719      391     1.00       27
+recurring      fixed_rate         2024 [1723, 2369]         1783      482     1.00       27
+recurring      fixed_size         2165 [1911, 2453]         2027      276     1.00       27
+recurring      never_shared       4990 [3754, 6493]         4829      321     1.00       34
+recurring      always_shared      1995 [1600, 2416]         1789      411     1.00       28
+single_action  never              7877 [7735, 8049]         7877        0     0.00      nan
+single_action  random             1185 [963, 1469]           593     1185     0.95       94
+single_action  periodic           1458 [1358, 1624]         1310      296     0.95      165
+single_action  uncertainty        1819 [1403, 2242]         1387      864     1.00      187
+single_action  voi                5083 [3948, 6184]         4708      750     0.80      446
+single_action  learn              1493 [1079, 1981]         1239      509     1.00      152
+single_action  fixed_rate         1452 [1060, 1900]         1190      525     1.00      147
+single_action  fixed_size         1434 [1019, 1917]         1290      289     1.00      152
+single_action  never_shared       1315 [955, 1730]          1070      489     1.00      133
+single_action  always_shared      5649 [4529, 6741]         5518      262     0.40      322
+mean           never              8372 [8298, 8451]    
+mean           random             1152 [1025, 1324]    
+mean           periodic           1460 [1312, 1716]    
+mean           uncertainty        1197 [1085, 1315]    
+mean           voi                1966 [1746, 2195]    
+mean           learn               968 [870, 1074]     
+mean           fixed_rate          983 [874, 1105]     
+mean           fixed_size          990 [884, 1103]     
+mean           never_shared       1749 [1419, 2103]    
+mean           always_shared      1829 [1607, 2037]    
+
+=== nonlinear: total loss [95% CI], regret, probes, share of runs revised after the change, trials to it ===
+stationary     never                17 [9, 29]                17        0     0.00      nan
+stationary     random              301 [298, 305]              4      594     0.00      nan
+stationary     periodic            374 [373, 375]              4      740     0.00      nan
+stationary     uncertainty         210 [138, 288]              8      403     0.00      nan
+stationary     voi                 174 [126, 234]              4      340     0.00      nan
+stationary     learn                87 [78, 98]                5      165     0.00      nan
+stationary     fixed_rate           89 [78, 100]               5      168     0.00      nan
+stationary     fixed_size           87 [78, 98]                5      165     0.00      nan
+stationary     never_shared         86 [75, 99]                6      160     0.00      nan
+stationary     always_shared        92 [83, 102]               5      174     0.00      nan
+abrupt_mild    never               133 [124, 144]            133        0     0.00      nan
+abrupt_mild    random              334 [325, 344]             37      594     1.00       98
+abrupt_mild    periodic            400 [392, 409]             30      740     1.00       88
+abrupt_mild    uncertainty         196 [167, 233]             84      223     1.00       90
+abrupt_mild    voi                 367 [294, 450]             45      643     0.75      125
+abrupt_mild    learn               246 [231, 261]             43      405     1.00       63
+abrupt_mild    fixed_rate          239 [226, 253]             41      396     1.00       65
+abrupt_mild    fixed_size          235 [224, 250]             38      394     1.00       63
+abrupt_mild    never_shared        237 [218, 258]             59      356     1.00       63
+abrupt_mild    always_shared       223 [209, 237]             61      322     1.00      288
+abrupt_severe  never              3340 [3256, 3419]         3340        0     0.00      nan
+abrupt_severe  random              668 [602, 744]            371      594     1.00       82
+abrupt_severe  periodic            637 [562, 760]            267      740     1.00       67
+abrupt_severe  uncertainty         976 [673, 1335]           851      252     1.00       71
+abrupt_severe  voi                 643 [504, 877]            373      541     1.00       38
+abrupt_severe  learn               561 [502, 629]            305      511     1.00       41
+abrupt_severe  fixed_rate          570 [508, 642]            304      532     1.00       41
+abrupt_severe  fixed_size          486 [444, 534]            274      424     1.00       41
+abrupt_severe  never_shared        963 [835, 1107]           734      458     1.00       40
+abrupt_severe  always_shared       638 [588, 695]            365      546     1.00       42
+recurring      never              2678 [2610, 2747]         2678        0     0.00      nan
+recurring      random             1374 [1004, 1804]         1077      594     1.00       87
+recurring      periodic           1414 [888, 2078]          1044      740     1.00       78
+recurring      uncertainty        1119 [865, 1443]          1012      215     1.00       52
+recurring      voi                1051 [785, 1355]           782      539     1.00       32
+recurring      learn               882 [782, 992]            557      650     1.00       33
+recurring      fixed_rate          848 [734, 995]            497      701     1.00       33
+recurring      fixed_size          822 [712, 943]            568      507     1.00       33
+recurring      never_shared       1259 [1049, 1474]          997      523     1.00       34
+recurring      always_shared      1080 [853, 1359]           729      702     1.00       31
+single_action  never               804 [741, 878]            804        0     0.00      nan
+single_action  random              542 [487, 614]            245      594     0.95      114
+single_action  periodic            594 [541, 663]            224      740     1.00       78
+single_action  uncertainty         606 [487, 727]            423      367     0.95      201
+single_action  voi                1293 [1132, 1422]          801      983     0.10       87
+single_action  learn               511 [426, 607]            331      361     0.80      180
+single_action  fixed_rate          486 [410, 575]            296      381     0.85      176
+single_action  fixed_size          478 [381, 588]            348      260     0.80      180
+single_action  never_shared        402 [341, 475]            220      365     0.95      169
+single_action  always_shared       902 [858, 948]            796      212     0.05      170
+mean           never              1395 [1358, 1432]    
+mean           random              644 [557, 745]      
+mean           periodic            684 [568, 832]      
+mean           uncertainty         621 [529, 733]      
+mean           voi                 706 [652, 766]      
+mean           learn               457 [426, 492]      
+mean           fixed_rate          446 [414, 483]      
+mean           fixed_size          422 [393, 453]      
+mean           never_shared        589 [543, 636]      
+mean           always_shared       587 [540, 643]      
+
+=== policies: learn minus each other, total loss (Holm over all lines) ===
+never          linear     stationary            36  [33, 40]          p=0.0012  WORSE
+never          linear     abrupt_mild           68  [54, 84]          p=0.0012  WORSE
+never          linear     abrupt_severe     -17603  [-17849, -17362]  p=0.0012  better
+never          linear     recurring         -13139  [-13504, -12736]  p=0.0012  better
+never          linear     single_action      -6384  [-6823, -5912]    p=0.0012  better
+never          linear     mean               -7404  [-7476, -7327]    p=0.0012  better
+never          nonlinear  stationary            70  [54, 85]          p=0.0012  WORSE
+never          nonlinear  abrupt_mild          112  [92, 132]         p=0.0012  WORSE
+never          nonlinear  abrupt_severe      -2780  [-2857, -2694]    p=0.0012  better
+never          nonlinear  recurring          -1795  [-1911, -1679]    p=0.0012  better
+never          nonlinear  single_action       -293  [-407, -179]      p=0.0036  better
+never          nonlinear  mean                -937  [-977, -898]      p=0.0012  better
+random         linear     stationary          -555  [-559, -550]      p=0.0012  better
+random         linear     abrupt_mild         -460  [-474, -445]      p=0.0012  better
+random         linear     abrupt_severe         90  [-233, 402]       p=1.0000  inconclusive
+random         linear     recurring           -304  [-1039, 372]      p=1.0000  inconclusive
+random         linear     single_action        308  [-237, 894]       p=1.0000  inconclusive
+random         linear     mean                -184  [-416, 7]         p=1.0000  inconclusive
+random         nonlinear  stationary          -214  [-224, -202]      p=0.0012  better
+random         nonlinear  abrupt_mild          -89  [-106, -70]       p=0.0012  better
+random         nonlinear  abrupt_severe       -107  [-187, -20]       p=0.5072  inconclusive
+random         nonlinear  recurring           -491  [-970, -97]       p=0.8246  inconclusive
+random         nonlinear  single_action        -30  [-145, 96]        p=1.0000  inconclusive
+random         nonlinear  mean                -186  [-289, -92]       p=0.0145  better
+periodic       linear     stationary          -111  [-114, -107]      p=0.0012  better
+periodic       linear     abrupt_mild          -44  [-64, -27]        p=0.0019  better
+periodic       linear     abrupt_severe       -546  [-770, -288]      p=0.0196  better
+periodic       linear     recurring          -1796  [-3027, -1002]    p=0.0019  better
+periodic       linear     single_action         35  [-388, 526]       p=1.0000  inconclusive
+periodic       linear     mean                -492  [-749, -308]      p=0.0012  better
+periodic       nonlinear  stationary          -287  [-296, -275]      p=0.0012  better
+periodic       nonlinear  abrupt_mild         -155  [-174, -136]      p=0.0012  better
+periodic       nonlinear  abrupt_severe        -76  [-235, 39]        p=1.0000  inconclusive
+periodic       nonlinear  recurring           -532  [-1202, -2]       p=1.0000  inconclusive
+periodic       nonlinear  single_action        -83  [-186, 26]        p=1.0000  inconclusive
+periodic       nonlinear  mean                -226  [-374, -115]      p=0.0012  better
+uncertainty    linear     stationary          -391  [-476, -307]      p=0.0012  better
+uncertainty    linear     abrupt_mild         -308  [-382, -237]      p=0.0012  better
+uncertainty    linear     abrupt_severe        -20  [-334, 273]       p=1.0000  inconclusive
+uncertainty    linear     recurring           -104  [-609, 411]       p=1.0000  inconclusive
+uncertainty    linear     single_action       -326  [-939, 305]       p=1.0000  inconclusive
+uncertainty    linear     mean                -230  [-365, -98]       p=0.1003  inconclusive
+uncertainty    nonlinear  stationary          -123  [-198, -52]       p=0.0885  inconclusive
+uncertainty    nonlinear  abrupt_mild           50  [10, 83]          p=0.3758  inconclusive
+uncertainty    nonlinear  abrupt_severe       -416  [-749, -120]      p=0.3758  inconclusive
+uncertainty    nonlinear  recurring           -237  [-536, -9]        p=1.0000  inconclusive
+uncertainty    nonlinear  single_action        -95  [-247, 55]        p=1.0000  inconclusive
+uncertainty    nonlinear  mean                -164  [-259, -80]       p=0.0671  inconclusive
+voi            linear     stationary           -81  [-153, -29]       p=0.0012  better
+voi            linear     abrupt_mild          -58  [-127, -3]        p=1.0000  inconclusive
+voi            linear     abrupt_severe        196  [-10, 397]        p=1.0000  inconclusive
+voi            linear     recurring          -1459  [-2367, -627]     p=0.0643  inconclusive
+voi            linear     single_action      -3590  [-4669, -2461]    p=0.0014  better
+voi            linear     mean                -998  [-1233, -756]     p=0.0012  better
+voi            nonlinear  stationary           -87  [-149, -39]       p=0.0014  better
+voi            nonlinear  abrupt_mild         -121  [-206, -48]       p=0.1923  inconclusive
+voi            nonlinear  abrupt_severe        -83  [-302, 72]        p=1.0000  inconclusive
+voi            nonlinear  recurring           -169  [-484, 135]       p=1.0000  inconclusive
+voi            nonlinear  single_action       -782  [-931, -614]      p=0.0012  better
+voi            nonlinear  mean                -248  [-311, -188]      p=0.0012  better
+
+=== H2: is learn within 10% of voi after larger changes? ===
+linear     abrupt_severe  difference   18.7%   upper limit   37.8%   NOT SHOWN
+linear     recurring      difference  -43.2%   upper limit  -18.6%   within
+linear     single_action  difference  -70.6%   upper limit  -48.4%   within
+nonlinear  abrupt_severe  difference  -12.8%   upper limit   11.2%   NOT SHOWN
+nonlinear  recurring      difference  -16.1%   upper limit   12.9%   NOT SHOWN
+nonlinear  single_action  difference  -60.4%   upper limit  -47.5%   within
+
+=== ablation: learn minus each other, total loss (Holm over all lines) ===
+fixed_rate     linear     stationary            -0  [-4, 2]           p=1.0000  inconclusive
+fixed_rate     linear     abrupt_mild           -5  [-28, 19]         p=1.0000  inconclusive
+fixed_rate     linear     abrupt_severe         -5  [-217, 197]       p=1.0000  inconclusive
+fixed_rate     linear     recurring           -109  [-470, 268]       p=1.0000  inconclusive
+fixed_rate     linear     single_action         41  [-113, 200]       p=1.0000  inconclusive
+fixed_rate     linear     mean                 -16  [-100, 64]        p=1.0000  inconclusive
+fixed_rate     nonlinear  stationary            -1  [-4, 0]           p=1.0000  inconclusive
+fixed_rate     nonlinear  abrupt_mild            7  [-1, 17]          p=1.0000  inconclusive
+fixed_rate     nonlinear  abrupt_severe         -9  [-22, 0]          p=1.0000  inconclusive
+fixed_rate     nonlinear  recurring             34  [-93, 151]        p=1.0000  inconclusive
+fixed_rate     nonlinear  single_action         25  [-1, 77]          p=1.0000  inconclusive
+fixed_rate     nonlinear  mean                  11  [-18, 43]         p=1.0000  inconclusive
+fixed_size     linear     stationary             0  [0, 0]            p=1.0000  inconclusive
+fixed_size     linear     abrupt_mild            5  [-12, 23]         p=1.0000  inconclusive
+fixed_size     linear     abrupt_severe         72  [16, 129]         p=0.7323  inconclusive
+fixed_size     linear     recurring           -250  [-528, 45]        p=1.0000  inconclusive
+fixed_size     linear     single_action         59  [-45, 127]        p=1.0000  inconclusive
+fixed_size     linear     mean                 -23  [-77, 35]         p=1.0000  inconclusive
+fixed_size     nonlinear  stationary             0  [0, 0]            p=1.0000  inconclusive
+fixed_size     nonlinear  abrupt_mild           10  [-5, 27]          p=1.0000  inconclusive
+fixed_size     nonlinear  abrupt_severe         75  [16, 144]         p=0.8276  inconclusive
+fixed_size     nonlinear  recurring             60  [-53, 182]        p=1.0000  inconclusive
+fixed_size     nonlinear  single_action         33  [-8, 67]          p=1.0000  inconclusive
+fixed_size     nonlinear  mean                  36  [11, 60]          p=0.4060  inconclusive
+never_shared   linear     stationary             3  [-0, 5]           p=1.0000  inconclusive
+never_shared   linear     abrupt_mild          -98  [-163, -42]       p=0.0913  inconclusive
+never_shared   linear     abrupt_severe       -912  [-1502, -383]     p=0.0920  inconclusive
+never_shared   linear     recurring          -3075  [-4595, -1761]    p=0.0067  better
+never_shared   linear     single_action        178  [-123, 533]       p=1.0000  inconclusive
+never_shared   linear     mean                -781  [-1101, -485]     p=0.0026  better
+never_shared   nonlinear  stationary             1  [-5, 6]           p=1.0000  inconclusive
+never_shared   nonlinear  abrupt_mild            9  [-13, 29]         p=1.0000  inconclusive
+never_shared   nonlinear  abrupt_severe       -402  [-547, -272]      p=0.0010  better
+never_shared   nonlinear  recurring           -376  [-604, -154]      p=0.0872  inconclusive
+never_shared   nonlinear  single_action        109  [46, 182]         p=0.1166  inconclusive
+never_shared   nonlinear  mean                -132  [-183, -84]       p=0.0010  better
+always_shared  linear     stationary            -4  [-8, -2]          p=0.1029  inconclusive
+always_shared  linear     abrupt_mild            6  [-12, 26]         p=1.0000  inconclusive
+always_shared  linear     abrupt_severe        -74  [-207, 60]        p=1.0000  inconclusive
+always_shared  linear     recurring            -80  [-599, 396]       p=1.0000  inconclusive
+always_shared  linear     single_action      -4156  [-5089, -3151]    p=0.0010  better
+always_shared  linear     mean                -861  [-1087, -631]     p=0.0010  better
+always_shared  nonlinear  stationary            -5  [-13, 3]          p=1.0000  inconclusive
+always_shared  nonlinear  abrupt_mild           23  [3, 41]           p=1.0000  inconclusive
+always_shared  nonlinear  abrupt_severe        -77  [-164, 13]        p=1.0000  inconclusive
+always_shared  nonlinear  recurring           -197  [-516, 78]        p=1.0000  inconclusive
+always_shared  nonlinear  single_action       -391  [-488, -289]      p=0.0010  better
+always_shared  nonlinear  mean                -129  [-197, -64]       p=0.0377  better
+
+real	9m42.180s
+user	38m23.743s
+sys	0m0.283s
