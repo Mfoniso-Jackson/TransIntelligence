@@ -125,3 +125,11 @@ def test_the_self_model_does_not_mix_errors_from_different_fits():
         now = cached.assess(governor)
         assert now == SelfModel(2.0).assess(governor)
     assert governor.revised
+
+
+def test_an_action_without_a_model_yet_has_no_answer_to_report():
+    governor = PerActionGovernor()
+    run(governor, BEFORE, 0, 100, only="a")
+    governor.observe(Transition(0.0, "b", 0.0, 100))
+    run(governor, AFTER, 101, 10, only="a")
+    assert governor.revised and set(governor.answer_sources()) == {"a"} == set(SelfModel(2.0).assess(governor))

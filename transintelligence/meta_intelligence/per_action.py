@@ -146,6 +146,8 @@ class PerActionGovernor:
         still answers from before it."""
         sources = {}
         for action, own in self._actions.items():
+            if own.model is None:
+                continue  # tried, but no answer yet
             since = tuple(o.transition for o in own.fresh if o.transition.time >= self._last_change) if self.revised else ()
             sources[action] = AnswerSource(self.revised and own.start < self._last_change, since)
         return sources
