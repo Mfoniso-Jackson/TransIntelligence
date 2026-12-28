@@ -760,6 +760,9 @@ made against it. The experimental findings are the contribution.**
   Bandits*, JMLR 23(77), 2022. `PerActionGovernor` belongs to this family;
   they were not compared, so no claim is made against it.
 
+- **Planning by dynamic programming.** Bellman, *Dynamic Programming*,
+  Princeton University Press, 1957. `LookaheadValues` is this on a grid.
+  Q-learning (Watkins, 1989) is a rival in experiment 36.
 - **Forgetting by window.** Cheung, Simchi-Levi, Zhu, *Learning to Optimize
   under Non-Stationarity*, AISTATS 2019. The second rival in experiment 34.
 - **Filters at several rates of change.** Harrison, Stevens, *Bayesian

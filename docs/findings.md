@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-five experiments in
+A standalone summary of what the first thirty-six experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-five `RESULTS.md` files and the
+who wants the result without reading thirty-six `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1149,6 +1149,17 @@ changing domain and better in eight, with one frozen configuration. It costs
 14% more regret where nothing changes. It is now the recommended manager.
 
 → [experiments/exp35_doubting_unchecked_answers/RESULTS.md](../experiments/exp35_doubting_unchecked_answers/RESULTS.md)
+
+## Experiment 36 — Does the assembled agent work where actions have lasting effects?
+
+**Yes, in two simulated worlds built to test it.** Removing any of its four
+parts (drift handling, structure inference, planning, probing) costs
+something, and none costs a measurable amount where it should be useless.
+The agent has 37% less regret than a tuned regression on all readings with the same planning,
+or 27% less when that rival gets its best settings in hindsight. In plain
+stock-keeping the two are level.
+
+→ [experiments/exp36_assembled_agent/RESULTS.md](../experiments/exp36_assembled_agent/RESULTS.md)
 
 ## What isn't tested yet
 

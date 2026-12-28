@@ -96,3 +96,16 @@ cannot detect an irreversible action that was not declared as one.
 - An agent's probe replaces the action it would have taken. Experiment 22
   studies the other case, where a probe is bought separately.
 - Everything so far runs in simulation. No real external backend exists.
+
+## Since experiment 36: rewards along the way
+
+`score_fn` and `depth` judge a plan by the state it ends in. Where actions
+have a price or lasting effects, pass `values`, an `ActionValues`, instead:
+
+- `LookaheadValues(reward, horizon, low, high)` adds up `reward(action,
+  next_state)` over `horizon` steps. It works for a one-number state.
+- `PlannedInvestigator(inner, values)` makes any investigator judge probes
+  the same way.
+
+Without `values` nothing changes. Tested in
+[experiment 36](../experiments/exp36_assembled_agent/RESULTS.md).

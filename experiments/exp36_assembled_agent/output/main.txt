@@ -1,0 +1,51 @@
+=== regret, percent of random play's (0 = knows the present) ===
+                     stock/drift     stock/jumps   stock/outages    upkeep/drift    upkeep/jumps  upkeep/outages     stock/still  stock/undriven      stock/free    upkeep/still upkeep/undriven     upkeep/free   six changing [95% CI]
+agent                        1.9             2.6             4.9             6.4             5.6            12.2             0.4             0.6             3.7             1.3             6.9            11.5     5.6 [5.1, 6.2]
+no_drift                     3.5             4.2            23.0            15.2            13.9            41.3             0.4             2.5             4.4             0.9            20.9            14.4    16.9 [15.1, 18.6]
+no_structure                 4.3             5.8             9.0            10.2            10.1            15.1             2.2             0.6             8.2             6.8             6.9            15.9     9.1 [8.1, 10.1]
+no_planning                 18.4            18.4            18.8           111.5           102.8           119.1            13.1            20.2             4.5           109.7           183.7            12.7    64.8 [61.5, 68.3]
+no_probing                   2.4             8.2            57.6            12.5            10.9            40.5             0.4             1.1             6.6             2.3            14.8            17.9    22.0 [16.6, 28.4]
+told_structure               1.0             1.5             3.6             4.0             4.1             8.3             0.3             0.6             1.5             0.9             6.9             5.1     3.7 [3.3, 4.3]
+old_governor                 3.1             3.5            27.3            16.5            16.4            37.0             0.5             2.4             4.4             1.2            18.2            16.5    17.3 [15.2, 19.3]
+everything                   2.0             2.4             9.7            10.1             8.9            20.1             0.4             1.3             2.6             2.0            14.0             9.5     8.9 [8.0, 9.8]
+linucb                      22.7            23.9            33.1           109.2           104.3           117.3            17.9            21.9            11.3           104.2           175.0            14.6    68.4 [64.6, 72.2]
+q_learning                  27.7            30.7            30.3            58.5            53.2            55.9            20.0            19.3            19.4            55.2            53.5            36.6    42.7 [41.2, 44.2]
+
+=== the agent: share of steps with the right driver; probes ===
+stock   drift        82%     77
+stock   jumps        81%     78
+stock   outages      81%     64
+upkeep  drift        82%    191
+upkeep  jumps        81%    167
+upkeep  outages      82%    177
+stock   still        97%     10
+stock   undriven      0%     48
+stock   free         82%    173
+upkeep  still        97%     77
+upkeep  undriven      0%    189
+upkeep  free         55%    123
+
+=== differences in points (Holm over all 23) ===
+H1 no_drift - agent, six changing             11.27 [  9.68,  12.86]  p=0.0005
+H1 no_structure - agent, six changing          3.48 [  2.74,   4.27]  p=0.0005
+H1 no_planning - agent, six changing          59.23 [ 56.08,  62.55]  p=0.0005
+H1 no_probing - agent, six changing           16.43 [ 11.24,  22.62]  p=0.0005
+H2 agent - everything, six changing           -3.27 [ -3.93,  -2.61]  p=0.0005
+H3 agent - no_drift, still                     0.20 [  0.01,   0.39]  p=0.1592
+H3 agent - no_structure, undriven              0.00 [  0.00,   0.00]  p=1.0000
+H3 agent - no_planning, free                  -0.97 [ -1.97,  -0.06]  p=0.1592
+H4 agent - everything, outages                -6.32 [ -8.32,  -4.56]  p=0.0005
+agent - everything, stock                     -1.57 [ -2.67,  -0.66]  p=0.0010
+agent - everything, upkeep                    -4.96 [ -5.94,  -3.95]  p=0.0005
+agent - told_structure, six changing           1.86 [  1.46,   2.35]  p=0.0005
+agent - old_governor, six changing           -11.69 [-13.60,  -9.84]  p=0.0005
+agent - linucb, six changing                 -62.82 [-66.35, -59.19]  p=0.0005
+agent - q_learning, six changing             -37.10 [-38.43, -35.75]  p=0.0005
+no_drift - agent, stock                        7.14 [  5.29,   9.25]  p=0.0005
+no_structure - agent, stock                    3.23 [  2.31,   4.35]  p=0.0005
+no_planning - agent, stock                    15.38 [ 14.15,  16.93]  p=0.0005
+no_probing - agent, stock                     19.62 [  9.58,  32.36]  p=0.0005
+no_drift - agent, upkeep                      15.40 [ 12.73,  18.24]  p=0.0005
+no_structure - agent, upkeep                   3.73 [  2.72,   4.77]  p=0.0005
+no_planning - agent, upkeep                  103.07 [ 97.29, 109.40]  p=0.0005
+no_probing - agent, upkeep                    13.24 [  9.61,  17.91]  p=0.0005

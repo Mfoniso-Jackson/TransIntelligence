@@ -26,7 +26,7 @@ from transintelligence.prediction import Prediction, Transition
 from transintelligence.storage import PersistentStore
 from .actions import ActionRequest, ExecutionResult, ExecutionStatus, GuardedExecutor
 from .interfaces import (
-    Finding, Investigator, ModelManager, ModelUpdate, Perceiver, Probe, ReasoningComponent, ReasoningContext,
+    ActionValues, Finding, Investigator, ModelManager, ModelUpdate, Perceiver, Probe, ReasoningComponent, ReasoningContext,
 )
 
 
@@ -84,7 +84,9 @@ class AdaptiveAgent:
     """`encoder` maps a `State` to the scalar the dynamics models work on
     (the models in `world_models/` are scalar-state). `score_fn` is the
     objective over that scalar. `irreversible_actions` are passed to the
-    executor flagged as such, and denied there without an approver."""
+    executor flagged as such, and denied there without an approver.
+    `values`, if given, judges actions instead of `score_fn`, `depth` and
+    `beam_width`: use it where actions have a price or lasting effects."""
 
     def __init__(self, *, actions: Sequence[Hashable], encoder: Callable[[State], float],
                  score_fn: Callable[[float], float], models: ModelManager, executor: GuardedExecutor,
@@ -92,6 +94,7 @@ class AdaptiveAgent:
                  investigator: Investigator | None = None, memory: PersistentStore | None = None,
                  recall: Callable[[State, PersistentStore], Sequence[Any]] | None = None,
                  events: EventStore | None = None, depth: int = 1, beam_width: int | None = None,
+                 values: ActionValues | None = None,
                  irreversible_actions: frozenset[Hashable] = frozenset(),
                  rng: random.Random | None = None, agent_id: str = "adaptive_agent") -> None:
         if not actions:
@@ -109,6 +112,7 @@ class AdaptiveAgent:
         self.events = events
         self.depth = depth
         self.beam_width = beam_width
+        self.values = values
         self.irreversible_actions = irreversible_actions
         self.rng = rng or random.Random(0)
         self.agent_id = agent_id
@@ -143,6 +147,8 @@ class AdaptiveAgent:
     def _decide_and_act(self, state: State, findings: tuple[Finding, ...]) -> tuple[Decision, ExecutionResult | None]:
         """Drops each rejected action and chooses again among the rest."""
         value = self.encoder(state)
+        if self.values is not None and self.models.reliable() and set(self.actions) <= self.models.known_actions():
+            self.values.prepare(self.models, self.actions, self.time)
         probe = (self.investigator.propose(value, self.models, self.actions, self.time)
                  if self.investigator is not None else None)
         available = self.actions
@@ -174,9 +180,11 @@ class AdaptiveAgent:
             return self.models.predict(s.mean if isinstance(s, Prediction) else s, a)
 
         def utility(p: Prediction) -> float:
-            return self.score_fn(p.mean)
+            return self.score_fn(p.mean) if self.values is None else self.values.worth(p)
 
         candidates = tuple((a, p, utility(p)) for a in available for p in (transition(value, a),))
+        if self.values is not None:
+            return max(candidates, key=lambda c: c[2])[0], "exploit", "best expected reward from here on", candidates
         if self.depth == 1:
             action = max(candidates, key=lambda c: c[2])[0]
         else:

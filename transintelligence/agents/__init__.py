@@ -5,7 +5,7 @@ from .actions import (
 )
 from .adaptive import AdaptiveAgent, AgentCycle, Decision, LatestValuePerceiver, Outcome
 from .interfaces import (
-    Finding, Investigator, ModelManager, ModelUpdate, Perceiver, Probe, ReasoningComponent, ReasoningContext,
+    ActionValues, Finding, Investigator, ModelManager, ModelUpdate, Perceiver, Probe, ReasoningComponent, ReasoningContext,
 )
 from .learners import RefittingModelManager
 
@@ -14,7 +14,7 @@ __all__ = [
     "ActionConstraint", "ActionRequest", "ActionValidator", "ExecutionResult", "ExecutionStatus",
     "GuardedExecutor", "PredicateConstraint", "ValidationResult",
     "AdaptiveAgent", "AgentCycle", "Decision", "LatestValuePerceiver", "Outcome",
-    "Finding", "Investigator", "ModelManager", "ModelUpdate", "Perceiver", "Probe",
+    "ActionValues", "Finding", "Investigator", "ModelManager", "ModelUpdate", "Perceiver", "Probe",
     "ReasoningComponent", "ReasoningContext",
     "RefittingModelManager",
 ]
