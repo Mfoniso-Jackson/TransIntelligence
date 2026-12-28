@@ -1,0 +1,19 @@
+first and last step of each end: {'London': (154290600, 155167559), 'Ohio': (154288800, 155165759), 'Singapore': (154293480, 155170439), 'Saopaulo': (154289520, 155166479)}
+London-Ohio         228 hours, best changes 0 times; best single 84860, best each hour 84860 us
+    direct 84860 (best 100%), via NVirginia 87124 (best 0%), via Paris 96215 (best 0%), via Ireland 96661 (best 0%), via Frankfurt 107856 (best 0%), via Central 110547 (best 0%)
+London-Singapore    221 hours, best changes 72 times; best single 166124, best each hour 164613 us
+    direct 164917 (best 71%), via Paris 166682 (best 26%), via Mumbai 170046 (best 2%), via Frankfurt 175692 (best 0%), via Ireland 185950 (best 0%), via Tokyo 301383 (best 0%)
+London-Saopaulo     227 hours, best changes 2 times; best single 195018, best each hour 194860 us
+    via Ireland 195190 (best 89%), via Central 208217 (best 0%), direct 213430 (best 11%), via NVirginia 215690 (best 0%), via Paris 224923 (best 0%), via Ohio 234771 (best 0%)
+Ohio-Singapore      219 hours, best changes 23 times; best single 216844, best each hour 216372 us
+    direct 220040 (best 90%), via NCalifornia 223720 (best 0%), via Tokyo 224400 (best 10%), via Oregon 232578 (best 0%), via Central 243132 (best 0%), via Paris 247154 (best 0%)
+Ohio-Saopaulo       230 hours, best changes 13 times; best single 145355, best each hour 143758 us
+    via Central 145235 (best 89%), direct 149870 (best 7%), via NVirginia 151338 (best 4%), via NCalifornia 247546 (best 0%), via Oregon 251430 (best 0%), via Ireland 268678 (best 0%)
+Singapore-Saopaulo  221 hours, best changes 4 times; best single 327809, best each hour 327787 us
+    direct 326918 (best 98%), via Tokyo 334151 (best 2%), via Central 340784 (best 0%), via Oregon 344613 (best 0%), via Ireland 357599 (best 0%), via Ohio 369816 (best 0%)
+zone a              240 hours, best changes 1 times; best single 879, best each hour 876 us
+    a2c 859 (best 90%), a2b 1030 (best 10%)
+zone b              240 hours, best changes 0 times; best single 566, best each hour 566 us
+    b2c 565 (best 100%), a2b 1030 (best 0%)
+zone c              240 hours, best changes 0 times; best single 566, best each hour 566 us
+    b2c 565 (best 100%), a2c 859 (best 0%)

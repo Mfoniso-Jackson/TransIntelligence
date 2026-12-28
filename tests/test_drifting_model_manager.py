@@ -162,3 +162,28 @@ def test_least_doubt_adds_nothing_when_the_believed_rate_is_higher():
         feed(models, 200, lambda a, t: 1.0)
         answers.append(models.predict(0.0, "b"))
     assert answers[0] == answers[1]
+
+
+def test_a_capped_error_teaches_less_but_a_real_change_is_still_learned():
+    plain, capped = DriftingModelManager(), DriftingModelManager(config=DriftConfig(outlier_limit=3.0))
+    for models in (plain, capped):
+        feed(models, 400, lambda a, t: 1.0)
+        models.observe(Transition(0.0, "a", 100.0, 400))
+    assert abs(capped.predict(0.0, "a").mean - 1.0) < 0.2 * abs(plain.predict(0.0, "a").mean - 1.0)
+    assert capped.predict(0.0, "a").aleatoric_sigma < 0.5 * plain.predict(0.0, "a").aleatoric_sigma
+    feed(capped, 100, lambda a, t: 6.0, start=401)
+    assert capped.predict(0.0, "a").mean == pytest.approx(6.0, abs=0.7)
+
+
+def test_late_outcomes_are_capped_too():
+    models = DriftingModelManager(config=DriftConfig(outlier_limit=3.0))
+    feed(models, 400, lambda a, t: 1.0)
+    before = models.predict(0.0, "a").mean
+    models.observe(Transition(0.0, "a", 1000.0, 390))
+    assert models.predict(0.0, "a").mean == pytest.approx(before, abs=0.5)
+
+
+@pytest.mark.parametrize("bad", (0.0, -1.0))
+def test_a_useless_outlier_limit_is_refused(bad):
+    with pytest.raises(ValueError):
+        DriftingModelManager(config=DriftConfig(outlier_limit=bad))
