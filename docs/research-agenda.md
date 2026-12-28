@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-two experiments below have now run. For a standalone summary of
+All thirty-three experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-two separate `RESULTS.md` files — see
+incremental updates or thirty-three separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1661,6 +1661,17 @@ shrink toward zero as that noise shrinks toward zero?
   environment only. Adopted. Full numbers in
   [RESULTS.md](../experiments/exp32_self_model_per_action/RESULTS.md).
 
+## 7zd. Experiment 33 — Transfer to other domains (Phase 10)
+
+**Question.** Do per-action governance and the self-model still help, with
+frozen settings, in domains built to differ from the home environments?
+
+**Result.** The self-model does (-24 to -27% in all three domains). The
+per-action governor's advantage does not, and discounted LinUCB beats the
+combination in all three (+28%, +58%, +113%) although it loses at home.
+Full account: `experiments/exp33_transfer/RESULTS.md`. The programme that
+follows from it (experiments 34 to 40) is in `docs/phase10-blueprint.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1896,7 +1907,7 @@ shrink toward zero as that noise shrinks toward zero?
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-32~~ — **done**, see §7r-7zc. Phases 7 and 8 built and
+22. ~~Experiments 21-33~~ — **done**, see §7r-7zd. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1934,7 +1945,7 @@ shrink toward zero as that noise shrinks toward zero?
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-two experiments are now done** (§5-7zc). If this program is
+- **All thirty-three experiments are now done** (§5-7zd). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

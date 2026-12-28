@@ -77,6 +77,7 @@ answers is this project's synthesis, not a claim of novelty.
 
 ## What would justify going further
 
-A different domain, where the same self-model has to earn its place
-again (Phase 10). Its reasoning and its decisions are still not
+The self-model earned its place again in three new domains (experiment 33,
+-24 to -27%), though the system it belongs to lost to a standard method
+there. Its reasoning and its decisions are still not
 represented, and nothing yet shows that representing them would help.
