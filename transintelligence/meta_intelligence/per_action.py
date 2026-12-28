@@ -82,7 +82,8 @@ class _ActionModel:
     version: int = 0           # revisions
     fits: int = 0
     uses_kept: bool = False
-    checked: bool = True       # whether the last change has been entered in the record
+    checked: bool = True       # whether the last change has been entered in the record,
+    counted: float | None = None  # and if so, as how much of a move
     outdated: bool = False     # known to be wrong, but nothing better can be fitted yet
 
     def model_id(self, action: Hashable) -> str:
@@ -195,6 +196,13 @@ class PerActionGovernor:
         """That the next change will be a constant move, from the record."""
         return self.moves / (self.moves + self.others)
 
+    def _prior_for(self, own: _ActionModel) -> float:
+        """The record without the action's last change, whose own evidence
+        is weighed separately."""
+        if own.counted is None:
+            return self.move_probability()
+        return (self.moves - own.counted) / (self.moves + self.others - 1.0)
+
     def _evidence_of_move(self, before: Sequence[Transition], after: Sequence[Transition]) -> float:
         """Log likelihood ratio: the action behaves as before up to a
         constant, against it having changed shape."""
@@ -225,6 +233,7 @@ class PerActionGovernor:
         log_odds = math.log(trust / (1 - trust)) + self._evidence_of_move(own.kept, after)
         was_move = 1.0 / (1.0 + math.exp(-max(min(log_odds, 50.0), -50.0)))
         self.moves, self.others = self.moves + was_move, self.others + 1.0 - was_move
+        own.counted = was_move
 
     # -- revising ------------------------------------------------------
 
@@ -239,7 +248,7 @@ class PerActionGovernor:
         before = own.kept * own.uses_kept + [o.transition for o in own.fresh[:-count] if not o.outlier]
         own.kept = [replace(t, next_state=t.next_state + move) for t in before[-self.config.max_samples:]] \
             if self.config.learn_moves or kind == "moved" and self.config.keep_shifted else []
-        own.checked = False
+        own.checked, own.counted = False, None
         own.fresh = [_Outcome(o.transition, o.error - move) for o in since]
         own.start, own.version, own.outdated = onset, own.version + 1, True
         self._last_change = max(self._last_change, onset)
@@ -252,7 +261,7 @@ class PerActionGovernor:
         if self.config.learn_moves:
             if len(fresh) >= self.config.judged_after:
                 self._enter_in_record(own, own.fresh)
-            trust = self.move_probability()
+            trust = self._prior_for(own)
             own.uses_kept = bool(own.kept) and math.log(trust / (1 - trust)) + self._evidence_of_move(own.kept, fresh) >= 0
         else:
             own.uses_kept = bool(own.kept) and (not fresh or action in still_valid(

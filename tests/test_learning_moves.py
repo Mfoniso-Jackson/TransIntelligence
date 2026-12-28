@@ -63,3 +63,15 @@ def test_mixed_worlds_contain_both_kinds_and_pure_ones_are_unchanged():
     assert set(kinds) == {(True, False), (False, True)}
     pure = LongLivedEnv(PATTERNS["same_two"], 8000, 0, tilts=False)
     assert pure.effects == LongLivedEnv(PATTERNS["same_two"], 8000, 0).effects and len(set(map(str, pure.slopes))) == 1
+
+
+def test_a_change_already_in_the_record_is_not_evidence_about_itself():
+    governor = PerActionGovernor(config=PerActionConfig(learn_moves=True))
+    rng = random.Random(2)
+    for t in range(150):
+        s = rng.uniform(-3, 3)
+        governor.observe(Transition(s, "a", s + (2.0 if t < 100 else -1.0) + rng.gauss(0, 0.3), t))
+    own = governor._actions["a"]
+    assert own.checked and governor.moves > 1.0          # its one change has been entered,
+    assert governor.move_probability() > 0.5
+    assert abs(governor._prior_for(own) - 0.5) < 1e-9    # and is left out when it is judged again
