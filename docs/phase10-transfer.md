@@ -1,8 +1,26 @@
 # Phase 10: transfer across domains
 
-**Status: tested twice.** The governors did not transfer (experiment 33).
-Their simpler successor, which expects gradual change, largely does
-(experiment 34), but narrowly missed the milestone set for it.
+**Status: milestone reached, in simulation.** The governors did not transfer
+(experiment 33). Their simpler successor, which expects gradual change,
+narrowly missed the milestone (experiment 34) and then reached it
+(experiment 35). It is the recommended model manager. Still untested:
+actions with lasting effects, and real data.
+
+## Experiment 35: doubting answers that have not been checked
+
+`DriftingModelManager` could conclude, from the option it was using, that
+nothing changes, and stop checking the others. `least_doubt` prevents that.
+One frozen configuration, 120 new seeds, ten kinds of changing domain, four
+of them new:
+
+| | result |
+|---|---|
+| no more than 10% worse than LinUCB in every kind (the milestone) | shown in 10 of 10: **reached** |
+| significantly better than LinUCB | 8 of 10; 20% less regret on average |
+| against the governor with its self-model, at home | not worse in any of four tests, better in three |
+| where nothing changes, against experiment 34's version | **14% more regret**: the price of doubt |
+
+Full account: [experiment 35](../experiments/exp35_doubting_unchecked_answers/RESULTS.md).
 
 ## Experiment 34: expecting change instead of detecting it
 
@@ -44,7 +62,7 @@ The plan that followed: [phase10-blueprint.md](phase10-blueprint.md).
   `ModelManager` with a Kalman filter per action at each of several rates of
   change, serving whichever has predicted best; and `ShortLivedAnswers`,
   which lets `SelfModelInvestigator` use its growing uncertainty.
-- `environments/domains/generated.py`: seven kinds of generated domain.
+- `environments/domains/generated.py`: eleven kinds of generated domain.
 - `experiments/exp34_expecting_drift/players.py`: one loop in which every
   method plays every place, at home or away.
 

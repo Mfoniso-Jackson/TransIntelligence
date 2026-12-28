@@ -1,10 +1,11 @@
-"""Generated domains for experiment 34 (docs/phase10-transfer.md).
+"""Generated domains for experiments 34 and 35 (docs/phase10-transfer.md).
 
 Experiment 33's three domains have been studied, so they can no longer
 serve as an independent test. Here a seed draws a whole new problem: how
 many actions, how states are distributed, how outcomes depend on them, and
 how noisy they are. The `kind` says how the world changes. Four of the
 kinds (cycles, swaps, shocks, bursts) are ones no method was developed on.
+`LATER_KINDS` were added for experiment 35, for the same reason.
 
 The `still` kind never changes. It is a control: adapting cannot help.
 """
@@ -15,6 +16,7 @@ import random
 from itertools import accumulate
 
 KINDS = ("cycles", "swaps", "shocks", "bursts", "mixed", "state_irrelevant", "still")
+LATER_KINDS = ("ramps", "outages", "tilts", "speeding_up")
 SHAPES = {
     "linear": lambda x: x,
     "root": lambda x: 1.5 * math.copysign(math.sqrt(abs(x)), x),
@@ -27,7 +29,7 @@ class GeneratedDomain:
     sign = 1.0
 
     def __init__(self, kind: str, n_trials: int, seed: int) -> None:
-        if kind not in KINDS:
+        if kind not in KINDS + LATER_KINDS:
             raise ValueError(f"unknown kind {kind!r}")
         rng = random.Random(f"{seed}/{kind}")
         self.name, self.n_trials = kind, n_trials
@@ -85,6 +87,36 @@ class GeneratedDomain:
                 busy = rng.random() > 1 / 200 if busy else rng.random() < 1 / 800
                 moving.append(0.12 if busy else 0.004)
             return {a: [first[a][0] + w for w in walk(rng.gauss(0.0, s) for s in moving)] for a in self.actions}, constant
+        if kind == "ramps":  # each option improves or declines steadily, turning round now and then
+            level = {}
+            for a in self.actions:
+                x, pace, level[a] = first[a][0], rng.choice((-1, 1)) * rng.uniform(0.001, 0.004), []
+                for _ in range(n):
+                    if rng.random() < 1 / 1000 or abs(x) > 2.5 and x * pace > 0:
+                        pace = -pace
+                    x += pace
+                    level[a].append(x)
+            return level, constant
+        if kind == "outages":  # an option fails for a while, then is exactly as good as before
+            level = {}
+            for a in self.actions:
+                down, level[a] = False, []
+                for _ in range(n):
+                    down = rng.random() > 1 / 150 if down else rng.random() < 1 / 1000
+                    level[a].append(first[a][0] - 3.0 * down)
+            return level, constant
+        if kind == "tilts":  # what changes is how an option's outcome depends on the state
+            slope = {}
+            for a in self.actions:
+                s, slope[a] = first[a][1], []
+                for _ in range(n):
+                    if rng.random() < 1 / 800:
+                        s = rng.gauss(0.0, 1.0)
+                    slope[a].append(s)
+            return {a: [first[a][0]] * n for a in self.actions}, slope
+        if kind == "speeding_up":  # hardly any drift at first, a lot by the end
+            pace = [0.002 * 40 ** (t / n) for t in range(n)]
+            return {a: [first[a][0] + w for w in walk(rng.gauss(0.0, s) for s in pace)] for a in self.actions}, constant
         now, level, slope = dict(first), {a: [] for a in self.actions}, {a: [] for a in self.actions}
         for _ in range(n):
             if kind == "swaps" and rng.random() < 1 / 250:  # two actions trade places

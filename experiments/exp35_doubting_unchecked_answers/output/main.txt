@@ -1,0 +1,122 @@
+=== generated domains: mean regret; share of random play's [95% CI]; worst seed's share; retries ===
+cycles            doubting        663    8.2% [7.2%, 9.3%]   36.5%   274
+cycles            drift_probe     701    8.7% [7.5%, 9.8%]   36.0%   225
+cycles            linucb          836   10.1% [9.0%, 11.2%]   39.6%     0
+cycles            linucb_away    1009   12.5% [11.0%, 14.0%]   43.0%     0
+swaps             doubting        810   13.2% [11.7%, 14.8%]   65.3%   294
+swaps             drift_probe     921   14.6% [13.0%, 16.4%]   62.2%   216
+swaps             linucb          845   13.7% [12.3%, 15.1%]   46.7%     0
+swaps             linucb_away    1099   17.4% [15.9%, 19.1%]   63.4%     0
+shocks            doubting        535    8.8% [7.5%, 10.3%]   52.1%   376
+shocks            drift_probe     521    8.7% [7.4%, 10.2%]   51.6%   359
+shocks            linucb          866   13.6% [12.0%, 15.3%]   53.1%     0
+shocks            linucb_away    1309   20.8% [18.5%, 23.3%]   65.9%     0
+bursts            doubting        529    5.8% [5.0%, 6.7%]   30.3%   230
+bursts            drift_probe     542    5.9% [5.0%, 6.9%]   30.0%   172
+bursts            linucb          731    7.8% [7.0%, 8.7%]   29.4%     0
+bursts            linucb_away     803    8.5% [7.4%, 9.6%]   36.9%     0
+mixed             doubting        196   11.3% [10.4%, 12.4%]   33.8%   386
+mixed             drift_probe     219   12.7% [11.3%, 14.4%]   53.3%   205
+mixed             linucb          237   13.5% [12.6%, 14.5%]   32.4%     0
+mixed             linucb_away     195   11.3% [10.3%, 12.3%]   34.2%     0
+state_irrelevant  doubting        367    5.4% [4.7%, 6.0%]   20.1%   223
+state_irrelevant  drift_probe     358    5.3% [4.6%, 6.0%]   21.8%   162
+state_irrelevant  linucb          552    7.7% [7.0%, 8.4%]   19.8%     0
+state_irrelevant  linucb_away     557    7.9% [7.1%, 8.8%]   20.2%     0
+ramps             doubting        645    7.2% [6.3%, 8.0%]   24.1%   204
+ramps             drift_probe     809    9.2% [8.0%, 10.3%]   30.5%   155
+ramps             linucb          739    8.1% [7.3%, 9.1%]   25.5%     0
+ramps             linucb_away     719    7.9% [7.0%, 9.0%]   33.9%     0
+outages           doubting        675    9.0% [7.9%, 10.2%]   36.5%   230
+outages           drift_probe     658    8.8% [7.6%, 10.1%]   40.6%   159
+outages           linucb          957   12.5% [11.4%, 13.7%]   39.3%     0
+outages           linucb_away     986   12.8% [11.4%, 14.3%]   53.2%     0
+tilts             doubting        849   10.2% [8.5%, 11.9%]   43.8%   257
+tilts             drift_probe     898   10.7% [9.1%, 12.4%]   35.5%   204
+tilts             linucb          904   10.7% [9.3%, 12.1%]   35.7%     0
+tilts             linucb_away    1074   12.8% [11.3%, 14.4%]   43.4%     0
+speeding_up       doubting        368    5.5% [4.5%, 6.6%]   28.9%   198
+speeding_up       drift_probe     342    5.1% [4.1%, 6.2%]   28.0%   108
+speeding_up       linucb          529    7.7% [6.7%, 8.7%]   29.2%     0
+speeding_up       linucb_away     451    6.6% [5.6%, 7.6%]   29.0%     0
+still             doubting        247    3.8% [2.9%, 4.8%]   33.1%   182
+still             drift_probe     220    3.4% [2.3%, 4.4%]   33.0%    61
+still             linucb          439    6.8% [5.9%, 7.8%]   35.1%     0
+still             linucb_away     300    4.5% [3.7%, 5.4%]   31.2%     0
+
+mean of ten                 doubting   8.5%   drift_probe   9.0%        linucb  10.5%   linucb_away  11.9%
+mean of the six seen        doubting   8.8%   drift_probe   9.3%        linucb  11.1%   linucb_away  13.1%
+mean of the four new        doubting   8.0%   drift_probe   8.5%        linucb   9.7%   linucb_away  10.0%
+
+=== comparisons on shares (Holm over all lines) ===
+H1 doubting - linucb, cycles                          -18.4% [ -24.1%,  -12.4%]  p=0.0004  better       not worse
+H1 doubting - linucb, swaps                            -3.7% [ -10.6%,    3.0%]  p=0.3119  inconclusive not worse
+H1 doubting - linucb, shocks                          -35.4% [ -42.7%,  -28.3%]  p=0.0004  better       not worse
+H1 doubting - linucb, bursts                          -25.8% [ -31.5%,  -20.2%]  p=0.0004  better       not worse
+H1 doubting - linucb, mixed                           -15.9% [ -20.5%,  -11.5%]  p=0.0004  better       not worse
+H1 doubting - linucb, state_irrelevant                -30.3% [ -35.5%,  -25.2%]  p=0.0004  better       not worse
+H1 doubting - linucb, ramps                           -12.1% [ -19.0%,   -4.9%]  p=0.0043  better       not worse
+H1 doubting - linucb, outages                         -27.9% [ -32.2%,  -23.6%]  p=0.0004  better       not worse
+H1 doubting - linucb, tilts                            -4.4% [ -10.1%,    2.0%]  p=0.3119  inconclusive not worse
+H1 doubting - linucb, speeding_up                     -28.4% [ -32.6%,  -24.1%]  p=0.0004  better       not worse
+doubting - linucb, mean of ten                        -19.8% [ -21.5%,  -18.1%]  p=0.0004  better       not worse
+doubting - linucb, mean of the six seen               -20.6% [ -23.0%,  -18.2%]  p=0.0004  better       not worse
+doubting - linucb, mean of the four new               -18.3% [ -20.7%,  -16.0%]  p=0.0004  better       not worse
+H3 doubting - drift_probe, mean of ten                 -5.8% [  -8.1%,   -3.5%]  p=0.0004  better       not worse
+H5 doubting - drift_probe, still                       13.9% [   2.8%,   22.8%]  p=0.0045  WORSE        NOT SHOWN
+doubting - linucb, still                              -43.6% [ -49.3%,  -38.0%]  p=0.0004  better       not worse
+doubting - linucb_away, mean of ten                   -28.7% [ -30.8%,  -26.6%]  p=0.0004  better       not worse
+doubting - linucb_away, mean of the six seen          -32.8% [ -35.7%,  -30.0%]  p=0.0004  better       not worse
+doubting - linucb_away, mean of the four new          -20.6% [ -23.5%,  -18.0%]  p=0.0004  better       not worse
+
+=== at home, long lives: regret ===
+linear     all             doubting  4652   drift_probe  4658    self_model  4797        linucb  7427
+linear     same_two        doubting  1475   drift_probe  1466    self_model  1698        linucb  3076
+linear     any_one         doubting  1064   drift_probe  1095    self_model  1072        linucb  2318
+linear     handover        doubting  1877   drift_probe  1885    self_model  1957        linucb  3670
+linear     mean            doubting  2267   drift_probe  2276    self_model  2381        linucb  4123
+nonlinear  all             doubting  1868   drift_probe  1859    self_model  2284        linucb  7803
+nonlinear  same_two        doubting   678   drift_probe   663    self_model   811        linucb  5570
+nonlinear  any_one         doubting   556   drift_probe   535    self_model   528        linucb  5713
+nonlinear  handover        doubting   759   drift_probe   754    self_model   839        linucb  5195
+nonlinear  mean            doubting   965   drift_probe   953    self_model  1116        linucb  6070
+
+=== at home, the 12 earlier scenarios ===
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         self_model                  doubting
+stationary                       3.8 [1, 8]                2.1 [1, 3]
+noise_burst                   50.1 [29, 76]            85.2 [70, 102]
+abrupt_mild                   47.1 [41, 53]             54.6 [49, 60]
+gradual_mild                  45.3 [38, 53]             27.1 [23, 31]
+abrupt_severe              233.8 [219, 248]          250.9 [227, 277]
+gradual_severe             195.7 [172, 222]          173.2 [146, 205]
+recurring                  694.5 [670, 718]          811.3 [745, 876]
+high_noise                 426.5 [384, 478]          459.6 [422, 499]
+sparse_feedback         1652.1 [1520, 1776]       1258.5 [1124, 1400]
+one_large                     77.9 [73, 84]             69.1 [64, 74]
+one_small                     19.2 [15, 25]             29.2 [27, 31]
+one_recurring              259.6 [248, 273]          227.4 [208, 250]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         self_model                  doubting
+stationary                       5.2 [3, 8]                4.6 [4, 5]
+noise_burst                   25.5 [17, 35]             56.0 [47, 66]
+abrupt_mild                   20.3 [17, 23]             54.2 [50, 58]
+gradual_mild                  29.4 [26, 33]             34.1 [33, 36]
+abrupt_severe              117.4 [111, 125]          108.2 [101, 116]
+gradual_severe                81.9 [75, 90]             59.1 [54, 64]
+recurring                  358.2 [352, 365]          268.7 [262, 276]
+high_noise                 325.0 [299, 351]          326.6 [312, 341]
+sparse_feedback            763.3 [697, 841]          557.4 [519, 599]
+one_large                     50.8 [47, 55]             39.3 [36, 42]
+one_small                     16.6 [14, 19]             20.9 [20, 22]
+one_recurring              151.3 [147, 156]             91.9 [86, 97]
+
+=== H4 (Holm over all lines) ===
+H4 doubting - self_model, long lives, linear           -4.8% [  -8.7%,   -0.9%]  p=0.0967  inconclusive not worse
+H4 doubting - self_model, long lives, nonlinear       -13.5% [ -16.0%,  -10.9%]  p=0.0002  better       not worse
+H4 doubting - self_model, earlier scenarios, linear    -6.9% [ -10.9%,   -3.0%]  p=0.0126  better       not worse
+H4 doubting - self_model, earlier scenarios, nonlinear  -16.6% [ -20.9%,  -12.6%]  p=0.0001  better       not worse
+doubting - drift_probe, long lives, linear             -0.4% [  -1.0%,    0.1%]  p=0.2345  inconclusive not worse
+doubting - drift_probe, long lives, nonlinear           1.3% [   0.3%,    2.5%]  p=0.0967  inconclusive not worse

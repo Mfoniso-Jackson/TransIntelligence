@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from environments.domains.generated import KINDS, GeneratedDomain
+from environments.domains.generated import KINDS, LATER_KINDS, GeneratedDomain
 from experiments.exp29_long_lived_self_model.run import simulate as home_simulate
 from experiments.exp30_per_action_governor.run import per_action
 from experiments.exp33_transfer import run as exp33
@@ -12,7 +12,7 @@ from experiments.exp34_expecting_drift.players import (
 )
 
 
-@pytest.mark.parametrize("kind", KINDS)
+@pytest.mark.parametrize("kind", KINDS + LATER_KINDS)
 def test_a_generated_domain_repeats_exactly_and_outcomes_average_to_expectation(kind):
     a, b = GeneratedDomain(kind, 4000, 7), GeneratedDomain(kind, 4000, 7)
     rng, errors = random.Random(0), []
@@ -25,10 +25,10 @@ def test_a_generated_domain_repeats_exactly_and_outcomes_average_to_expectation(
 
 
 def test_only_the_still_kind_never_changes():
-    for kind in KINDS:
+    for kind in KINDS + LATER_KINDS:
         d = GeneratedDomain(kind, 3000, 8)
         d.states = [0.5] * 3000
-        moved = any(abs(d.expected(0, a) - d.expected(t, a)) > 1e-9 for a in d.actions for t in (1000, 2999))
+        moved = any(abs(d.expected(0, a) - d.expected(t, a)) > 1e-9 for a in d.actions for t in range(0, 3000, 50))
         assert moved == (kind != "still")
 
 

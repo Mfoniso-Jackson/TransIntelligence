@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-four experiments in
+A standalone summary of what the first thirty-five experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-four `RESULTS.md` files and the
+who wants the result without reading thirty-five `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1139,6 +1139,16 @@ out of six and worse in none, but in two it could not be shown to be within
 10%. By the rule fixed in advance it is an option, not the default.
 
 → [experiments/exp34_expecting_drift/RESULTS.md](../experiments/exp34_expecting_drift/RESULTS.md)
+
+## Experiment 35 — Does doubting unchecked answers close the gap?
+
+**Yes, and the milestone is reached, in simulation.** Experiment 34's manager
+could stop checking options once its favourite held steady. With a minimum
+of doubt, it is not worse than discounted LinUCB in any of ten kinds of
+changing domain and better in eight, with one frozen configuration. It costs
+14% more regret where nothing changes. It is now the recommended manager.
+
+→ [experiments/exp35_doubting_unchecked_answers/RESULTS.md](../experiments/exp35_doubting_unchecked_answers/RESULTS.md)
 
 ## What isn't tested yet
 

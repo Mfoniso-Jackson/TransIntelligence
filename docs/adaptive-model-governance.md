@@ -166,8 +166,10 @@ In three other domains (Phase 10, experiment 33) the governors' advantage
 **did not carry over**, and discounted LinUCB beat them in all three. Those
 domains change a little all the time, while the governors look for sudden
 changes. `DriftingModelManager`, which expects drift, beat them at home and
-away ([experiment 34](../experiments/exp34_expecting_drift/RESULTS.md)). It
-missed one part of its adoption rule and is an option, not the default.
+away ([experiment 34](../experiments/exp34_expecting_drift/RESULTS.md)). With
+one fix it also matched or beat discounted LinUCB in ten kinds of changing
+domain ([experiment 35](../experiments/exp35_doubting_unchecked_answers/RESULTS.md)),
+and is now the recommended manager.
 
 Phase 9 has had **three tests**. No self-model helped
 `AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one

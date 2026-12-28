@@ -13,6 +13,12 @@ serves: judged by all actions over a long time, and by the action's own
 last few outcomes. After a sudden change the fast filters are briefly the
 best predictors, so no separate change detector is needed.
 
+The evidence for a rate comes from the actions being taken. An agent whose
+favourite action holds steady can conclude that nothing changes, and stop
+checking the others for good. `least_doubt` prevents that: it adds to the
+uncertainty of unchecked answers, whatever rate is believed, and leaves
+the answers themselves alone.
+
 The parts are established: dynamic linear models with several candidate
 settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 """
@@ -42,6 +48,7 @@ class DriftConfig:
     own_memory: float = 0.7        # per outcome of the action; 0 judges by the shared scores alone
     state_variance: float = 8.35   # typical, so that slopes wander in proportion
     prior_variance: float = 90.0   # of an effect, before any data
+    least_doubt: float = 3e-3      # rate at which answers are at least assumed to go stale while unchecked
     late_limit: int = 100          # outcomes per action that a late one may arrive behind; later still, it is ignored
     worst_surprise: float = 25.0   # squared error, in predicted variances, beyond which more does not count
 
@@ -63,6 +70,12 @@ class _Filter:
         """Mean, and variance from not knowing the coefficients."""
         elapsed = max(time - self.time, 0)
         mean = variance = 0.0
+        if len(x) == 2:  # written out: this runs for every action at every step
+            one, s = x
+            (a, b), (c, d) = self.cov
+            variance += one * (one * elapsed * self.drift[0] + (a * one + b * s))
+            variance += s * (s * elapsed * self.drift[1] + (c * one + d * s))
+            return self.mean[0] * one + self.mean[1] * s, max(variance, 0.0)
         for i, xi in enumerate(x):
             row = self.cov[i]
             mean += self.mean[i] * xi
@@ -87,6 +100,7 @@ class _Action:
         self.filters = [_Filter(p, rate, config) for rate in config.rates]
         self.recent = [0.0] * len(config.rates)  # the action's own scores
         self.outcomes = 0
+        self.chosen, self.chosen_at = 0, -1      # the serving rate, and after how many scores it was chosen
         # Recent outcomes, each with the filters as they stood before it.
         self.history: deque = deque(maxlen=config.late_limit)
 
@@ -128,6 +142,7 @@ class DriftingModelManager:
         self._actions: dict[Hashable, _Action] = {}
         self._shared = [0.0] * len(config.rates)
         self._squares, self._weight = 1.0, 1.0
+        self._scored = 0  # outcomes scored so far
 
     # -- ModelManager --------------------------------------------------
 
@@ -141,9 +156,12 @@ class DriftingModelManager:
         own = self._actions.get(action)
         if own is None:
             return None
-        chosen = self._choose(own)
+        c, chosen = self.config, self._choose(own)
         mean, variance = own.filters[chosen].predict(self.form.features(state), self.time + 1)
         noise = self._squares / self._weight
+        if c.least_doubt:
+            unchecked = max(self.time + 1 - own.filters[chosen].time, 0)
+            variance += unchecked * max(c.least_doubt - c.rates[chosen], 0.0) * (1.0 + state * state / c.state_variance)
         return Prediction(action, mean, math.sqrt(noise), math.sqrt(noise * variance), f"{action}/{own.outcomes}.{chosen}")
 
     def observe(self, transition: Transition) -> ModelUpdate:
@@ -177,9 +195,11 @@ class DriftingModelManager:
         return self.config.rates[max(range(len(self._shared)), key=self._shared.__getitem__)]
 
     def _choose(self, own: _Action) -> int:
-        w = self.config.shared_weight
-        scores = [w * shared + recent for shared, recent in zip(self._shared, own.recent)]
-        return scores.index(max(scores))
+        if own.chosen_at != self._scored:
+            w = self.config.shared_weight
+            scores = [w * shared + recent for shared, recent in zip(self._shared, own.recent)]
+            own.chosen, own.chosen_at = scores.index(max(scores)), self._scored
+        return own.chosen
 
     def _score(self, own: _Action, x: tuple[float, ...], y: float, time: int) -> None:
         c, noise, serving = self.config, self._squares / self._weight, self._choose(own)
@@ -191,6 +211,7 @@ class DriftingModelManager:
             own.recent[i] = c.own_memory * own.recent[i] + score * (c.own_memory > 0)
             if i == serving:
                 squares = surprise
+        self._scored += 1
         self._squares = c.long_memory * self._squares + squares
         self._weight = c.long_memory * self._weight + 1.0
 

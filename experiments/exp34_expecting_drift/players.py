@@ -109,8 +109,9 @@ def windowed(window: int, bonus: float) -> Player:
     return Player(bandit=lambda actions: SlidingWindowLinUCB(actions, window, bonus))
 
 
-def drifting(useful_for: float | None, **config) -> Player:
-    return Player(models=lambda form: DriftingModelManager(form, DriftConfig(**config)),
+def drifting(useful_for: float | None, least_doubt: float = 0.0, **config) -> Player:
+    """`least_doubt` came with experiment 35; without it this is experiment 34's method."""
+    return Player(models=lambda form: DriftingModelManager(form, DriftConfig(least_doubt=least_doubt, **config)),
                   investigator=useful_for and (lambda utility, n: SelfModelInvestigator(ShortLivedAnswers(useful_for), utility, n)))
 
 
