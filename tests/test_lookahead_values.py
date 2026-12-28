@@ -5,7 +5,7 @@ import pytest
 
 from transintelligence.agents import AdaptiveAgent, GuardedExecutor, RefittingModelManager
 from transintelligence.core.observations import Observation
-from transintelligence.meta_intelligence import PlannedInvestigator, PredictedWorth
+from transintelligence.meta_intelligence import AnswerSource, PlannedInvestigator, PredictedWorth
 from transintelligence.planning import LookaheadValues
 from transintelligence.prediction import Prediction
 
@@ -95,6 +95,18 @@ def test_planned_investigator_waits_until_every_action_is_known():
     investigator = PlannedInvestigator(Inner(), LookaheadValues(reward, 1, 0.0, 30.0))
     assert investigator.propose(5.0, Known(), ("wait", "unknown"), 0) is None
     assert investigator.propose(5.0, Known(), ("wait", "repair"), 0) == pytest.approx(-3.6)
+
+
+@pytest.mark.parametrize("inherited", [False, True])
+def test_predicted_worth_refuses_to_check_inherited_answers(inherited):
+    models = Known()
+    models.answer_sources = lambda: {"wait": AnswerSource(inherited, ())}
+    seen = PredictedWorth(models, LookaheadValues(reward, 1, 0.0, 30.0))
+    if inherited:
+        with pytest.raises(ValueError, match="inherited"):
+            seen.answer_sources()
+    else:
+        assert set(seen.answer_sources()) == {"wait"}
 
 
 def test_an_agent_with_values_learns_to_pay_for_repairs():

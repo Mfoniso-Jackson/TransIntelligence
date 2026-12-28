@@ -34,6 +34,15 @@ class PredictedWorth:
         return replace(p, mean=worth, aleatoric_sigma=max(abs(slope) * p.aleatoric_sigma, 1e-9),
                        epistemic_sigma=abs(slope) * p.epistemic_sigma)
 
+    def answer_sources(self) -> dict:
+        """Only for managers whose stated uncertainty holds all their doubt,
+        such as `DriftingModelManager`. A self-model would check inherited
+        answers against outcomes, which are states and not worths."""
+        sources = self.models.answer_sources()
+        if any(s.from_before for s in sources.values()):
+            raise ValueError("cannot judge inherited answers by worth; use a manager such as DriftingModelManager")
+        return sources
+
     def __getattr__(self, name: str) -> Any:
         return getattr(self.models, name)
 

@@ -54,7 +54,10 @@ class LookaheadValues:
 
     def worth(self, prediction: Prediction) -> float:
         """Expected total reward of taking the predicted action, then
-        choosing well."""
+        choosing well. Averages over the outcome's noise only: like the
+        agent's other utilities it takes the models at their word, and
+        leaves doubt about them to the investigator, which would otherwise
+        count it twice."""
         total = 0.0
         for z, w in _NODES:
             y = prediction.mean + prediction.aleatoric_sigma * z
