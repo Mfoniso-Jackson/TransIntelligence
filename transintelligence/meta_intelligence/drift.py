@@ -19,6 +19,10 @@ checking the others for good. `least_doubt` prevents that: it adds to the
 uncertainty of unchecked answers, whatever rate is believed, and leaves
 the answers themselves alone.
 
+`outlier_limit` caps what one outcome can teach, for noise with a long tail
+such as response times (experiment 38). Not for right-or-wrong outcomes:
+rare successes would look like outliers.
+
 The parts are established: dynamic linear models with several candidate
 settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 """

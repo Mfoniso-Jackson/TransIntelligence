@@ -1,0 +1,70 @@
+London-Ohio: direct, via NVirginia, via Paris, via Ireland, via Frankfurt, via Central; 18 blocks
+London-Singapore: direct, via Paris, via Mumbai, via Frankfurt, via Ireland, via Tokyo; 18 blocks
+London-Saopaulo: via Ireland, via Central, direct, via NVirginia, via Paris, via Ohio; 18 blocks
+Ohio-Singapore: direct, via NCalifornia, via Tokyo, via Oregon, via Central, via Paris; 18 blocks
+Ohio-Saopaulo: via Central, direct, via NVirginia, via NCalifornia, via Oregon, via Ireland; 18 blocks
+Singapore-Saopaulo: direct, via Tokyo, via Central, via Oregon, via Ireland, via Ohio; 18 blocks
+zone a: a2c, a2b; 18 blocks
+zone b: b2c, a2b; 18 blocks
+zone c: b2c, a2c; 18 blocks
+
+=== routes between regions: regret in % of the best one's latency (share of retries) ===
+                          London-Ohio    London-Singapore     London-Saopaulo      Ohio-Singapore       Ohio-Saopaulo  Singapore-Saopaulo     mean  worst block
+robust                          0.196               0.356               0.524               0.058               0.160               0.048    0.224        1.260  (0.75%)
+capped only                     0.208               0.412               0.534               0.060               0.275               0.077    0.261        1.218  (0.35%)
+long sight only                 0.290               0.414               0.228               0.083               0.164               0.061    0.207        0.720  (1.84%)
+doubting                        0.385               0.464               0.506               0.109               0.293               0.106    0.310        1.133  (0.91%)
+linucb_away                     0.185               0.792               0.181               0.060               0.881               0.050    0.358        1.249  (0.00%)
+linucb_long                     0.199               0.819               0.123               0.087               0.775               0.042    0.341        1.444  (0.00%)
+window_linucb                   0.750               0.845               0.380               0.156               0.742               0.116    0.498        1.392  (0.00%)
+moving_average                  0.721               0.924               0.619               0.277               1.398               0.244    0.697        1.155  (0.00%)
+random                         13.557              17.432              11.964               5.892              38.353               4.874   15.345       17.189  (0.00%)
+best_single                     0.133               0.522               0.143               0.039               0.550               0.097    0.247        0.685
+last_hours_best                 0.070               0.245               0.065               0.056               0.084               0.029    0.092        0.202
+
+=== zones of Singapore: regret in % of the best one's latency (share of retries) ===
+                               zone a              zone b              zone c     mean  worst block
+robust                          0.059               0.030               0.018    0.035        0.121  (0.16%)
+capped only                     0.101               0.053               0.016    0.057        0.310  (0.11%)
+long sight only                 0.092               0.048               0.037    0.059        0.209  (0.16%)
+doubting                        0.165               0.071               0.038    0.091        0.316  (0.10%)
+linucb_away                     0.052               0.075               0.083    0.070        0.116  (0.00%)
+linucb_long                     0.019               0.031               0.034    0.028        0.039  (0.00%)
+window_linucb                   0.068               0.060               0.047    0.059        0.107  (0.00%)
+moving_average                  1.586               1.166               1.553    1.435        1.994  (0.00%)
+random                          8.570              34.179              48.585   30.445       37.821  (0.00%)
+best_single                     0.000               0.000               0.000    0.000        0.000
+last_hours_best                 0.002               0.000               0.000    0.001        0.011
+best one's latency, us: {'London-Ohio': 85060, 'London-Singapore': 168856, 'London-Saopaulo': 193864, 'Ohio-Singapore': 220008, 'Ohio-Saopaulo': 146345, 'Singapore-Saopaulo': 334575, 'zone a': 966, 'zone b': 574, 'zone c': 574}
+
+=== generated domains: share of random play's regret ===
+cycles                     robust   7.1%       doubting   7.0%    linucb_away  10.7%    linucb_long  15.5%
+swaps                      robust  11.5%       doubting  14.1%    linucb_away  19.3%    linucb_long  31.2%
+shocks                     robust  12.7%       doubting  10.9%    linucb_away  19.9%    linucb_long  19.2%
+bursts                     robust   8.0%       doubting   7.8%    linucb_away  11.1%    linucb_long  15.7%
+mixed                      robust  17.4%       doubting  11.8%    linucb_away  11.3%    linucb_long  14.0%
+state_irrelevant           robust   6.0%       doubting   5.1%    linucb_away   8.5%    linucb_long  14.8%
+ramps                      robust   7.9%       doubting   8.7%    linucb_away   8.2%    linucb_long  14.9%
+outages                    robust   9.7%       doubting   8.9%    linucb_away  11.9%    linucb_long  13.9%
+tilts                      robust   6.9%       doubting   6.7%    linucb_away   9.3%    linucb_long  11.7%
+speeding_up                robust   6.4%       doubting   6.3%    linucb_away   7.4%    linucb_long   7.0%
+still                      robust   7.9%       doubting   7.2%    linucb_away   7.6%    linucb_long   6.9%
+mean of ten                robust   9.4%       doubting   8.7%    linucb_away  11.8%    linucb_long  15.8%
+
+=== comparisons (Holm over all lines) ===
+H1 routes: robust - linucb_away                       -37.6% [ -84.8%,    4.2%]  p=0.4757  inconclusive not worse
+H1 routes: robust - linucb_long                       -34.4% [ -87.6%,    9.2%]  p=0.6033  inconclusive not worse
+H1 routes: robust - window_linucb                     -55.1% [ -89.4%,  -28.7%]  p=0.0047  better       not worse
+H2 routes: robust - doubting                          -28.0% [ -53.4%,   -7.3%]  p=0.0796  inconclusive not worse
+H3 domains: robust - doubting                           7.0% [   2.1%,   11.7%]  p=0.0652  inconclusive NOT SHOWN
+routes: robust - capped only                          -14.4% [ -27.8%,   -1.8%]  p=0.2576  inconclusive not worse
+routes: robust - long sight only                        8.2% [ -23.4%,   49.5%]  p=0.7707  inconclusive NOT SHOWN
+routes: robust - moving_average                       -67.9% [ -77.5%,  -54.8%]  p=0.0003  better       not worse
+zones: robust - linucb_away                           -49.5% [ -65.0%,  -29.0%]  p=0.0028  better       not worse
+zones: robust - linucb_long                            27.0% [ -14.1%,   80.0%]  p=0.6354  inconclusive NOT SHOWN
+zones: robust - doubting                              -61.4% [ -91.8%,  -35.1%]  p=0.0011  better       not worse
+domains: robust - linucb_away                         -20.4% [ -26.3%,  -14.3%]  p=0.0003  better       not worse
+still: robust - doubting                               10.1% [   4.3%,   16.1%]  p=0.0112  WORSE        NOT SHOWN
+
+H4 zones: robust - doubting -0.056 [-0.084, -0.032] % of latency
+

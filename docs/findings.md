@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-seven experiments in
+A standalone summary of what the first thirty-eight experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-seven `RESULTS.md` files and the
+who wants the result without reading thirty-eight `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1171,6 +1171,17 @@ was significantly better than one of six rivals. **The simulated advantage is no
 real data.**
 
 → [experiments/exp37_real_data/RESULTS.md](../experiments/exp37_real_data/RESULTS.md)
+
+## Experiment 38 — A fix, on real routes it had not seen
+
+Two changes, a cap on what one outlier can teach and a longer view of what a
+retry is worth, were tested on real routes between four AWS regions. The
+revised manager was not worse than any of three LinUCB versions, by the
+margin set beforehand, though significantly better than only one. Its lead
+comes from two of six pairs of regions. It was 7% worse in simulated domains, so it is
+recommended for one-step choices like these and is **not the default**.
+
+→ [experiments/exp38_robust_on_new_routes/RESULTS.md](../experiments/exp38_robust_on_new_routes/RESULTS.md)
 
 ## What isn't tested yet
 

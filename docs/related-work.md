@@ -763,6 +763,10 @@ made against it. The experimental findings are the contribution.**
 - **Planning by dynamic programming.** Bellman, *Dynamic Programming*,
   Princeton University Press, 1957. `LookaheadValues` is this on a grid.
   Q-learning (Watkins, 1989) is a rival in experiment 36.
+- **Capping outliers in a Kalman filter.** Standard robust filtering, after
+  Huber's M-estimators (1964). Used in experiment 38; not a contribution.
+- **Relay routing.** Andersen, Balakrishnan, Kaashoek, Morris, *Resilient
+  Overlay Networks*, SOSP 2001. The real problem in experiment 38.
 - **Forgetting by window.** Cheung, Simchi-Levi, Zhu, *Learning to Optimize
   under Non-Stationarity*, AISTATS 2019. The second rival in experiment 34.
 - **Filters at several rates of change.** Harrison, Stevens, *Bayesian
