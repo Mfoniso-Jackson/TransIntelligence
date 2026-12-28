@@ -128,8 +128,9 @@ SELF_MODEL = Player(models=_per_action,
 
 # -- the loop ----------------------------------------------------------
 
-def play(player: Player, where: str, seed: int, n_trials: int) -> dict[str, float]:
-    here = place(where, n_trials, seed)
+def play(player: Player, where, seed: int, n_trials: int) -> dict[str, float]:
+    """`where` is a name that `place` knows, or a place."""
+    here = place(where, n_trials, seed) if isinstance(where, str) else where
     actions, utility = here.actions, here.utility
     bandit = player.bandit(actions) if player.bandit else None
     models = player.models(here.form) if player.models else None

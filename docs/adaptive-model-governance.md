@@ -169,7 +169,7 @@ changes. `DriftingModelManager`, which expects drift, beat them at home and
 away ([experiment 34](../experiments/exp34_expecting_drift/RESULTS.md)). With
 one fix it also matched or beat discounted LinUCB in ten kinds of changing
 domain ([experiment 35](../experiments/exp35_doubting_unchecked_answers/RESULTS.md)),
-and is now the recommended manager.
+and is now the recommended manager. On real network data a differently tuned LinUCB did better (experiment 37).
 
 Phase 9 has had **three tests**. No self-model helped
 `AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one
