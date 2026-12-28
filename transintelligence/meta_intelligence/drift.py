@@ -1,0 +1,182 @@
+"""`DriftingModelManager`: expects its answers to go out of date
+(docs/phase10-transfer.md).
+
+The governors look for separate, sudden changes and otherwise trust all
+their data equally. Where the world changes a little all the time, that
+is the wrong thing to expect (experiment 33). Here each action's model is
+a Kalman filter whose coefficients wander, so old outcomes count for less
+and an answer grows less certain for as long as it is not checked.
+
+How fast they wander is learned. Every action runs one filter for each of
+several rates, from none to very fast. The rate that has predicted best
+serves: judged by all actions over a long time, and by the action's own
+last few outcomes. After a sudden change the fast filters are briefly the
+best predictors, so no separate change detector is needed.
+
+The parts are established: dynamic linear models with several candidate
+settings (Harrison and Stevens, 1976; West and Harrison, 1997).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Hashable
+
+from transintelligence.agents.interfaces import ModelUpdate
+from transintelligence.prediction import Prediction, Transition
+from transintelligence.world_models import FunctionalForm
+from .controller import AnswerSource
+from .interfaces import RevisionAction
+from .self_model import SelfAssessment, SelfModel, SelfReporting
+
+
+@dataclass(frozen=True)
+class DriftConfig:
+    """Rates are the variance an action's effect gains per step, as a
+    share of the noise variance."""
+
+    rates: tuple[float, ...] = (0.0, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.5)
+    long_memory: float = 0.998     # per outcome, for scores shared by all actions and for the noise
+    shared_weight: float = 0.04    # of those scores, against the action's own recent ones
+    own_memory: float = 0.7        # per outcome of the action; 0 judges by the shared scores alone
+    state_variance: float = 8.35   # typical, so that slopes wander in proportion
+    prior_variance: float = 90.0   # of an effect, before any data
+    worst_surprise: float = 25.0   # squared error, in predicted variances, beyond which more does not count
+
+
+class _Filter:
+    """A Kalman filter for one action at one rate. Variances are in units
+    of the noise variance."""
+
+    __slots__ = ("mean", "cov", "time", "drift")
+
+    def __init__(self, p: int, rate: float, config: DriftConfig) -> None:
+        self.mean = [0.0] * p
+        self.cov = [[(config.prior_variance / (1 if i == 0 else 9) if i == j else 0.0) for j in range(p)] for i in range(p)]
+        self.time = 0
+        # The effect and the slope wander; any curvature stays as learned.
+        self.drift = [rate, rate / config.state_variance] + [0.0] * (p - 2)
+
+    def predict(self, x: tuple[float, ...], time: int) -> tuple[float, float]:
+        """Mean, and variance from not knowing the coefficients."""
+        elapsed = max(time - self.time, 0)
+        mean = variance = 0.0
+        for i, xi in enumerate(x):
+            row = self.cov[i]
+            mean += self.mean[i] * xi
+            variance += xi * (xi * elapsed * self.drift[i] + sum(c * xj for c, xj in zip(row, x)))
+        return mean, max(variance, 0.0)
+
+    def update(self, x: tuple[float, ...], y: float, time: int) -> None:
+        elapsed = max(time - self.time, 0)
+        self.time = max(time, self.time)
+        for i, d in enumerate(self.drift):
+            self.cov[i][i] += elapsed * d
+        gain = [sum(c * xj for c, xj in zip(row, x)) for row in self.cov]
+        total = 1.0 + sum(g * xi for g, xi in zip(gain, x))
+        error = y - sum(m * xi for m, xi in zip(self.mean, x))
+        self.mean = [m + g * error / total for m, g in zip(self.mean, gain)]
+        self.cov = [[c - gi * gj / total for c, gj in zip(row, gain)] for row, gi in zip(self.cov, gain)]
+
+
+class _Action:
+    def __init__(self, p: int, config: DriftConfig) -> None:
+        self.filters = [_Filter(p, rate, config) for rate in config.rates]
+        self.recent = [0.0] * len(config.rates)  # the action's own scores
+        self.outcomes = 0
+
+
+class DriftingModelManager:
+    """A `ModelManager`. It replaces nothing and so never reports a
+    revision; `revised` is always true because, to an investigator, any
+    answer may be out of date."""
+
+    revised = True
+
+    def __init__(self, form: FunctionalForm = FunctionalForm.LINEAR, config: DriftConfig = DriftConfig()) -> None:
+        if not config.rates or min(config.rates) < 0:
+            raise ValueError("need at least one rate, none negative")
+        self.form, self.config = form, config
+        self.time = 0
+        self._actions: dict[Hashable, _Action] = {}
+        self._shared = [0.0] * len(config.rates)
+        self._squares, self._weight = 1.0, 1.0
+
+    # -- ModelManager --------------------------------------------------
+
+    def known_actions(self) -> set[Hashable]:
+        return {a for a, own in self._actions.items() if own.outcomes > self.form.n_parameters}
+
+    def reliable(self) -> bool:
+        return bool(self.known_actions())
+
+    def predict(self, state: float, action: Hashable) -> Prediction | None:
+        own = self._actions.get(action)
+        if own is None:
+            return None
+        chosen = self._choose(own)
+        mean, variance = own.filters[chosen].predict(self.form.features(state), self.time + 1)
+        noise = self._squares / self._weight
+        return Prediction(action, mean, math.sqrt(noise), math.sqrt(noise * variance), f"{action}/{own.outcomes}.{chosen}")
+
+    def observe(self, transition: Transition) -> ModelUpdate:
+        c, x, y = self.config, self.form.features(transition.state), transition.next_state
+        self.time = max(self.time, transition.time)
+        own = self._actions.setdefault(transition.action, _Action(self.form.n_parameters, c))
+        if own.outcomes > self.form.n_parameters:
+            self._score(own, x, y, transition.time)
+        for f in own.filters:
+            f.update(x, y, transition.time)
+        own.outcomes += 1
+        return ModelUpdate(RevisionAction.UPDATE.value)
+
+    def answer_sources(self) -> dict[Hashable, AnswerSource]:
+        """Doubt is already in the stated uncertainty, which grows with
+        the time since an action was last tried."""
+        return {a: AnswerSource(False, ()) for a in self._actions}
+
+    # -- how fast is it changing? --------------------------------------
+
+    def rate(self, action: Hashable) -> float:
+        """The one now serving this action."""
+        return self.config.rates[self._choose(self._actions[action])]
+
+    def shared_rate(self) -> float:
+        """The one that has predicted best over all actions."""
+        return self.config.rates[max(range(len(self._shared)), key=self._shared.__getitem__)]
+
+    def _choose(self, own: _Action) -> int:
+        w = self.config.shared_weight
+        scores = [w * shared + recent for shared, recent in zip(self._shared, own.recent)]
+        return scores.index(max(scores))
+
+    def _score(self, own: _Action, x: tuple[float, ...], y: float, time: int) -> None:
+        c, noise, serving = self.config, self._squares / self._weight, self._choose(own)
+        for i, f in enumerate(own.filters):
+            mean, variance = f.predict(x, time)
+            surprise = (y - mean) ** 2 / (1.0 + variance)
+            score = -0.5 * (math.log1p(variance) + min(surprise / noise, c.worst_surprise))
+            self._shared[i] = c.long_memory * self._shared[i] + score
+            own.recent[i] = c.own_memory * own.recent[i] + score * (c.own_memory > 0)
+            if i == serving:
+                squares = surprise
+        self._squares = c.long_memory * self._squares + squares
+        self._weight = c.long_memory * self._weight + 1.0
+
+
+class ShortLivedAnswers(SelfModel):
+    """For use with `SelfModelInvestigator`: an answer found now is
+    assumed to help with the next `useful_for` choices. The doubt itself
+    comes from the model manager."""
+
+    def __init__(self, useful_for: float) -> None:
+        super().__init__(1.0)
+        if useful_for <= 0:
+            raise ValueError("useful_for must be positive")
+        self.useful_for = useful_for
+
+    def assess(self, models: SelfReporting) -> dict[Hashable, SelfAssessment]:
+        return {a: SelfAssessment(False, 0, 0.0, 0.0) for a in models.answer_sources()}
+
+    def horizon(self, time: int, total_steps: int) -> float:
+        return min(self.useful_for, super().horizon(time, total_steps))

@@ -1,6 +1,7 @@
 """Phase 8: monitoring, diagnosing and revising the system's own models."""
 from .controller import AdaptiveModelGovernor, AnswerSource, GovernorConfig, action_counts
 from .diagnostics import Diagnosis, ErrorPattern, ModelDiagnostics, consistent_error_p_value, estimate_onset, structure_p_value
+from .drift import DriftConfig, DriftingModelManager, ShortLivedAnswers
 from .interfaces import GovernanceDecision, ModelSpec, RevisionAction
 from .investigation import (
     InvestigationKind, InvestigationOption, PeriodicInvestigator, RandomInvestigator, UncertaintyInvestigator,
@@ -28,6 +29,7 @@ __all__ = [
     "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
     "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
     "BeliefRevision", "ValidityCondition", "combine_evidence",
+    "DriftConfig", "DriftingModelManager", "ShortLivedAnswers",
     "PerActionConfig", "PerActionGovernor", "RevisionValue", "still_valid", "RecheckInvestigator", "SelfAssessment",
     "SelfModel", "LearnedSelfModel", "RecordKeepingInvestigator", "SelfModelInvestigator",
     "ResidualRecord", "UncertaintyReport", "assess_uncertainty",
