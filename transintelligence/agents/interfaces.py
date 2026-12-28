@@ -29,6 +29,13 @@ class ModelManager(Protocol):
     def observe(self, transition: Transition) -> ModelUpdate: ...
 
 
+class ActionValues(Protocol):
+    """Judges actions by more than the state they lead to next."""
+
+    def prepare(self, models: ModelManager, actions: Sequence[Hashable], time: int) -> None: ...
+    def worth(self, prediction: Prediction) -> float: ...
+
+
 class Perceiver(Protocol):
     def perceive(self, observations: Sequence[Observation], previous: State | None) -> State: ...
 
