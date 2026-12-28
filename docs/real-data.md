@@ -1,6 +1,6 @@
 # Real data: what was screened, and what is worth using
 
-**Status: datasets chosen, no method run on them yet.** December 2026.
+**Status: both datasets used once, in [experiment 37](../experiments/exp37_real_data/RESULTS.md).** December 2026.
 
 The kernel's claim is that it handles *change*. A dataset can test that only
 if
@@ -69,7 +69,7 @@ degrees of freedom. **But so is a placebo**, in which hours are put into
 arbitrary groups (1.7 to 2.3). Clustered clicks explain most of it. And replay
 would keep 60 to 90 clicks, so only differences of 42 to 51% could be seen.
 
-## Next
+## What was planned next, and then done
 
 Experiment 37 (the plan's next number; its other experiments move up): the
 frozen method of experiment 35 on both datasets, against discounted and

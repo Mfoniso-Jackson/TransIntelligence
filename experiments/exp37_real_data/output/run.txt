@@ -1,0 +1,48 @@
+=== links: mean regret in microseconds per call (share of retries) ===
+                      zone a    zone b    zone c    zone d    zone e    zone f       all    a to d      e, f  worst block
+doubting                2.26      1.74      2.77     10.10      4.61      0.41      3.84      4.35      2.76         7.38  (1.41%)
+no_drift                6.41      1.03      8.48     15.87      4.44      0.00      6.36      8.12      2.78        25.47  (0.03%)
+linucb                  4.03      2.04      7.33     15.68      2.69      0.03      5.51      7.41      1.55        10.65  (0.00%)
+linucb_away             2.10      1.76      2.58      5.27      2.45      0.97      2.59      2.96      1.83         3.78  (0.00%)
+window_linucb           2.32      2.02      4.95      9.60      3.28      0.11      3.83      4.78      1.91         8.18  (0.00%)
+change_detecting       26.41     26.69     76.40     52.35     36.04     62.62     46.81     46.03     48.10        55.95  (0.00%)
+moving_average         13.48     14.26     22.27     36.52     23.27     10.64     20.55     21.93     17.88        26.62  (0.00%)
+random                123.12    135.21    367.01    205.84    144.70    325.95    216.36    210.34    226.53       240.61  (0.00%)
+best_single             3.68      0.10      6.45      3.83      4.43      0.00      3.22      3.53      2.78        20.39
+last_hours_best         0.50      0.23      0.58      1.13      0.86      0.00      0.59      0.61      0.65         3.21
+best link's latency: {'abcdef': 528, 'abcd': 521, 'ef': 543} blocks per zone: {'a': 18, 'b': 20, 'c': 20, 'd': 20, 'e': 20, 'f': 18}
+
+=== clicks: mean regret in clicks per 100 showings (share of retries) ===
+doubting              2.73   by block 2.2 3.0 3.5 2.6 1.8 2.0 3.3 2.8 4.5 1.6  (23.57%)
+no_drift              3.44   by block 0.4 2.5 5.9 0.1 0.2 5.4 6.1 0.2 7.9 5.9  (1.10%)
+linucb                4.08   by block 3.6 4.0 5.4 3.0 4.2 4.4 4.2 3.2 5.1 3.7  (0.00%)
+linucb_away           3.36   by block 2.9 3.2 3.7 3.6 2.9 2.7 4.3 3.5 3.5 3.2  (0.00%)
+window_linucb         3.33   by block 2.6 2.4 3.3 4.3 3.2 2.8 5.6 3.4 3.7 2.1  (0.00%)
+change_detecting      3.68   by block 4.5 3.8 3.6 3.4 4.7 3.4 3.9 3.6 3.0 2.9  (0.00%)
+moving_average        3.73   by block 3.2 2.5 4.5 5.6 6.1 2.9 2.7 2.5 4.3 2.9  (0.00%)
+random                7.94   by block 7.9 7.9 8.0 7.9 7.9 7.9 8.0 8.0 8.0 7.9  (0.00%)
+best_single           0.00   by block 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+last_hours_best       0.78   by block 0.5 0.9 0.6 1.4 0.2 0.2 0.8 0.9 0.8 1.4
+best topic's clicks per 100: 25.1 steps per block: [3786, 3751, 3869, 3867, 3850, 3814, 3934, 3916, 3816, 3992]
+
+=== comparisons (Holm over all lines) ===
+H1 links: doubting - linucb                           -30.3% [ -42.7%,  -17.5%]  p=0.0049  better       not worse
+H2 links: doubting - moving_average                   -81.3% [ -86.3%,  -76.5%]  p=0.0002  better       not worse
+H3 links a-d: doubting - no_drift                     -46.3% [-101.3%,    4.0%]  p=0.3708  inconclusive not worse
+H5 clicks: doubting - no_drift                        -20.7% [ -67.2%,   26.3%]  p=0.8471  inconclusive NOT SHOWN
+links: doubting - linucb_away                          48.6% [  29.7%,   69.0%]  p=0.0006  WORSE        NOT SHOWN
+links: doubting - window_linucb                         0.3% [ -21.8%,   21.4%]  p=0.9802  inconclusive NOT SHOWN
+links: doubting - change_detecting                    -91.8% [ -96.1%,  -87.8%]  p=0.0002  better       not worse
+clicks: doubting - linucb                             -33.1% [ -45.0%,  -22.0%]  p=0.0126  better       not worse
+clicks: doubting - linucb_away                        -18.8% [ -29.9%,   -5.3%]  p=0.1781  inconclusive not worse
+clicks: doubting - window_linucb                      -18.1% [ -36.2%,   -0.7%]  p=0.3708  inconclusive not worse
+clicks: doubting - change_detecting                   -25.8% [ -44.4%,   -5.0%]  p=0.2364  inconclusive not worse
+clicks: doubting - moving_average                     -26.8% [ -53.9%,   -2.9%]  p=0.3126  inconclusive not worse
+
+=== the same in percent of the best link's latency [95% CI] ===
+H4 zones e, f: doubting - no_drift      -0.01% [-0.72, +0.48]
+zones a-d: doubting - no_drift          -0.72% [-1.58, +0.06]
+all: doubting - linucb                  -0.32% [-0.45, -0.18]
+all: doubting - moving_average          -3.16% [-3.36, -2.98]
+all: doubting - change_detecting        -8.13% [-8.51, -7.78]
+

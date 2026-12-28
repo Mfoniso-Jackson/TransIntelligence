@@ -6,7 +6,8 @@ It answers the Phase 10 mission brief. No kernel code changes with it.
 > **Update.** The milestone in section 14 was narrowly missed in experiment
 > 34 and reached in experiment 35, a follow-up that this plan did not
 > foresee: [phase10-transfer.md](phase10-transfer.md). The experiments
-> numbered 35 to 40 below therefore become 36 to 41. Experiment 36, the
+> numbered 35 to 40 below therefore became 36 to 41, and since experiment 37 used
+> real data, those not yet run move up once more. Experiment 36, the
 > assembled agent, has run too, in two worlds simpler than environments A
 > to D, because the agent's state is still one number. The text below is
 > unchanged.

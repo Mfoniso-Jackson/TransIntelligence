@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-six experiments in
+A standalone summary of what the first thirty-seven experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-six `RESULTS.md` files and the
+who wants the result without reading thirty-seven `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1160,6 +1160,17 @@ or 27% less when that rival gets its best settings in hindsight. In plain
 stock-keeping the two are level.
 
 → [experiments/exp36_assembled_agent/RESULTS.md](../experiments/exp36_assembled_agent/RESULTS.md)
+
+## Experiment 37 — Does it hold on real data?
+
+The recommended manager met its targets on real AWS latencies: 30% less regret
+than the LinUCB named in the hypothesis. But another simulation-tuned LinUCB
+had a third less regret than the manager, reversing the order seen in
+simulation, and the differences are under 1% of latency. On real clicks it
+was significantly better than one of six rivals. **The simulated advantage is not confirmed on
+real data.**
+
+→ [experiments/exp37_real_data/RESULTS.md](../experiments/exp37_real_data/RESULTS.md)
 
 ## What isn't tested yet
 

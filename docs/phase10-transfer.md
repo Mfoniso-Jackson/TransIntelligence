@@ -1,11 +1,21 @@
 # Phase 10: transfer across domains
 
-**Status: milestone reached, in simulation.** The governors did not transfer
+**Status: milestone reached in simulation, not confirmed on real data.** The governors did not transfer
 (experiment 33). Their simpler successor, which expects gradual change,
 narrowly missed the milestone (experiment 34) and then reached it
 (experiment 35). It is the recommended model manager. Inside the full agent it
-also works where actions have lasting effects (experiment 36). Still
-untested: real data.
+also works where actions have lasting effects (experiment 36). On real
+network latencies a simpler method did better (experiment 37).
+
+## Experiment 37: real data
+
+The recommended manager met its targets on real AWS latencies: 30% less regret
+than the LinUCB named in the hypothesis. But another simulation-tuned LinUCB
+had a third less regret than the manager, reversing the order seen in
+simulation, and the differences are under 1% of latency. On real clicks it
+was significantly better than one of six rivals. **The simulated advantage is not confirmed on
+real data.**
+[Full account](../experiments/exp37_real_data/RESULTS.md).
 
 ## Experiment 36: the assembled agent, where actions have lasting effects
 

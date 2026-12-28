@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-six experiments below have now run. For a standalone summary of
+All thirty-seven experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-six separate `RESULTS.md` files — see
+incremental updates or thirty-seven separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1701,6 +1701,18 @@ integrated agent need all its parts, and does it beat a simple alternative?
 parts. Structure inference earns least, planning most. Full account:
 `experiments/exp36_assembled_agent/RESULTS.md`.
 
+## 7zh. Experiment 37 — Real data (Phase 10)
+
+**Question.** Does the recommended manager's advantage hold on real data?
+
+**Result.** The recommended manager met its targets on real AWS latencies: 30% less regret
+than the LinUCB named in the hypothesis. But another simulation-tuned LinUCB
+had a third less regret than the manager, reversing the order seen in
+simulation, and the differences are under 1% of latency. On real clicks it
+was significantly better than one of six rivals. **The simulated advantage is not confirmed on
+real data.** Full account:
+`experiments/exp37_real_data/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1936,7 +1948,7 @@ parts. Structure inference earns least, planning most. Full account:
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-36~~ — **done**, see §7r-7zg. Phases 7 and 8 built and
+22. ~~Experiments 21-37~~ — **done**, see §7r-7zh. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1974,7 +1986,7 @@ parts. Structure inference earns least, planning most. Full account:
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-six experiments are now done** (§5-7zg). If this program is
+- **All thirty-seven experiments are now done** (§5-7zh). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and
