@@ -1,11 +1,13 @@
 # Phase 9: a first, narrow self-model
 
-Status: **two tests run; not adopted.** The code is in
+Status: **adopted for use with `PerActionGovernor`, after three tests;
+not with `AdaptiveModelGovernor`.** The code is in
 `transintelligence/meta_intelligence/` (`self_model.py`,
 `self_record.py`), is optional, and is off unless you use it. Tests:
 `tests/test_self_model.py`, `tests/test_self_record.py`. Evidence:
-experiments [28](../experiments/exp28_self_model/RESULTS.md) and
-[29](../experiments/exp29_long_lived_self_model/RESULTS.md).
+experiments [28](../experiments/exp28_self_model/RESULTS.md),
+[29](../experiments/exp29_long_lived_self_model/RESULTS.md) and
+[32](../experiments/exp32_self_model_per_action/RESULTS.md).
 
 "Self-model" means a record the agent keeps about its own answers and
 uses in decisions. It implies nothing about awareness or consciousness.
@@ -42,6 +44,8 @@ with the governor and not with the plain learner.
 
 ## What was found
 
+With `AdaptiveModelGovernor` (experiments 28 and 29):
+
 1. The proposed first use, knowing one's own detection delay and
    false-alarm rate, could not have fixed the governor's failures by
    choosing thresholds.
@@ -57,17 +61,22 @@ By the rule fixed in advance, that is not enough to adopt it.
    while a learner told what had changed had 60 to 73% less regret. The
    limit is how fast the governor notices and absorbs change.
 
+With `PerActionGovernor`, which is quick enough (experiment 32):
+
+6. The same self-model cut regret over long lives by 20% (linear) and 15%
+   (nonlinear) against the governor alone, and beat a simple retry rule.
+   By the rule fixed in advance it is adopted.
+7. Learning from its own record beat fixed assumptions in the linear
+   environment (-9%) and lost to them in the nonlinear one (+5%).
+8. It costs regret where changes are mild or noise is high in short
+   linear runs.
+
 The parts are established theory: value of information (Howard 1966) and
 Bayesian updating. Applying them to the provenance of an agent's own
 answers is this project's synthesis, not a claim of novelty.
 
 ## What would justify going further
 
-First, a governor that detects and revises each action separately, since
-the present one misses or is late for many changes when they are frequent.
-If that closes most of the gap to a learner told what changed,
-experiment 29 should be repeated.
-
-That governor now exists and closes the gap
-([experiment 30](../experiments/exp30_per_action_governor/RESULTS.md)). The repeat has not
-been run.
+A different domain, where the same self-model has to earn its place
+again (Phase 10). Its reasoning and its decisions are still not
+represented, and nothing yet shows that representing them would help.

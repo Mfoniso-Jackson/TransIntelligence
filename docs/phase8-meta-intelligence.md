@@ -128,6 +128,10 @@ It has much less regret than `AdaptiveModelGovernor` in the worlds tested
 pricing, suspension or registry. `revisions` is its audit trail. It is not
 the default; pass it to `AdaptiveAgent` as the model manager.
 
+`PerActionConfig(learn_moves=True)` makes it judge each change afterwards
+and keep a record, `move_probability()`, of how often changes are constant
+moves (experiment 31).
+
 ## Investigation: `investigation.py`
 
 `choose_investigation` is the general rule: take the option with the best
@@ -154,5 +158,5 @@ a new model has learned the action.
 - Automatic response to violated assumptions. `check_assumptions` reports
   them. The governor acts on diagnoses, not on that report.
 - Value estimates for investigations other than probing.
-- Any model of the system's own reasoning. Phase 9's tests cover
+- Any model of the system's own reasoning. Phase 9's self-model covers
   only its answers ([phase9-self-model.md](phase9-self-model.md)).

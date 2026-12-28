@@ -21,12 +21,13 @@ ChangePattern = Callable[[int, int, random.Random], Sequence[str]]
 
 class LongLivedEnv(ScheduledRegimeEnv):
     def __init__(self, pattern: ChangePattern, n_trials: int, seed: int, gamma: float = 0.0,
-                 mean_interval: int = 200, noise_sigma: float = 0.3, tilts: bool = False) -> None:
+                 mean_interval: int = 200, noise_sigma: float = 0.3, tilts: float = 0.0) -> None:
         """Changes come at intervals uniform between half and one and a
         half times `mean_interval`. New effects are uniform on [-2.2, 2.2].
-        With `tilts`, a change leaves the effect alone and instead redraws
-        how the action responds to the state, a slope uniform on [0.4, 1.6],
-        so the errors it causes differ in sign from state to state."""
+        `tilts` is the probability that a change is instead a tilt, which
+        leaves the effect alone and redraws how the action responds to the
+        state: a slope uniform on [0.4, 1.6], so the errors it causes
+        differ in sign from state to state."""
         rng = random.Random(f"{seed}/changes")
         points, t = [], 0
         while (t := t + rng.randint(mean_interval // 2, mean_interval + mean_interval // 2)) < n_trials:
@@ -37,8 +38,9 @@ class LongLivedEnv(ScheduledRegimeEnv):
         for i in range(len(points)):
             actions = frozenset(pattern(i, len(points), rng))
             self.changed.append(actions)
-            redrawn, low, high = (self.slopes, 0.4, 1.6) if tilts else (self.effects, -2.2, 2.2)
-            kept = self.effects if tilts else self.slopes
+            tilt = rng.random() < tilts if 0 < tilts < 1 else bool(tilts)
+            redrawn, low, high = (self.slopes, 0.4, 1.6) if tilt else (self.effects, -2.2, 2.2)
+            kept = self.effects if tilt else self.slopes
             redrawn.append({a: rng.uniform(low, high) if a in actions else v for a, v in redrawn[-1].items()})
             kept.append(kept[-1])
         super().__init__(RegimeSchedule("long_lived", lambda t: 1.0, tuple(points)), n_trials, seed, gamma, noise_sigma)

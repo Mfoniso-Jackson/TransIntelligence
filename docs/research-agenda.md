@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty experiments below have now run. For a standalone summary of
+All thirty-two experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty separate `RESULTS.md` files — see
+incremental updates or thirty-two separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1641,6 +1641,26 @@ shrink toward zero as that noise shrinks toward zero?
   only, H4 in the linear only, H5 in two of three. Full numbers in
   [RESULTS.md](../experiments/exp30_per_action_governor/RESULTS.md).
 
+## 7zb. Experiment 31 — Learning how a world changes
+
+- **Hypotheses:** a governor that learns whether changes are constant
+  moves (H1) beats always assuming so where it is false, (H2) costs little
+  where it is true, (H3) and where changes are mixed, (H4) beats both fixed
+  rules on average, and (H5) costs little in short runs.
+- **Status: run.** H2 and H3 supported; H1 in the linear environment only;
+  H4 except against one rule in the nonlinear one; H5 in the nonlinear
+  only. Not made the default. Full numbers in
+  [RESULTS.md](../experiments/exp31_learning_how_worlds_change/RESULTS.md).
+
+## 7zc. Experiment 32 — Experiment 29 again, on the per-action governor (Phase 9)
+
+- **Hypotheses:** the learned self-model beats (H1) the governor alone,
+  (H2) a simple retry and (H3) fixed assumptions; (H4) self-knowledge is
+  now worth having; (H5) little cost in short runs.
+- **Status: run.** All supported except H3, which holds in the linear
+  environment only. Adopted. Full numbers in
+  [RESULTS.md](../experiments/exp32_self_model_per_action/RESULTS.md).
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1876,7 +1896,7 @@ shrink toward zero as that noise shrinks toward zero?
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-30~~ — **done**, see §7r-7za. Phases 7 and 8 built and
+22. ~~Experiments 21-32~~ — **done**, see §7r-7zc. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1914,7 +1934,7 @@ shrink toward zero as that noise shrinks toward zero?
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty experiments are now done** (§5-7za). If this program is
+- **All thirty-two experiments are now done** (§5-7zc). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

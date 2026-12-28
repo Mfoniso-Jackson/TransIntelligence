@@ -1,0 +1,279 @@
+=== long lives: regret [95% CI]; first half; retries; revisions ===
+linear     all       governor       6452 [6093, 6812]     3161     0   186
+linear     all       recheck        6400 [6102, 6717]     3199   201   193
+linear     all       fixed          5346 [5080, 5621]     2576  1038   197
+linear     all       learned        4981 [4762, 5200]     2411   835   196
+linear     all       true_errors    4846 [4611, 5092]     2380  1542   199
+linear     same_two  governor       1849 [1760, 1937]      899     0    57
+linear     same_two  recheck        2190 [2094, 2283]     1075    69    59
+linear     same_two  fixed          1917 [1845, 1990]      960   362    64
+linear     same_two  learned        1721 [1641, 1803]      860   300    64
+linear     same_two  true_errors    1571 [1502, 1644]      802   498    67
+linear     any_one   governor       1355 [1095, 1669]      562     0    34
+linear     any_one   recheck        1561 [1361, 1799]      755    48    34
+linear     any_one   fixed          1228 [1109, 1370]      559   305    35
+linear     any_one   learned        1097 [1011, 1183]      532   292    35
+linear     any_one   true_errors     804 [748, 860]        405   489    36
+linear     handover  governor       2468 [2226, 2739]      901     0    58
+linear     handover  recheck        2701 [2478, 2948]     1078    85    60
+linear     handover  fixed          2124 [2012, 2238]      958   409    65
+linear     handover  learned        1901 [1796, 2014]      860   347    66
+linear     handover  true_errors    1548 [1466, 1632]      797   504    68
+linear     mean      governor       3031 [2914, 3147]     1380     0    84
+linear     mean      recheck        3213 [3088, 3341]     1527   101    87
+linear     mean      fixed          2654 [2555, 2754]     1263   528    90
+linear     mean      learned        2425 [2336, 2515]     1166   443    90
+linear     mean      true_errors    2192 [2101, 2284]     1096   758    92
+nonlinear  all       governor       3040 [2897, 3186]     1499     0   176
+nonlinear  all       recheck        2616 [2501, 2746]     1331   187   191
+nonlinear  all       fixed          2111 [2025, 2213]     1046  1241   196
+nonlinear  all       learned        2362 [2264, 2459]     1156   853   192
+nonlinear  all       true_errors    2074 [2001, 2151]     1019  1621   198
+nonlinear  same_two  governor        790 [748, 827]        429     0    51
+nonlinear  same_two  recheck         963 [930, 999]        485    49    60
+nonlinear  same_two  fixed           843 [800, 884]        431   402    64
+nonlinear  same_two  learned         829 [790, 866]        429   301    61
+nonlinear  same_two  true_errors     780 [745, 814]        403   517    65
+nonlinear  any_one   governor        623 [540, 711]        297     0    34
+nonlinear  any_one   recheck         712 [639, 790]        357    48    35
+nonlinear  any_one   fixed           563 [507, 620]        285   364    35
+nonlinear  any_one   learned         548 [491, 606]        276   356    35
+nonlinear  any_one   true_errors     410 [379, 442]        218   467    36
+nonlinear  handover  governor        949 [892, 1015]       435     0    56
+nonlinear  handover  recheck         981 [947, 1017]       482    53    60
+nonlinear  handover  fixed           851 [817, 887]        428   441    64
+nonlinear  handover  learned         870 [817, 934]        429   360    64
+nonlinear  handover  true_errors     771 [738, 804]        403   559    66
+nonlinear  mean      governor       1350 [1301, 1399]      665     0    80
+nonlinear  mean      recheck        1318 [1269, 1370]      664    84    86
+nonlinear  mean      fixed          1092 [1050, 1135]      547   612    90
+nonlinear  mean      learned        1152 [1102, 1201]      572   468    88
+nonlinear  mean      true_errors    1009 [974, 1043]       511   791    91
+
+=== H1-H4: paired differences in regret (Holm over all lines) ===
+learned     - governor linear     mean         -606 [-675, -537]     -20.0%  p=0.0016
+learned     - governor linear     all         -1471 [-1725, -1235]   -22.8%  p=0.0016
+learned     - governor linear     same_two     -128 [-231, -25]       -6.9%  p=0.3900
+learned     - governor linear     any_one      -258 [-547, -30]      -19.0%  p=0.5382
+learned     - governor linear     handover     -567 [-784, -363]     -23.0%  p=0.0016
+learned     - governor nonlinear  mean         -198 [-229, -166]     -14.7%  p=0.0016
+learned     - governor nonlinear  all          -678 [-788, -562]     -22.3%  p=0.0016
+learned     - governor nonlinear  same_two       39 [-5, 87]           4.9%  p=0.7409
+learned     - governor nonlinear  any_one       -75 [-126, -33]      -12.0%  p=0.0136
+learned     - governor nonlinear  handover      -79 [-148, -8]        -8.3%  p=0.4274
+learned     - recheck  linear     mean         -788 [-884, -696]     -24.5%  p=0.0016
+learned     - recheck  linear     all         -1420 [-1712, -1165]   -22.2%  p=0.0016
+learned     - recheck  linear     same_two     -470 [-554, -383]     -21.4%  p=0.0016
+learned     - recheck  linear     any_one      -464 [-643, -311]     -29.7%  p=0.0016
+learned     - recheck  linear     handover     -800 [-984, -627]     -29.6%  p=0.0016
+learned     - recheck  nonlinear  mean         -166 [-191, -144]     -12.6%  p=0.0016
+learned     - recheck  nonlinear  all          -255 [-332, -184]      -9.7%  p=0.0016
+learned     - recheck  nonlinear  same_two     -134 [-166, -103]     -13.9%  p=0.0016
+learned     - recheck  nonlinear  any_one      -164 [-196, -135]     -23.1%  p=0.0016
+learned     - recheck  nonlinear  handover     -112 [-155, -62]      -11.4%  p=0.0035
+learned     - fixed    linear     mean         -229 [-282, -180]      -8.6%  p=0.0016
+learned     - fixed    linear     all          -365 [-484, -249]      -6.8%  p=0.0016
+learned     - fixed    linear     same_two     -197 [-252, -140]     -10.3%  p=0.0016
+learned     - fixed    linear     any_one      -131 [-214, -61]      -10.7%  p=0.0210
+learned     - fixed    linear     handover     -223 [-323, -134]     -10.5%  p=0.0016
+learned     - fixed    nonlinear  mean           60 [41, 80]           5.5%  p=0.0016
+learned     - fixed    nonlinear  all           250 [199, 304]        11.9%  p=0.0016
+learned     - fixed    nonlinear  same_two      -14 [-41, 14]         -1.7%  p=1.0000
+learned     - fixed    nonlinear  any_one       -16 [-33, 2]          -2.8%  p=0.7409
+learned     - fixed    nonlinear  handover       18 [-10, 60]          2.2%  p=1.0000
+fixed       - governor linear     mean         -377 [-463, -296]     -12.4%  p=0.0016
+fixed       - governor linear     all         -1107 [-1357, -868]    -17.2%  p=0.0016
+fixed       - governor linear     same_two       69 [-7, 142]          3.7%  p=0.7409
+fixed       - governor linear     any_one      -127 [-405, 88]        -9.4%  p=1.0000
+fixed       - governor linear     handover     -344 [-567, -147]     -13.9%  p=0.0479
+fixed       - governor nonlinear  mean         -258 [-293, -224]     -19.1%  p=0.0016
+fixed       - governor nonlinear  all          -929 [-1064, -791]    -30.5%  p=0.0016
+fixed       - governor nonlinear  same_two       53 [9, 101]           6.7%  p=0.4274
+fixed       - governor nonlinear  any_one       -59 [-115, -14]       -9.5%  p=0.3192
+fixed       - governor nonlinear  handover      -98 [-159, -45]      -10.3%  p=0.0016
+fixed       - recheck  linear     mean         -559 [-660, -471]     -17.4%  p=0.0016
+fixed       - recheck  linear     all         -1055 [-1358, -775]    -16.5%  p=0.0016
+fixed       - recheck  linear     same_two     -273 [-343, -206]     -12.5%  p=0.0016
+fixed       - recheck  linear     any_one      -333 [-473, -196]     -21.3%  p=0.0026
+fixed       - recheck  linear     handover     -577 [-741, -434]     -21.4%  p=0.0016
+fixed       - recheck  nonlinear  mean         -226 [-251, -206]     -17.1%  p=0.0016
+fixed       - recheck  nonlinear  all          -505 [-605, -409]     -19.3%  p=0.0016
+fixed       - recheck  nonlinear  same_two     -120 [-149, -92]      -12.5%  p=0.0016
+fixed       - recheck  nonlinear  any_one      -149 [-189, -115]     -20.9%  p=0.0016
+fixed       - recheck  nonlinear  handover     -130 [-157, -103]     -13.3%  p=0.0016
+true_errors - recheck  linear     mean        -1021 [-1130, -913]    -31.8%  p=0.0016
+true_errors - recheck  linear     all         -1554 [-1834, -1286]   -24.3%  p=0.0016
+true_errors - recheck  linear     same_two     -619 [-701, -541]     -28.3%  p=0.0016
+true_errors - recheck  linear     any_one      -758 [-983, -563]     -48.5%  p=0.0016
+true_errors - recheck  linear     handover    -1154 [-1378, -940]    -42.7%  p=0.0016
+true_errors - recheck  nonlinear  mean         -310 [-342, -281]     -23.5%  p=0.0016
+true_errors - recheck  nonlinear  all          -543 [-651, -451]     -20.7%  p=0.0016
+true_errors - recheck  nonlinear  same_two     -183 [-208, -157]     -19.0%  p=0.0016
+true_errors - recheck  nonlinear  any_one      -302 [-373, -240]     -42.4%  p=0.0016
+true_errors - recheck  nonlinear  handover     -211 [-243, -179]     -21.5%  p=0.0016
+true_errors - learned  linear     mean         -233 [-287, -172]      -9.6%  p=0.0016
+true_errors - learned  linear     all          -134 [-221, -43]       -2.7%  p=0.1347
+true_errors - learned  linear     same_two     -150 [-231, -67]       -8.7%  p=0.0304
+true_errors - learned  linear     any_one      -294 [-378, -210]     -26.8%  p=0.0016
+true_errors - learned  linear     handover     -354 [-476, -227]     -18.6%  p=0.0016
+true_errors - learned  nonlinear  mean         -143 [-165, -122]     -12.5%  p=0.0016
+true_errors - learned  nonlinear  all          -288 [-339, -239]     -12.2%  p=0.0016
+true_errors - learned  nonlinear  same_two      -49 [-66, -27]        -5.9%  p=0.0072
+true_errors - learned  nonlinear  any_one      -138 [-186, -96]      -25.2%  p=0.0016
+true_errors - learned  nonlinear  handover      -99 [-140, -66]      -11.4%  p=0.0016
+recheck     - governor linear     mean          182 [90, 275]          6.0%  p=0.0244
+recheck     - governor linear     all           -52 [-333, 248]       -0.8%  p=1.0000
+recheck     - governor linear     same_two      341 [268, 414]        18.5%  p=0.0016
+recheck     - governor linear     any_one       206 [-57, 378]        15.2%  p=0.7351
+recheck     - governor linear     handover      233 [80, 367]          9.5%  p=0.1091
+recheck     - governor nonlinear  mean          -32 [-61, -4]         -2.4%  p=0.4274
+recheck     - governor nonlinear  all          -424 [-517, -334]     -13.9%  p=0.0016
+recheck     - governor nonlinear  same_two      173 [132, 221]        21.9%  p=0.0016
+recheck     - governor nonlinear  any_one        89 [49, 123]         14.3%  p=0.0097
+recheck     - governor nonlinear  handover       33 [-27, 89]          3.4%  p=1.0000
+
+=== the earlier scenarios ===
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                           governor                   recheck                     fixed                   learned
+stationary                       0.7 [1, 1]                0.7 [1, 1]                0.7 [1, 1]                0.7 [1, 1]
+noise_burst                   46.4 [19, 79]             56.2 [31, 84]            72.1 [44, 106]            73.0 [44, 106]
+abrupt_mild                   25.7 [22, 29]             45.8 [40, 52]             46.2 [42, 51]             47.8 [43, 53]
+gradual_mild                  15.9 [12, 20]             22.7 [18, 28]             40.0 [32, 49]             36.6 [30, 45]
+abrupt_severe              218.6 [209, 230]          233.5 [216, 254]          249.3 [237, 263]          238.0 [225, 251]
+gradual_severe             320.7 [259, 387]          290.2 [252, 330]          220.5 [203, 238]          198.8 [180, 219]
+recurring                  733.0 [704, 762]          696.6 [669, 723]          739.2 [715, 765]          689.9 [669, 712]
+high_noise                 370.0 [346, 393]          377.3 [351, 405]          442.4 [410, 477]          448.1 [411, 490]
+sparse_feedback         1719.0 [1572, 1880]       1717.3 [1580, 1863]       1753.1 [1641, 1871]       1768.8 [1640, 1905]
+one_large                     68.4 [64, 73]             89.7 [84, 96]             78.4 [74, 83]             80.1 [76, 85]
+one_small                     14.1 [13, 15]             23.2 [18, 29]             16.7 [15, 19]             17.2 [15, 20]
+one_recurring              259.7 [236, 294]          303.9 [280, 334]          260.5 [246, 275]          258.6 [244, 273]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                           governor                   recheck                     fixed                   learned
+stationary                      6.1 [3, 12]               6.1 [3, 12]               6.1 [3, 12]               6.0 [3, 12]
+noise_burst                   34.1 [21, 50]             38.0 [24, 54]             30.2 [20, 41]             30.8 [20, 42]
+abrupt_mild                   22.4 [17, 29]             24.5 [18, 32]             22.5 [18, 28]             24.2 [19, 30]
+gradual_mild                  29.9 [25, 36]             30.3 [26, 36]             32.1 [27, 38]             34.6 [30, 41]
+abrupt_severe              134.8 [130, 140]          112.9 [106, 120]          117.4 [110, 126]          119.3 [113, 127]
+gradual_severe                79.7 [72, 89]             81.0 [74, 89]             88.5 [82, 97]             78.8 [72, 88]
+recurring                  399.7 [390, 409]          324.8 [315, 335]          336.8 [327, 346]          358.2 [350, 366]
+high_noise                 338.7 [317, 362]          317.2 [297, 340]          336.8 [315, 361]          337.2 [318, 359]
+sparse_feedback            820.2 [761, 885]          746.7 [693, 807]          736.0 [692, 785]          776.4 [727, 832]
+one_large                     51.0 [47, 57]             52.0 [48, 58]             51.4 [47, 57]             51.5 [48, 57]
+one_small                     15.6 [12, 21]             23.0 [18, 30]             16.7 [13, 22]             17.2 [14, 23]
+one_recurring              140.0 [131, 148]          143.5 [134, 152]          147.1 [140, 154]          147.9 [144, 153]
+
+=== H5: mean regret over the scenarios, against the governor alone ===
+linear     recheck  321 vs 316: 1.7%, [-1.2%, 4.6%]   within
+linear     fixed    327 vs 316: 3.3%, [-0.4%, 6.7%]   within
+linear     learned  321 vs 316: 1.7%, [-1.8%, 5.0%]   within
+nonlinear  recheck  158 vs 173: -8.3%, [-9.9%, -6.8%]   within
+nonlinear  fixed    160 vs 173: -7.3%, [-9.4%, -5.2%]   within
+nonlinear  learned  165 vs 173: -4.4%, [-6.8%, -1.9%]   within
+
+=== learned minus each other condition, regret (negative favours learned) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+governor                linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+governor                linear      noise_burst             26.6  [-7.5, 61.2]          1.0000  inconclusive
+governor                linear      abrupt_mild             22.2  [16.8, 27.6]          0.0010  WORSE
+governor                linear      gradual_mild            20.7  [14.5, 28.1]          0.0010  WORSE
+governor                linear      abrupt_severe           19.3  [5.1, 33.8]           0.4582  inconclusive
+governor                linear      gradual_severe        -122.0  [-193.7, -52.9]       0.0766  inconclusive
+governor                linear      recurring              -43.1  [-74.5, -15.2]        0.1978  inconclusive
+governor                linear      high_noise              78.1  [46.7, 111.9]         0.0030  WORSE
+governor                linear      sparse_feedback         49.8  [-32.3, 131.1]        1.0000  inconclusive
+governor                linear      one_large               11.7  [9.3, 14.4]           0.0010  WORSE
+governor                linear      one_small                3.1  [1.1, 5.9]            0.0023  WORSE
+governor                linear      one_recurring           -1.1  [-33.0, 20.4]         1.0000  inconclusive
+governor                nonlinear   stationary              -0.1  [-0.3, 0.0]           1.0000  inconclusive
+governor                nonlinear   noise_burst             -3.3  [-15.0, 6.6]          1.0000  inconclusive
+governor                nonlinear   abrupt_mild              1.9  [-3.8, 6.9]           1.0000  inconclusive
+governor                nonlinear   gradual_mild             4.6  [1.3, 8.3]            0.4404  inconclusive
+governor                nonlinear   abrupt_severe          -15.6  [-20.1, -11.4]        0.0010  better
+governor                nonlinear   gradual_severe          -1.0  [-7.6, 5.0]           1.0000  inconclusive
+governor                nonlinear   recurring              -41.5  [-50.5, -32.4]        0.0010  better
+governor                nonlinear   high_noise              -1.5  [-27.3, 21.3]         1.0000  inconclusive
+governor                nonlinear   sparse_feedback        -43.8  [-89.3, -0.8]         1.0000  inconclusive
+governor                nonlinear   one_large                0.4  [-0.0, 0.9]           1.0000  inconclusive
+governor                nonlinear   one_small                1.6  [1.0, 2.1]            0.0010  WORSE
+governor                nonlinear   one_recurring            7.9  [1.1, 16.2]           1.0000  inconclusive
+recheck                 linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+recheck                 linear      noise_burst             16.9  [-8.3, 41.4]          1.0000  inconclusive
+recheck                 linear      abrupt_mild              2.0  [-2.6, 6.8]           1.0000  inconclusive
+recheck                 linear      gradual_mild            13.9  [6.8, 21.8]           0.0537  inconclusive
+recheck                 linear      abrupt_severe            4.4  [-14.8, 21.1]         1.0000  inconclusive
+recheck                 linear      gradual_severe         -91.4  [-136.7, -49.7]       0.0119  better
+recheck                 linear      recurring               -6.7  [-30.1, 17.5]         1.0000  inconclusive
+recheck                 linear      high_noise              70.9  [42.4, 102.2]         0.0058  WORSE
+recheck                 linear      sparse_feedback         51.5  [-28.1, 136.2]        1.0000  inconclusive
+recheck                 linear      one_large               -9.6  [-13.9, -5.8]         0.0030  better
+recheck                 linear      one_small               -6.0  [-11.0, -1.0]         0.8445  inconclusive
+recheck                 linear      one_recurring          -45.2  [-74.2, -24.7]        0.0010  better
+recheck                 nonlinear   stationary              -0.1  [-0.3, 0.0]           1.0000  inconclusive
+recheck                 nonlinear   noise_burst             -7.2  [-18.0, 2.0]          1.0000  inconclusive
+recheck                 nonlinear   abrupt_mild             -0.3  [-6.3, 5.5]           1.0000  inconclusive
+recheck                 nonlinear   gradual_mild             4.2  [0.9, 7.7]            0.6053  inconclusive
+recheck                 nonlinear   abrupt_severe            6.4  [1.6, 11.0]           0.3838  inconclusive
+recheck                 nonlinear   gradual_severe          -2.2  [-9.8, 4.9]           1.0000  inconclusive
+recheck                 nonlinear   recurring               33.4  [23.7, 43.2]          0.0010  WORSE
+recheck                 nonlinear   high_noise              20.0  [-4.2, 42.4]          1.0000  inconclusive
+recheck                 nonlinear   sparse_feedback         29.7  [-16.8, 73.9]         1.0000  inconclusive
+recheck                 nonlinear   one_large               -0.5  [-1.3, 0.1]           1.0000  inconclusive
+recheck                 nonlinear   one_small               -5.8  [-8.3, -3.4]          0.0016  better
+recheck                 nonlinear   one_recurring            4.4  [-3.0, 13.3]          1.0000  inconclusive
+
+=== fixed minus each other condition, regret (negative favours fixed) ===
+against                 environment scenario          difference  95% CI                Holm p  verdict
+governor                linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+governor                linear      noise_burst             25.7  [-7.3, 58.8]          1.0000  inconclusive
+governor                linear      abrupt_mild             20.6  [15.9, 25.5]          0.0010  WORSE
+governor                linear      gradual_mild            24.0  [17.6, 32.0]          0.0010  WORSE
+governor                linear      abrupt_severe           30.7  [16.9, 44.5]          0.0037  WORSE
+governor                linear      gradual_severe        -100.3  [-171.1, -33.0]       0.2565  inconclusive
+governor                linear      recurring                6.2  [-27.8, 39.5]         1.0000  inconclusive
+governor                linear      high_noise              72.4  [41.9, 103.3]         0.0068  WORSE
+governor                linear      sparse_feedback         34.1  [-56.3, 120.3]        1.0000  inconclusive
+governor                linear      one_large               10.0  [7.8, 12.4]           0.0010  WORSE
+governor                linear      one_small                2.6  [1.0, 4.5]            0.0010  WORSE
+governor                linear      one_recurring            0.8  [-33.8, 23.2]         1.0000  inconclusive
+governor                nonlinear   stationary               0.0  [-0.1, 0.1]           1.0000  inconclusive
+governor                nonlinear   noise_burst             -4.0  [-15.4, 4.0]          1.0000  inconclusive
+governor                nonlinear   abrupt_mild              0.1  [-5.6, 5.2]           1.0000  inconclusive
+governor                nonlinear   gradual_mild             2.1  [-0.7, 5.0]           1.0000  inconclusive
+governor                nonlinear   abrupt_severe          -17.5  [-22.3, -12.8]        0.0010  better
+governor                nonlinear   gradual_severe           8.7  [3.7, 14.0]           0.0647  inconclusive
+governor                nonlinear   recurring              -62.9  [-74.0, -52.5]        0.0010  better
+governor                nonlinear   high_noise              -1.8  [-28.4, 24.8]         1.0000  inconclusive
+governor                nonlinear   sparse_feedback        -84.2  [-121.1, -47.1]       0.0037  better
+governor                nonlinear   one_large                0.3  [0.1, 0.6]            0.1091  inconclusive
+governor                nonlinear   one_small                1.1  [0.7, 1.6]            0.0010  WORSE
+governor                nonlinear   one_recurring            7.1  [2.1, 13.0]           0.3942  inconclusive
+recheck                 linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
+recheck                 linear      noise_burst             16.0  [-6.4, 38.2]          1.0000  inconclusive
+recheck                 linear      abrupt_mild              0.4  [-3.5, 4.3]           1.0000  inconclusive
+recheck                 linear      gradual_mild            17.3  [10.1, 25.1]          0.0015  WORSE
+recheck                 linear      abrupt_severe           15.8  [-3.4, 32.1]          1.0000  inconclusive
+recheck                 linear      gradual_severe         -69.7  [-111.5, -31.9]       0.0647  inconclusive
+recheck                 linear      recurring               42.6  [15.0, 71.1]          0.1644  inconclusive
+recheck                 linear      high_noise              65.1  [37.3, 92.7]          0.0056  WORSE
+recheck                 linear      sparse_feedback         35.8  [-32.6, 100.3]        1.0000  inconclusive
+recheck                 linear      one_large              -11.3  [-15.3, -7.7]         0.0010  better
+recheck                 linear      one_small               -6.5  [-11.3, -2.1]         0.2303  inconclusive
+recheck                 linear      one_recurring          -43.4  [-74.2, -22.3]        0.0010  better
+recheck                 nonlinear   stationary               0.0  [-0.1, 0.1]           1.0000  inconclusive
+recheck                 nonlinear   noise_burst             -7.8  [-18.6, 0.2]          1.0000  inconclusive
+recheck                 nonlinear   abrupt_mild             -2.1  [-8.2, 4.1]           1.0000  inconclusive
+recheck                 nonlinear   gradual_mild             1.7  [-1.3, 4.7]           1.0000  inconclusive
+recheck                 nonlinear   abrupt_severe            4.5  [-0.8, 10.1]          1.0000  inconclusive
+recheck                 nonlinear   gradual_severe           7.5  [1.3, 13.2]           0.5690  inconclusive
+recheck                 nonlinear   recurring               12.0  [3.3, 21.3]           0.3957  inconclusive
+recheck                 nonlinear   high_noise              19.6  [-4.1, 43.2]          1.0000  inconclusive
+recheck                 nonlinear   sparse_feedback        -10.7  [-44.5, 20.3]         1.0000  inconclusive
+recheck                 nonlinear   one_large               -0.6  [-1.3, -0.1]          1.0000  inconclusive
+recheck                 nonlinear   one_small               -6.3  [-8.8, -3.9]          0.0010  better
+recheck                 nonlinear   one_recurring            3.6  [-1.8, 10.0]          1.0000  inconclusive
+
+real	30m21.667s
+user	120m50.734s
+sys	0m0.567s
