@@ -18,7 +18,7 @@ def feed(models, n, effect, seed=0, start=0, actions=("a", "b"), noise=0.3):
 
 
 def test_without_drift_it_agrees_with_least_squares():
-    models, data, rng = DriftingModelManager(config=DriftConfig(rates=(0.0,))), [], random.Random(1)
+    models, data, rng = DriftingModelManager(config=DriftConfig(rates=(0.0,), least_doubt=0.0)), [], random.Random(1)
     for t in range(200):
         x = rng.uniform(-3, 3)
         data.append(Transition(x, "a", 0.5 * x + 1 + rng.gauss(0, 0.3), t))
@@ -124,7 +124,7 @@ def test_it_works_with_the_curved_form():
 
 def test_it_probes_an_action_that_may_have_improved_but_not_in_a_still_world():
     def probes(rate):
-        models = DriftingModelManager(config=DriftConfig(rates=(rate,)))
+        models = DriftingModelManager(config=DriftConfig(rates=(rate,), least_doubt=0.0))
         investigator = SelfModelInvestigator(ShortLivedAnswers(20), lambda y: y, 10_000)
         feed(models, 60, lambda a, t: 1.0 if a == "a" else 0.6)
         rng, count = random.Random(4), 0
@@ -144,7 +144,7 @@ def test_bad_rates_are_refused(bad):
 
 
 def test_least_doubt_reaches_only_unchecked_answers_and_only_their_uncertainty():
-    plain, doubting = DriftingModelManager(), DriftingModelManager(config=DriftConfig(least_doubt=1e-2))
+    plain, doubting = DriftingModelManager(config=DriftConfig(least_doubt=0.0)), DriftingModelManager(config=DriftConfig(least_doubt=1e-2))
     for models in (plain, doubting):
         feed(models, 400, lambda a, t: 1.0)
         feed(models, 400, lambda a, t: 1.0, start=400, actions=("a",))

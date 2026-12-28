@@ -176,6 +176,13 @@ and was never significantly better away, so following that line would mean
 choosing a method the evidence does not favour. It was not followed. The
 adoption rule was: `DriftingModelManager` is available, and not the default.
 
+## Added after experiment 35
+
+The text above is unchanged. [Experiment 35](../exp35_doubting_unchecked_answers/RESULTS.md)
+found that the quick reaction was not the cause of the bad runs: the method
+had stopped checking options it believed were steady. With that fixed, and
+three times the seeds, the milestone was reached.
+
 ## Future experiments
 
 1. Per-action reaction that must first beat the shared rate by some margin,

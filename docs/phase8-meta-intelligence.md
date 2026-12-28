@@ -122,7 +122,10 @@ from data before the change.
 ## Per-action governor: `per_action.py`
 
 `DriftingModelManager` ([phase10-transfer.md](phase10-transfer.md)) is a
-simpler alternative to both governors that expects gradual change.
+simpler alternative to both governors that expects gradual change. It is the
+recommended manager since experiment 35, used with `ShortLivedAnswers` and
+`SelfModelInvestigator`. The governors remain available, and are needed where
+revisions must be recorded, priced or rolled back.
 
 `PerActionGovernor` is another `ModelManager`. Each action has its own
 model, evidence and revisions, so several changes can be handled at once.

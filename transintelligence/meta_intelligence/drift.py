@@ -48,7 +48,7 @@ class DriftConfig:
     own_memory: float = 0.7        # per outcome of the action; 0 judges by the shared scores alone
     state_variance: float = 8.35   # typical, so that slopes wander in proportion
     prior_variance: float = 90.0   # of an effect, before any data
-    least_doubt: float = 0.0       # rate at which answers are at least assumed to go stale while unchecked
+    least_doubt: float = 3e-3      # rate at which answers are at least assumed to go stale while unchecked
     late_limit: int = 100          # outcomes per action that a late one may arrive behind; later still, it is ignored
     worst_surprise: float = 25.0   # squared error, in predicted variances, beyond which more does not count
 

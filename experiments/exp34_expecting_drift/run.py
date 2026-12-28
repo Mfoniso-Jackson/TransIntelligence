@@ -98,7 +98,7 @@ class _Short(DriftingModelManager):
     rows_fitted = 0
 
     def __init__(self, form) -> None:
-        super().__init__(form, DriftConfig(own_memory=OWN_MEMORY))
+        super().__init__(form, DriftConfig(own_memory=OWN_MEMORY, least_doubt=0.0))
         self.investigator = SelfModelInvestigator(ShortLivedAnswers(USEFUL_FOR), utility, SHORT_TRIALS)
 
 
