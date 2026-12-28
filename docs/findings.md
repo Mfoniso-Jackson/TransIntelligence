@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-three experiments in
+A standalone summary of what the first thirty-four experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-three `RESULTS.md` files and the
+who wants the result without reading thirty-four `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1128,6 +1128,17 @@ discounted LinUCB, a standard method, which they beat at home. Exploratory
 checks point to steady change, which the governors are not built for.
 
 → [experiments/exp33_transfer/RESULTS.md](../experiments/exp33_transfer/RESULTS.md)
+
+## Experiment 34 — Does expecting gradual change make adaptation transfer?
+
+**Largely, but it narrowly missed its milestone.** A simpler manager, which
+learns how fast the world drifts instead of detecting changes, had 35% less
+regret than the present system in unseen domains and 6 to 16% less at home.
+It was significantly better than discounted LinUCB in two kinds of domain
+out of six and worse in none, but in two it could not be shown to be within
+10%. By the rule fixed in advance it is an option, not the default.
+
+→ [experiments/exp34_expecting_drift/RESULTS.md](../experiments/exp34_expecting_drift/RESULTS.md)
 
 ## What isn't tested yet
 

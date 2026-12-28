@@ -1,0 +1,185 @@
+=== generated domains: regret [95% CI]; retries; revisions; the rate believed at the end (median) ===
+cycles            never_adapts      2062 [1746, 2379]         0    0
+cycles            reset             1700 [1477, 1955]         0   10
+cycles            per_action        1378 [1138, 1626]         0   28
+cycles            self_model        1141 [931, 1387]        227   33
+cycles            linucb             810 [652, 988]           0    0
+cycles            linucb_away        950 [773, 1155]          0    0
+cycles            window_linucb      976 [839, 1121]          0    0
+cycles            drift_probe        726 [581, 910]         215    0   0.0010
+cycles            drift             1322 [1086, 1564]         0    0   0.0010
+cycles            shared_only        761 [600, 947]         223    0   0.0010
+cycles            one_rate           711 [583, 860]         336    0
+cycles            no_drift          1912 [1632, 2195]        30    0
+cycles            random            7685 [7116, 8299]         0    0
+swaps             never_adapts      4623 [3972, 5318]         0    0
+swaps             reset             1633 [1422, 1874]         0    7
+swaps             per_action        2477 [2034, 2940]         0   17
+swaps             self_model        1432 [1222, 1644]       186   20
+swaps             linucb             808 [722, 905]           0    0
+swaps             linucb_away       1101 [967, 1244]          0    0
+swaps             window_linucb     1199 [1069, 1336]         0    0
+swaps             drift_probe        967 [825, 1118]        218    0   0.0010
+swaps             drift             1861 [1593, 2154]         0    0   0.0010
+swaps             shared_only        784 [658, 928]         254    0   0.0010
+swaps             one_rate           833 [719, 962]         400    0
+swaps             no_drift          4141 [3591, 4726]       113    0
+swaps             random            6952 [6286, 7626]         0    0
+shocks            never_adapts       768 [521, 1053]          0    0
+shocks            reset             1419 [1231, 1614]         0   13
+shocks            per_action         748 [574, 929]           0   48
+shocks            self_model         654 [494, 853]         234   53
+shocks            linucb             885 [742, 1050]          0    0
+shocks            linucb_away       1212 [999, 1432]          0    0
+shocks            window_linucb     1044 [942, 1151]          0    0
+shocks            drift_probe        469 [383, 567]         363    0   0.0100
+shocks            drift              638 [486, 804]           0    0   0.0100
+shocks            shared_only        510 [415, 623]         443    0   0.0100
+shocks            one_rate           534 [425, 659]         278    0
+shocks            no_drift           696 [488, 944]          74    0
+shocks            random            7321 [6650, 8021]         0    0
+bursts            never_adapts      2127 [1619, 2652]         0    0
+bursts            reset             1465 [1233, 1711]         0    7
+bursts            per_action        1237 [939, 1592]          0   20
+bursts            self_model        1010 [749, 1283]        145   21
+bursts            linucb             829 [680, 978]           0    0
+bursts            linucb_away        929 [735, 1152]          0    0
+bursts            window_linucb     1038 [878, 1205]          0    0
+bursts            drift_probe        606 [474, 746]         167    0   0.0010
+bursts            drift             1153 [863, 1484]          0    0   0.0010
+bursts            shared_only        615 [460, 788]         193    0   0.0010
+bursts            one_rate           745 [598, 904]         293    0
+bursts            no_drift          1831 [1402, 2275]        33    0
+bursts            random            9416 [8492, 10380]        0    0
+mixed             never_adapts       785 [637, 955]           0    0
+mixed             reset              409 [329, 494]           0    3
+mixed             per_action         488 [387, 591]           0   55
+mixed             self_model         397 [320, 486]         233   38
+mixed             linucb             259 [230, 291]           0    0
+mixed             linucb_away        227 [198, 261]           0    0
+mixed             window_linucb      337 [309, 369]           0    0
+mixed             drift_probe        281 [206, 378]         191    0   0.0001
+mixed             drift              422 [326, 537]           0    0   0.0001
+mixed             shared_only        265 [215, 323]         204    0   0.0001
+mixed             one_rate           273 [236, 315]         532    0
+mixed             no_drift           632 [527, 744]          63    0
+mixed             random            1905 [1800, 2001]         0    0
+state_irrelevant  never_adapts      1652 [1305, 2049]         0    0
+state_irrelevant  reset             1393 [1254, 1536]         0   11
+state_irrelevant  per_action        1031 [800, 1261]          0   20
+state_irrelevant  self_model         803 [644, 978]         138   22
+state_irrelevant  linucb             607 [537, 685]           0    0
+state_irrelevant  linucb_away        595 [518, 672]           0    0
+state_irrelevant  window_linucb      904 [823, 983]           0    0
+state_irrelevant  drift_probe        487 [391, 598]         176    0   0.0010
+state_irrelevant  drift              839 [645, 1032]          0    0   0.0010
+state_irrelevant  shared_only        447 [365, 547]         203    0   0.0010
+state_irrelevant  one_rate           398 [344, 454]         322    0
+state_irrelevant  no_drift          1559 [1262, 1892]        35    0
+state_irrelevant  random            7860 [7003, 8767]         0    0
+still             never_adapts       296 [142, 482]           0    0
+still             reset              517 [277, 829]           0    2
+still             per_action         440 [196, 747]           0    5
+still             self_model         370 [194, 565]          24    5
+still             linucb             541 [404, 687]           0    0
+still             linucb_away        428 [284, 594]           0    0
+still             window_linucb      750 [602, 913]           0    0
+still             drift_probe        347 [189, 520]          63    0   0.0000
+still             drift              555 [360, 771]           0    0   0.0000
+still             shared_only        344 [182, 539]          76    0   0.0000
+still             one_rate           584 [436, 753]         383    0
+still             no_drift           318 [161, 499]          14    0
+still             random            7194 [6416, 8079]         0    0
+
+=== mean over the six kinds that change, as a share of random play's regret ===
+never_adapts     33.5% [30.9%, 36.3%]
+reset            20.5% [19.2%, 21.9%]
+per_action       21.3% [19.4%, 23.4%]
+self_model       15.9% [14.3%, 17.6%]
+linucb           11.5% [10.7%, 12.3%]
+linucb_away      13.4% [12.4%, 14.5%]
+window_linucb    14.7% [14.0%, 15.5%]
+drift_probe      10.4% [9.3%, 11.7%]
+drift            17.5% [15.9%, 19.4%]
+shared_only      10.0% [8.9%, 11.2%]
+one_rate         10.2% [9.3%, 11.3%]
+no_drift         29.6% [27.5%, 32.0%]
+random          100.0% [100.0%, 100.0%]
+
+=== H1-H3, H5, H6 and secondary comparisons (Holm over all lines) ===
+H1 drift_probe - linucb, cycles                       -10.4% [ -24.2%,    3.0%]  p=0.7322  inconclusive not worse
+H1 drift_probe - linucb, swaps                         19.7% [   4.0%,   35.4%]  p=0.2119  inconclusive NOT SHOWN
+H1 drift_probe - linucb, shocks                       -47.0% [ -60.3%,  -35.4%]  p=0.0005  better       not worse
+H1 drift_probe - linucb, bursts                       -26.9% [ -34.3%,  -19.2%]  p=0.0005  better       not worse
+H1 drift_probe - linucb, mixed                          8.5% [ -18.5%,   45.0%]  p=1.0000  inconclusive NOT SHOWN
+H1 drift_probe - linucb, state_irrelevant             -19.8% [ -35.8%,   -1.8%]  p=0.2320  inconclusive not worse
+drift_probe - linucb, mean of six                      -9.6% [ -16.8%,   -1.2%]  p=0.2119  inconclusive not worse
+drift_probe - linucb_away, mean of six                -22.6% [ -30.5%,  -14.5%]  p=0.0005  better       not worse
+drift_probe - window_linucb, mean of six              -29.5% [ -35.7%,  -22.1%]  p=0.0005  better       not worse
+H3 drift_probe - self_model, mean of six              -34.7% [ -45.1%,  -25.6%]  p=0.0005  better       not worse
+H5 drift_probe - one_rate, mean of six                  1.5% [  -6.7%,   11.1%]  p=1.0000  inconclusive NOT SHOWN
+drift_probe - shared_only, mean of six                  4.1% [  -2.1%,   10.8%]  p=0.8527  inconclusive NOT SHOWN
+drift_probe - drift, mean of six                      -40.8% [ -48.5%,  -33.6%]  p=0.0005  better       not worse
+drift_probe - no_drift, mean of six                   -65.0% [ -71.7%,  -58.2%]  p=0.0005  better       not worse
+drift_probe - reset, mean of six                      -49.5% [ -55.9%,  -42.9%]  p=0.0005  better       not worse
+H6 drift_probe - no_drift, still                        9.2% [   0.4%,   16.3%]  p=0.2320  inconclusive NOT SHOWN
+drift_probe - linucb, still                           -35.8% [ -44.5%,  -26.8%]  p=0.0005  better       not worse
+drift_probe - linucb_away, cycles                     -23.6% [ -35.2%,  -12.5%]  p=0.0007  better       not worse
+drift_probe - linucb_away, swaps                      -12.2% [ -27.7%,    2.8%]  p=0.7322  inconclusive not worse
+drift_probe - linucb_away, shocks                     -61.3% [ -79.8%,  -44.0%]  p=0.0005  better       not worse
+drift_probe - linucb_away, bursts                     -34.7% [ -53.3%,  -21.3%]  p=0.0005  better       not worse
+drift_probe - linucb_away, mixed                       23.5% [  -5.6%,   61.5%]  p=0.8527  inconclusive NOT SHOWN
+drift_probe - linucb_away, state_irrelevant           -18.2% [ -33.0%,    0.1%]  p=0.2510  inconclusive not worse
+self_model - linucb, mean of six                       38.3% [  26.6%,   51.7%]  p=0.0005  WORSE        NOT SHOWN
+
+=== at home, long lives: regret ===
+linear     all           self_model  4997        linucb  7581   drift_probe  4882         drift  4889
+linear     same_two      self_model  1760        linucb  3033   drift_probe  1509         drift  1376
+linear     any_one       self_model  1158        linucb  2076   drift_probe   997         drift   903
+linear     handover      self_model  2120        linucb  3854   drift_probe  2063         drift  2109
+linear     mean          self_model  2509        linucb  4136   drift_probe  2363         drift  2319
+nonlinear  all           self_model  2353        linucb  7726   drift_probe  1908         drift  1856
+nonlinear  same_two      self_model   821        linucb  5629   drift_probe   688         drift   641
+nonlinear  any_one       self_model   511        linucb  5396   drift_probe   525         drift   543
+nonlinear  handover      self_model   874        linucb  5365   drift_probe   772         drift   730
+nonlinear  mean          self_model  1140        linucb  6029   drift_probe   973         drift   943
+
+=== at home, the 12 earlier scenarios ===
+
+=== linear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         self_model               drift_probe
+stationary                       3.7 [1, 8]                2.3 [2, 3]
+noise_burst                  88.9 [57, 126]             70.3 [59, 82]
+abrupt_mild                   42.9 [38, 49]             58.4 [52, 64]
+gradual_mild                  39.5 [32, 48]             25.5 [22, 30]
+abrupt_severe              244.1 [229, 258]          246.6 [223, 270]
+gradual_severe             199.6 [177, 224]          163.4 [137, 191]
+recurring                  678.8 [661, 697]          808.0 [752, 865]
+high_noise                 405.9 [376, 443]          484.0 [430, 541]
+sparse_feedback         1770.2 [1653, 1892]       1301.5 [1159, 1451]
+one_large                     80.8 [74, 88]             69.1 [63, 76]
+one_small                     22.8 [17, 30]             32.1 [29, 35]
+one_recurring              271.4 [252, 295]          230.5 [213, 251]
+
+=== nonlinear: cumulative regret, mean [95% CI] over seeds ===
+scenario                         self_model               drift_probe
+stationary                     12.7 [7, 19]                7.4 [6, 9]
+noise_burst                   37.8 [28, 48]             62.1 [52, 73]
+abrupt_mild                   26.6 [21, 33]             58.1 [55, 61]
+gradual_mild                  34.7 [30, 40]             35.7 [34, 38]
+abrupt_severe              125.0 [120, 130]          106.5 [102, 111]
+gradual_severe               90.4 [82, 101]             64.5 [59, 70]
+recurring                  354.1 [346, 362]          267.2 [259, 275]
+high_noise                 348.7 [321, 379]          319.8 [307, 332]
+sparse_feedback            751.1 [711, 792]          608.8 [569, 651]
+one_large                     53.5 [49, 58]             41.9 [39, 45]
+one_small                     21.1 [18, 25]             22.6 [20, 25]
+one_recurring              148.0 [138, 155]            98.0 [92, 104]
+
+=== H4 (Holm over all lines) ===
+H4 drift_probe - self_model, long lives, linear        -5.8% [  -9.2%,   -2.3%]  p=0.0068  better       not worse
+H4 drift_probe - self_model, long lives, nonlinear    -14.6% [ -16.8%,  -12.1%]  p=0.0002  better       not worse
+H4 drift_probe - self_model, earlier scenarios, linear   -9.3% [ -14.0%,   -4.5%]  p=0.0012  better       not worse
+H4 drift_probe - self_model, earlier scenarios, nonlinear  -15.5% [ -19.3%,  -11.8%]  p=0.0001  better       not worse
+drift_probe - linucb, long lives, linear              -42.9% [ -45.3%,  -40.3%]  p=0.0002  better       not worse
+drift_probe - linucb, long lives, nonlinear           -83.9% [ -87.1%,  -81.0%]  p=0.0002  better       not worse

@@ -3,6 +3,11 @@
 Written 28 December 2026, against `main` at `a9c8fd4` plus experiment 33.
 It answers the Phase 10 mission brief. No kernel code changes with it.
 
+> **Update.** Experiment 34 has since run. The milestone in section 14 was
+> narrowly missed, though the new manager beat the present system at home
+> and away: [phase10-transfer.md](phase10-transfer.md). The text below is
+> unchanged.
+
 How to read the labels on recommendations:
 **[E]** evidence from this repository's experiments,
 **[A]** a reasoned architectural proposal,

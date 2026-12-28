@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-three experiments below have now run. For a standalone summary of
+All thirty-four experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-three separate `RESULTS.md` files — see
+incremental updates or thirty-four separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1672,6 +1672,16 @@ combination in all three (+28%, +58%, +113%) although it loses at home.
 Full account: `experiments/exp33_transfer/RESULTS.md`. The programme that
 follows from it (experiments 34 to 40) is in `docs/phase10-blueprint.md`.
 
+## 7ze. Experiment 34 — Expecting gradual change (Phase 10)
+
+**Question.** Does a manager that expects drift match discounted LinUCB in
+unseen domains without losing ground at home?
+
+**Result.** Better than the present system at home and away. Against LinUCB,
+better in two kinds of changing domain, worse in none, and not shown to be
+within 10% in two, so the milestone was missed. Full account:
+`experiments/exp34_expecting_drift/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1907,7 +1917,7 @@ follows from it (experiments 34 to 40) is in `docs/phase10-blueprint.md`.
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-33~~ — **done**, see §7r-7zd. Phases 7 and 8 built and
+22. ~~Experiments 21-34~~ — **done**, see §7r-7ze. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1945,7 +1955,7 @@ follows from it (experiments 34 to 40) is in `docs/phase10-blueprint.md`.
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-three experiments are now done** (§5-7zd). If this program is
+- **All thirty-four experiments are now done** (§5-7ze). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

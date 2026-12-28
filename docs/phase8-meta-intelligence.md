@@ -121,6 +121,9 @@ from data before the change.
 
 ## Per-action governor: `per_action.py`
 
+`DriftingModelManager` ([phase10-transfer.md](phase10-transfer.md)) is a
+simpler alternative to both governors that expects gradual change.
+
 `PerActionGovernor` is another `ModelManager`. Each action has its own
 model, evidence and revisions, so several changes can be handled at once.
 It has much less regret than `AdaptiveModelGovernor` in the worlds tested
