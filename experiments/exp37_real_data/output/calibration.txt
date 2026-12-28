@@ -1,0 +1,11 @@
+                              state_irrelevant             mixed            bursts             still   score
+moving average 0.01, 0.03                 1254               492              1588              1379   6.983
+moving average 0.01, 0.1                   937               400              1648              1283   6.850
+moving average 0.01, 0.3                  1113               353              1506              1694   6.909
+moving average 0.03, 0.03                 1255               556              1621              1335   7.011
+moving average 0.03, 0.1                   814               350              1465              1276   6.751
+moving average 0.03, 0.3                   764               384              1458              1546   6.805
+moving average 0.1, 0.03                  1547               527              2015              1719   7.167
+moving average 0.1, 0.1                   1135               416              1865              1700   7.009
+moving average 0.1, 0.3                   1151               489              1935              1922   7.092
+change-detecting UCB                      3209               596              3983              2276   7.621
