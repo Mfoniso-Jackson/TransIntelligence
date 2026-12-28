@@ -141,3 +141,24 @@ def test_it_probes_an_action_that_may_have_improved_but_not_in_a_still_world():
 def test_bad_rates_are_refused(bad):
     with pytest.raises(ValueError):
         DriftingModelManager(config=DriftConfig(rates=bad))
+
+
+def test_least_doubt_reaches_only_unchecked_answers_and_only_their_uncertainty():
+    plain, doubting = DriftingModelManager(), DriftingModelManager(config=DriftConfig(least_doubt=1e-2))
+    for models in (plain, doubting):
+        feed(models, 400, lambda a, t: 1.0)
+        feed(models, 400, lambda a, t: 1.0, start=400, actions=("a",))
+    for action in "ab":
+        assert plain.predict(0.0, action).mean == doubting.predict(0.0, action).mean
+    assert plain.shared_rate() <= 1e-4  # what was seen held still
+    assert doubting.predict(0.0, "b").epistemic_sigma > 3 * plain.predict(0.0, "b").epistemic_sigma
+    assert doubting.predict(0.0, "a").epistemic_sigma < 0.2 * doubting.predict(0.0, "b").epistemic_sigma
+
+
+def test_least_doubt_adds_nothing_when_the_believed_rate_is_higher():
+    answers = []
+    for least in (0.0, 1e-3):
+        models = DriftingModelManager(config=DriftConfig(rates=(1e-2,), least_doubt=least))
+        feed(models, 200, lambda a, t: 1.0)
+        answers.append(models.predict(0.0, "b"))
+    assert answers[0] == answers[1]
