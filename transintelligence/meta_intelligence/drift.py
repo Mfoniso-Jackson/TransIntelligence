@@ -19,6 +19,7 @@ settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 from __future__ import annotations
 
 import math
+from collections import deque
 from dataclasses import dataclass
 from typing import Hashable
 
@@ -41,6 +42,7 @@ class DriftConfig:
     own_memory: float = 0.7        # per outcome of the action; 0 judges by the shared scores alone
     state_variance: float = 8.35   # typical, so that slopes wander in proportion
     prior_variance: float = 90.0   # of an effect, before any data
+    late_limit: int = 100          # outcomes per action that a late one may arrive behind; later still, it is ignored
     worst_surprise: float = 25.0   # squared error, in predicted variances, beyond which more does not count
 
 
@@ -70,13 +72,14 @@ class _Filter:
     def update(self, x: tuple[float, ...], y: float, time: int) -> None:
         elapsed = max(time - self.time, 0)
         self.time = max(time, self.time)
+        cov = [list(row) for row in self.cov]  # never changed in place, so that it can be gone back to
         for i, d in enumerate(self.drift):
-            self.cov[i][i] += elapsed * d
-        gain = [sum(c * xj for c, xj in zip(row, x)) for row in self.cov]
+            cov[i][i] += elapsed * d
+        gain = [sum(c * xj for c, xj in zip(row, x)) for row in cov]
         total = 1.0 + sum(g * xi for g, xi in zip(gain, x))
         error = y - sum(m * xi for m, xi in zip(self.mean, x))
         self.mean = [m + g * error / total for m, g in zip(self.mean, gain)]
-        self.cov = [[c - gi * gj / total for c, gj in zip(row, gain)] for row, gi in zip(self.cov, gain)]
+        self.cov = [[c - gi * gj / total for c, gj in zip(row, gain)] for row, gi in zip(cov, gain)]
 
 
 class _Action:
@@ -84,6 +87,30 @@ class _Action:
         self.filters = [_Filter(p, rate, config) for rate in config.rates]
         self.recent = [0.0] * len(config.rates)  # the action's own scores
         self.outcomes = 0
+        # Recent outcomes, each with the filters as they stood before it.
+        self.history: deque = deque(maxlen=config.late_limit)
+
+    def learn(self, x: tuple[float, ...], y: float, time: int) -> None:
+        self.history.append((x, y, time, [(f.mean, f.cov, f.time) for f in self.filters]))
+        for f in self.filters:
+            f.update(x, y, time)
+
+    def learn_late(self, x: tuple[float, ...], y: float, time: int) -> bool:
+        """Goes back to before the first newer outcome and learns again
+        from there, in order. False if that is too long ago."""
+        newer = []
+        while self.history and self.history[-1][2] > time:
+            newer.append(self.history.pop())
+        reachable = bool(self.history) or self.outcomes == len(newer)
+        if reachable:
+            for f, before in zip(self.filters, newer[-1][3]):
+                f.mean, f.cov, f.time = before
+            self.learn(x, y, time)
+            for x, y, time, _ in reversed(newer):
+                self.learn(x, y, time)
+        else:
+            self.history.extend(reversed(newer))
+        return reachable
 
 
 class DriftingModelManager:
@@ -123,10 +150,14 @@ class DriftingModelManager:
         c, x, y = self.config, self.form.features(transition.state), transition.next_state
         self.time = max(self.time, transition.time)
         own = self._actions.setdefault(transition.action, _Action(self.form.n_parameters, c))
-        if own.outcomes > self.form.n_parameters:
-            self._score(own, x, y, transition.time)
-        for f in own.filters:
-            f.update(x, y, transition.time)
+        if own.outcomes and transition.time < own.filters[0].time:
+            # Too late to say anything about which rate predicts best now.
+            if not own.learn_late(x, y, transition.time):
+                return ModelUpdate(RevisionAction.RETAIN.value, reason="outcome arrived too late to use")
+        else:
+            if own.outcomes > self.form.n_parameters:
+                self._score(own, x, y, transition.time)
+            own.learn(x, y, transition.time)
         own.outcomes += 1
         return ModelUpdate(RevisionAction.UPDATE.value)
 

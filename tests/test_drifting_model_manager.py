@@ -76,6 +76,44 @@ def test_late_outcomes_are_accepted():
     assert math.isfinite(p.mean) and p.epistemic_sigma > 0
 
 
+def test_a_late_outcome_from_before_a_change_barely_counts():
+    def answer(late):
+        models = DriftingModelManager()
+        feed(models, 600, lambda a, t: 1.0, actions=("a",))
+        feed(models, 30, lambda a, t: -2.0, seed=9, start=600, actions=("a",))
+        before = models.predict(0.0, "a"), models.rate("a"), models.shared_rate()
+        for t in late:
+            models.observe(Transition(0.0, "a", 1.0, t))
+        return before, (models.predict(0.0, "a"), models.rate("a"), models.shared_rate())
+    before, after = answer(range(560, 570))
+    assert after[1:] == before[1:]                                  # it says nothing about how to predict now
+    assert after[0].mean == pytest.approx(before[0].mean, abs=0.3)  # ten fresh ones would move it by far more
+    assert before[0].mean == pytest.approx(-2.0, abs=0.3)
+
+
+def test_late_outcomes_leave_it_where_it_would_be_had_they_come_in_order():
+    rng = random.Random(6)
+    data = [Transition(rng.uniform(-3, 3), rng.choice("ab"), rng.gauss(0, 1), t) for t in range(200)]
+    late = data[:120] + data[125:] + data[120:125][::-1]
+    results = []
+    for order in (data, late):
+        models = DriftingModelManager(config=DriftConfig(rates=(1e-2,)))
+        for t in order:
+            models.observe(t)
+        results.append([models.predict(1.0, a).mean for a in "ab"])
+    assert results[0] == pytest.approx(results[1], abs=1e-9)
+
+
+def test_an_outcome_too_late_to_place_is_ignored():
+    models = DriftingModelManager(config=DriftConfig(late_limit=10))
+    feed(models, 100, lambda a, t: 1.0, actions=("a",))
+    before = models.predict(0.0, "a")
+    models.observe(Transition(0.0, "a", 50.0, 3))
+    assert models.predict(0.0, "a") == before
+    models.observe(Transition(0.0, "a", 1.0, 95))
+    assert models.predict(0.0, "a") != before
+
+
 def test_it_works_with_the_curved_form():
     models, rng = DriftingModelManager(FunctionalForm.SIGNED_QUADRATIC), random.Random(2)
     for t in range(400):
