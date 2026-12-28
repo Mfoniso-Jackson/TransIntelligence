@@ -1,13 +1,13 @@
 # Experiment 31 results: learning how a world changes
 
 Ran: `PYTHONPATH=. python experiments/exp31_learning_how_worlds_change/run.py`
-(31 min on 4 cores). Complete output: `output/main.txt`.
+(33 min on 4 cores). Complete output: `output/main.txt`.
 
 **In short.** The governor can learn from its own record whether changes
 are constant moves. Over long lives it then does about as well as the
 better of the two fixed rules in every kind of world, without being told
 which. In short lives, with few changes to learn from, the learning costs
-8% in the linear environment. By the rule fixed in advance it is therefore
+9% in the linear environment. By the rule fixed in advance it is therefore
 an option (`learn_moves=True`), not the default.
 
 ## Hypothesis
@@ -45,6 +45,13 @@ each with equal chance (new). No numeric setting was tuned. The likelihood
 ratio was corrected once during development: with few or noisy outcomes,
 the first version could only count against a move.
 
+**A rerun.** Review after the first evaluation found that a change's own
+evidence was counted twice when the change was judged again. That was
+fixed and everything rerun on the same seeds. No hypothesis changed
+verdict; averages moved by under 1%. In mixed linear worlds the advantage
+over `never_shift` went from p = .048 to p = .058. The numbers here are
+from the rerun; the first run's are in `output/main_before_fix.txt`.
+
 ## Baselines
 
 `always_shift` (experiment 30's governor) and `never_shift`.
@@ -64,12 +71,12 @@ Mean regret over the four patterns (linear \| nonlinear), 24 seeds:
 
 | world | learns | always shift | never shift | final belief in moves |
 |---|---|---|---|---|
-| moves | 3016 \| 1324 | 3073 \| 1345 | 4632 \| 2995 | .90 \| .95 |
-| mixed | 3715 \| 1981 | 4346 \| 1996 | 4409 \| 2531 | .46 \| .48 |
-| tilts | 3223 \| 1744 | 4280 \| 1806 | 3133 \| 1740 | .09 \| .18 |
-| **average** | **3318 \| 1683** | 3899 \| 1715 | 4058 \| 2422 | |
+| moves | 3018 \| 1326 | 3073 \| 1345 | 4632 \| 2995 | .90 \| .95 |
+| mixed | 3736 \| 1991 | 4346 \| 1996 | 4409 \| 2531 | .46 \| .48 |
+| tilts | 3220 \| 1748 | 4280 \| 1806 | 3133 \| 1740 | .09 \| .18 |
+| **average** | **3325 \| 1688** | 3899 \| 1715 | 4058 \| 2422 | |
 
-Over the 12 earlier scenarios, 30 seeds: 340 against 315 (linear) and 183
+Over the 12 earlier scenarios, 30 seeds: 343 against 315 (linear) and 183
 against 179 (nonlinear) for `always_shift`; 436 and 279 for `never_shift`.
 
 ## Statistical analysis
@@ -77,17 +84,17 @@ against 179 (nonlinear) for `always_shift`; 436 and 279 for `never_shift`.
 Paired by seed; permutation p-values, Holm-adjusted over 62 comparisons
 for H1-H4 and over 48 for the single scenarios.
 
-- **H1: linear only.** -25% [-1225, -896], p = .001. Nonlinear: -3%
-  [-160, 44], p = 1.0.
-- **H2: supported.** Upper limits 1.6% and 2.9%.
-- **H3: supported.** The highest upper limit is 4.0%. In the linear
-  environment it is better than both fixed rules (-15%, p = .008; -16%,
-  p = .048).
+- **H1: linear only.** -25% [-1227, -900], p = .001. Nonlinear: -3%
+  [-157, 50], p = 1.0.
+- **H2: supported.** Upper limits 1.6% and 3.2%.
+- **H3: supported.** The highest upper limit is 4.5%. In the linear
+  environment it is better than `always_shift` (-14%, p = .005); against
+  `never_shift` the gain is not significant (-15%, p = .058).
 - **H4: supported except against `always_shift` in the nonlinear
   environment.** Linear: -15% and -18%; nonlinear against `never_shift`:
-  -31% (all p = .001). Nonlinear against `always_shift`: -2% [-83, 17].
-- **H5: nonlinear only.** Upper limit 3.0%. Linear: +8.0%, upper limit
-  14.8%. It is significantly worse in 4 of 24 scenarios (linear abrupt
+  -30% (all p = .001). Nonlinear against `always_shift`: -2% [-81, 26].
+- **H5: nonlinear only.** Upper limit 3.0%. Linear: +8.8%, upper limit
+  15.7%. It is significantly worse in 4 of 24 scenarios (linear abrupt
   severe, sparse feedback and one recurring; nonlinear high noise) and
   better in 1.
 

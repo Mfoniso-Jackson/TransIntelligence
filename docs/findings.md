@@ -1105,7 +1105,7 @@ than doing without it.
 
 **Yes, given time.** From its own record it learned whether changes were
 constant moves, and over long lives did about as well as the better fixed
-rule in each kind of world. In short linear runs learning cost 8%, so by
+rule in each kind of world. In short linear runs learning cost 9%, so by
 the rule fixed in advance it is an option, not the default.
 
 → [experiments/exp31_learning_how_worlds_change/RESULTS.md](../experiments/exp31_learning_how_worlds_change/RESULTS.md)

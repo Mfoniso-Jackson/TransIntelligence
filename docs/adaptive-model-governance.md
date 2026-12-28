@@ -118,7 +118,7 @@ Further results:
 - **Learn how the world changes, given time.** With `learn_moves=True` the
   governor infers from its own record whether changes are constant moves,
   and over long lives does about as well as the better fixed rule. In
-  short linear runs learning costs 8%, so it is not the default
+  short linear runs learning costs 9%, so it is not the default
   (experiment 31).
 
 ## When to use it

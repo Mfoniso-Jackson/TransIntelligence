@@ -1,165 +1,165 @@
 === long-lived worlds: regret [95% CI]; revisions; final belief that a change is a move ===
-moves  linear     all       learns           6376 [6049, 6708]      209  0.93
+moves  linear     all       learns           6420 [6102, 6740]      209  0.93
 moves  linear     all       always_shift     6313 [6059, 6592]      185  0.50
 moves  linear     all       never_shift      8772 [8462, 9129]      174  0.50
-moves  linear     same_two  learns           1966 [1805, 2160]       58  0.89
+moves  linear     same_two  learns           1972 [1808, 2166]       58  0.89
 moves  linear     same_two  always_shift     2005 [1819, 2211]       56  0.50
 moves  linear     same_two  never_shift      2906 [2641, 3180]       30  0.50
-moves  linear     any_one   learns           1145 [1003, 1289]       40  0.90
+moves  linear     any_one   learns           1132 [999, 1269]        40  0.90
 moves  linear     any_one   always_shift     1194 [1038, 1352]       35  0.50
 moves  linear     any_one   never_shift      1940 [1609, 2282]       34  0.50
-moves  linear     handover  learns           2576 [2260, 2916]       66  0.90
+moves  linear     handover  learns           2548 [2252, 2878]       65  0.90
 moves  linear     handover  always_shift     2780 [2480, 3105]       57  0.50
 moves  linear     handover  never_shift      4910 [4282, 5601]       44  0.50
-moves  linear     mean      learns           3016 [2861, 3176]       93  0.90
+moves  linear     mean      learns           3018 [2869, 3176]       93  0.90
 moves  linear     mean      always_shift     3073 [2946, 3205]       83  0.50
 moves  linear     mean      never_shift      4632 [4382, 4906]       70  0.50
-moves  nonlinear  all       learns           2934 [2814, 3089]      205  0.97
+moves  nonlinear  all       learns           2936 [2818, 3089]      205  0.97
 moves  nonlinear  all       always_shift     2909 [2797, 3018]      179  0.50
 moves  nonlinear  all       never_shift      7234 [6583, 7944]       99  0.50
-moves  nonlinear  same_two  learns            793 [737, 844]         59  0.94
+moves  nonlinear  same_two  learns            794 [738, 845]         59  0.94
 moves  nonlinear  same_two  always_shift      826 [774, 877]         54  0.50
 moves  nonlinear  same_two  never_shift       438 [415, 460]          5  0.50
-moves  nonlinear  any_one   learns            679 [591, 772]         39  0.94
+moves  nonlinear  any_one   learns            677 [589, 771]         39  0.94
 moves  nonlinear  any_one   always_shift      774 [641, 915]         34  0.50
 moves  nonlinear  any_one   never_shift      2923 [2568, 3301]       23  0.50
-moves  nonlinear  handover  learns            889 [845, 937]         64  0.94
+moves  nonlinear  handover  learns            898 [853, 945]         64  0.94
 moves  nonlinear  handover  always_shift      869 [812, 932]         56  0.50
 moves  nonlinear  handover  never_shift      1387 [1299, 1470]       13  0.50
-moves  nonlinear  mean      learns           1324 [1283, 1376]       92  0.95
+moves  nonlinear  mean      learns           1326 [1286, 1376]       92  0.95
 moves  nonlinear  mean      always_shift     1345 [1285, 1411]       81  0.50
 moves  nonlinear  mean      never_shift      2995 [2820, 3186]       35  0.50
-mixed  linear     all       learns           6963 [6448, 7550]      157  0.37
+mixed  linear     all       learns           7023 [6475, 7621]      157  0.36
 mixed  linear     all       always_shift     7961 [7283, 8651]      177  0.50
 mixed  linear     all       never_shift      7387 [6842, 7989]      146  0.50
-mixed  linear     same_two  learns           3077 [2815, 3351]       45  0.46
+mixed  linear     same_two  learns           3093 [2828, 3367]       45  0.46
 mixed  linear     same_two  always_shift     3505 [3124, 3987]       49  0.50
 mixed  linear     same_two  never_shift      3434 [3080, 3781]       35  0.50
-mixed  linear     any_one   learns           1497 [1287, 1733]       34  0.57
+mixed  linear     any_one   learns           1501 [1292, 1740]       34  0.57
 mixed  linear     any_one   always_shift     1636 [1440, 1846]       34  0.50
 mixed  linear     any_one   never_shift      2047 [1459, 2906]       29  0.50
-mixed  linear     handover  learns           3324 [2917, 3779]       49  0.46
+mixed  linear     handover  learns           3328 [2928, 3779]       49  0.46
 mixed  linear     handover  always_shift     4280 [3533, 5227]       53  0.50
 mixed  linear     handover  never_shift      4770 [3671, 6064]       41  0.50
-mixed  linear     mean      learns           3715 [3540, 3915]       71  0.46
+mixed  linear     mean      learns           3736 [3550, 3949]       71  0.47
 mixed  linear     mean      always_shift     4346 [4045, 4698]       78  0.50
 mixed  linear     mean      never_shift      4409 [4025, 4834]       63  0.50
-mixed  nonlinear  all       learns           5028 [4712, 5351]      139  0.45
+mixed  nonlinear  all       learns           5037 [4718, 5359]      139  0.45
 mixed  nonlinear  all       always_shift     5151 [4827, 5527]      144  0.50
 mixed  nonlinear  all       never_shift      6360 [5921, 6836]      109  0.50
 mixed  nonlinear  same_two  learns            518 [472, 566]         14  0.43
 mixed  nonlinear  same_two  always_shift      555 [505, 605]         19  0.50
 mixed  nonlinear  same_two  never_shift       427 [392, 467]          6  0.50
-mixed  nonlinear  any_one   learns           1207 [1012, 1440]       35  0.58
+mixed  nonlinear  any_one   learns           1232 [1029, 1475]       35  0.58
 mixed  nonlinear  any_one   always_shift     1151 [975, 1377]        35  0.50
 mixed  nonlinear  any_one   never_shift      2049 [1716, 2410]       26  0.50
-mixed  nonlinear  handover  learns           1171 [1061, 1280]       31  0.46
+mixed  nonlinear  handover  learns           1174 [1066, 1280]       30  0.46
 mixed  nonlinear  handover  always_shift     1126 [985, 1309]        40  0.50
 mixed  nonlinear  handover  never_shift      1290 [1167, 1418]       16  0.50
-mixed  nonlinear  mean      learns           1981 [1893, 2081]       55  0.48
+mixed  nonlinear  mean      learns           1991 [1900, 2088]       55  0.48
 mixed  nonlinear  mean      always_shift     1996 [1901, 2102]       59  0.50
 mixed  nonlinear  mean      never_shift      2531 [2377, 2689]       39  0.50
-tilts  linear     all       learns           6557 [6134, 7059]      107  0.03
+tilts  linear     all       learns           6552 [6121, 7057]      107  0.03
 tilts  linear     all       always_shift     8080 [7485, 8722]      141  0.50
 tilts  linear     all       never_shift      6410 [5912, 6940]      110  0.50
-tilts  linear     same_two  learns           1889 [1729, 2058]       50  0.09
+tilts  linear     same_two  learns           1891 [1732, 2058]       50  0.09
 tilts  linear     same_two  always_shift     2888 [2542, 3260]       66  0.50
 tilts  linear     same_two  never_shift      1827 [1663, 1991]       50  0.50
-tilts  linear     any_one   learns           2235 [1773, 2753]       24  0.14
+tilts  linear     any_one   learns           2226 [1765, 2746]       24  0.14
 tilts  linear     any_one   always_shift     2941 [2369, 3572]       29  0.50
 tilts  linear     any_one   never_shift      2084 [1605, 2618]       22  0.50
-tilts  linear     handover  learns           2213 [1860, 2593]       49  0.09
+tilts  linear     handover  learns           2212 [1859, 2591]       49  0.09
 tilts  linear     handover  always_shift     3211 [2802, 3632]       61  0.50
 tilts  linear     handover  never_shift      2213 [1861, 2590]       49  0.50
-tilts  linear     mean      learns           3223 [2995, 3449]       58  0.09
+tilts  linear     mean      learns           3220 [2992, 3446]       58  0.09
 tilts  linear     mean      always_shift     4280 [3981, 4596]       74  0.50
 tilts  linear     mean      never_shift      3133 [2896, 3384]       58  0.50
-tilts  nonlinear  all       learns           3880 [3621, 4172]      114  0.03
+tilts  nonlinear  all       learns           3898 [3638, 4196]      113  0.03
 tilts  nonlinear  all       always_shift     4002 [3739, 4248]      133  0.50
 tilts  nonlinear  all       never_shift      4032 [3756, 4355]      109  0.50
 tilts  nonlinear  same_two  learns            459 [414, 509]         10  0.29
 tilts  nonlinear  same_two  always_shift      469 [422, 521]         13  0.50
 tilts  nonlinear  same_two  never_shift       397 [374, 422]          7  0.50
-tilts  nonlinear  any_one   learns           1423 [1191, 1723]       31  0.15
+tilts  nonlinear  any_one   learns           1422 [1189, 1722]       31  0.15
 tilts  nonlinear  any_one   always_shift     1682 [1356, 2029]       36  0.50
 tilts  nonlinear  any_one   never_shift      1311 [1106, 1538]       26  0.50
 tilts  nonlinear  handover  learns           1213 [1086, 1338]       24  0.24
 tilts  nonlinear  handover  always_shift     1069 [953, 1189]        28  0.50
 tilts  nonlinear  handover  never_shift      1220 [1085, 1362]       18  0.50
-tilts  nonlinear  mean      learns           1744 [1639, 1876]       44  0.18
+tilts  nonlinear  mean      learns           1748 [1641, 1882]       44  0.18
 tilts  nonlinear  mean      always_shift     1806 [1688, 1927]       53  0.50
 tilts  nonlinear  mean      never_shift      1740 [1641, 1845]       40  0.50
-every  linear     mean      learns           3318 [3161, 3468]       74  0.49
+every  linear     mean      learns           3325 [3167, 3474]       74  0.49
 every  linear     mean      always_shift     3899 [3720, 4094]       79  0.50
 every  linear     mean      never_shift      4058 [3868, 4241]       64  0.50
-every  nonlinear  mean      learns           1683 [1628, 1744]       64  0.54
+every  nonlinear  mean      learns           1688 [1632, 1751]       64  0.54
 every  nonlinear  mean      always_shift     1715 [1646, 1790]       64  0.50
 every  nonlinear  mean      never_shift      2422 [2345, 2507]       38  0.50
 
 === H1-H4: learns minus each fixed rule (Holm over all lines) ===
-always_shift  every  linear     mean         -581 [-719, -456]     -14.9%  upper  -11.7%  p=0.0013
-always_shift  every  nonlinear  mean          -32 [-83, 17]         -1.9%  upper    1.0%  p=1.0000
-always_shift  moves  linear     mean          -57 [-164, 50]        -1.9%  upper    1.6%  p=1.0000
-always_shift  moves  linear     all            63 [-208, 321]        1.0%  upper    5.1%  p=1.0000
-always_shift  moves  linear     same_two      -39 [-160, 77]        -1.9%  upper    3.8%  p=1.0000
-always_shift  moves  linear     any_one       -49 [-170, 66]        -4.1%  upper    5.6%  p=1.0000
-always_shift  moves  linear     handover     -204 [-454, 48]        -7.3%  upper    1.7%  p=1.0000
-always_shift  moves  nonlinear  mean          -21 [-86, 40]         -1.5%  upper    2.9%  p=1.0000
-always_shift  moves  nonlinear  all            25 [-97, 170]         0.9%  upper    5.8%  p=1.0000
-always_shift  moves  nonlinear  same_two      -33 [-65, -2]         -4.0%  upper   -0.2%  p=1.0000
-always_shift  moves  nonlinear  any_one       -95 [-250, 33]       -12.3%  upper    4.3%  p=1.0000
-always_shift  moves  nonlinear  handover       20 [-21, 67]          2.3%  upper    7.7%  p=1.0000
-always_shift  mixed  linear     mean         -631 [-970, -318]     -14.5%  upper   -7.3%  p=0.0079
-always_shift  mixed  linear     all          -998 [-1586, -427]    -12.5%  upper   -5.4%  p=0.0560
-always_shift  mixed  linear     same_two     -429 [-749, -131]     -12.2%  upper   -3.7%  p=0.3233
-always_shift  mixed  linear     any_one      -140 [-312, 31]        -8.5%  upper    1.9%  p=1.0000
-always_shift  mixed  linear     handover     -956 [-1885, -211]    -22.3%  upper   -4.9%  p=0.2701
-always_shift  mixed  nonlinear  mean          -15 [-112, 80]        -0.7%  upper    4.0%  p=1.0000
-always_shift  mixed  nonlinear  all          -123 [-493, 239]       -2.4%  upper    4.6%  p=1.0000
+always_shift  every  linear     mean         -575 [-707, -456]     -14.7%  upper  -11.7%  p=0.0013
+always_shift  every  nonlinear  mean          -27 [-81, 26]         -1.6%  upper    1.5%  p=1.0000
+always_shift  moves  linear     mean          -55 [-158, 49]        -1.8%  upper    1.6%  p=1.0000
+always_shift  moves  linear     all           107 [-155, 365]        1.7%  upper    5.8%  p=1.0000
+always_shift  moves  linear     same_two      -33 [-152, 80]        -1.6%  upper    4.0%  p=1.0000
+always_shift  moves  linear     any_one       -62 [-188, 56]        -5.2%  upper    4.7%  p=1.0000
+always_shift  moves  linear     handover     -232 [-475, 4]         -8.4%  upper    0.1%  p=1.0000
+always_shift  moves  nonlinear  mean          -18 [-83, 43]         -1.4%  upper    3.2%  p=1.0000
+always_shift  moves  nonlinear  all            26 [-97, 172]         0.9%  upper    5.9%  p=1.0000
+always_shift  moves  nonlinear  same_two      -31 [-63, -2]         -3.8%  upper   -0.2%  p=1.0000
+always_shift  moves  nonlinear  any_one       -97 [-251, 31]       -12.5%  upper    4.0%  p=1.0000
+always_shift  moves  nonlinear  handover       29 [-14, 75]          3.3%  upper    8.6%  p=1.0000
+always_shift  mixed  linear     mean         -610 [-922, -313]     -14.0%  upper   -7.2%  p=0.0054
+always_shift  mixed  linear     all          -938 [-1508, -418]    -11.8%  upper   -5.2%  p=0.0558
+always_shift  mixed  linear     same_two     -412 [-726, -109]     -11.8%  upper   -3.1%  p=0.3960
+always_shift  mixed  linear     any_one      -135 [-295, 28]        -8.3%  upper    1.7%  p=1.0000
+always_shift  mixed  linear     handover     -952 [-1887, -211]    -22.2%  upper   -4.9%  p=0.2842
+always_shift  mixed  nonlinear  mean           -5 [-104, 89]        -0.3%  upper    4.5%  p=1.0000
+always_shift  mixed  nonlinear  all          -114 [-495, 257]       -2.2%  upper    5.0%  p=1.0000
 always_shift  mixed  nonlinear  same_two      -37 [-80, 7]          -6.6%  upper    1.3%  p=1.0000
-always_shift  mixed  nonlinear  any_one        56 [-76, 184]         4.9%  upper   16.0%  p=1.0000
-always_shift  mixed  nonlinear  handover       45 [-194, 224]        4.0%  upper   19.9%  p=1.0000
-always_shift  tilts  linear     mean        -1056 [-1225, -896]    -24.7%  upper  -20.9%  p=0.0013
-always_shift  tilts  linear     all         -1523 [-1928, -1165]   -18.8%  upper  -14.4%  p=0.0013
-always_shift  tilts  linear     same_two     -999 [-1286, -729]    -34.6%  upper  -25.2%  p=0.0013
-always_shift  tilts  linear     any_one      -706 [-997, -434]     -24.0%  upper  -14.7%  p=0.0013
-always_shift  tilts  linear     handover     -998 [-1283, -753]    -31.1%  upper  -23.4%  p=0.0013
-always_shift  tilts  nonlinear  mean          -62 [-160, 44]        -3.4%  upper    2.4%  p=1.0000
-always_shift  tilts  nonlinear  all          -122 [-429, 247]       -3.0%  upper    6.2%  p=1.0000
+always_shift  mixed  nonlinear  any_one        81 [-55, 215]         7.0%  upper   18.7%  p=1.0000
+always_shift  mixed  nonlinear  handover       48 [-193, 228]        4.3%  upper   20.3%  p=1.0000
+always_shift  tilts  linear     mean        -1060 [-1227, -900]    -24.8%  upper  -21.0%  p=0.0013
+always_shift  tilts  linear     all         -1527 [-1936, -1167]   -18.9%  upper  -14.4%  p=0.0013
+always_shift  tilts  linear     same_two     -997 [-1283, -729]    -34.5%  upper  -25.3%  p=0.0013
+always_shift  tilts  linear     any_one      -714 [-1007, -443]    -24.3%  upper  -15.1%  p=0.0013
+always_shift  tilts  linear     handover     -999 [-1284, -752]    -31.1%  upper  -23.4%  p=0.0013
+always_shift  tilts  nonlinear  mean          -58 [-157, 50]        -3.2%  upper    2.8%  p=1.0000
+always_shift  tilts  nonlinear  all          -105 [-418, 265]       -2.6%  upper    6.6%  p=1.0000
 always_shift  tilts  nonlinear  same_two       -9 [-60, 53]         -2.0%  upper   11.3%  p=1.0000
-always_shift  tilts  nonlinear  any_one      -259 [-507, -28]      -15.4%  upper   -1.7%  p=1.0000
-always_shift  tilts  nonlinear  handover      144 [39, 262]         13.5%  upper   24.5%  p=0.6191
-never_shift   every  linear     mean         -740 [-885, -609]     -18.2%  upper  -15.0%  p=0.0013
-never_shift   every  nonlinear  mean         -739 [-835, -650]     -30.5%  upper  -26.9%  p=0.0013
-never_shift   moves  linear     mean        -1616 [-1819, -1421]   -34.9%  upper  -30.7%  p=0.0013
-never_shift   moves  linear     all         -2396 [-2771, -2053]   -27.3%  upper  -23.4%  p=0.0013
-never_shift   moves  linear     same_two     -940 [-1168, -711]    -32.4%  upper  -24.5%  p=0.0013
-never_shift   moves  linear     any_one      -795 [-1064, -546]    -41.0%  upper  -28.1%  p=0.0013
-never_shift   moves  linear     handover    -2334 [-3028, -1731]   -47.5%  upper  -35.3%  p=0.0013
-never_shift   moves  nonlinear  mean        -1672 [-1838, -1517]   -55.8%  upper  -50.7%  p=0.0013
-never_shift   moves  nonlinear  all         -4300 [-4942, -3687]   -59.4%  upper  -51.0%  p=0.0013
-never_shift   moves  nonlinear  same_two      355 [301, 408]        81.1%  upper   93.3%  p=0.0013
-never_shift   moves  nonlinear  any_one     -2244 [-2579, -1939]   -76.8%  upper  -66.4%  p=0.0013
-never_shift   moves  nonlinear  handover     -497 [-586, -403]     -35.9%  upper  -29.0%  p=0.0013
-never_shift   mixed  linear     mean         -694 [-1121, -310]    -15.7%  upper   -7.0%  p=0.0476
-never_shift   mixed  linear     all          -424 [-980, 99]        -5.7%  upper    1.3%  p=1.0000
-never_shift   mixed  linear     same_two     -357 [-687, -33]      -10.4%  upper   -1.0%  p=1.0000
-never_shift   mixed  linear     any_one      -550 [-1289, -23]     -26.9%  upper   -1.1%  p=1.0000
-never_shift   mixed  linear     handover    -1446 [-2723, -431]    -30.3%  upper   -9.0%  p=0.2189
-never_shift   mixed  nonlinear  mean         -550 [-737, -360]     -21.7%  upper  -14.2%  p=0.0028
-never_shift   mixed  nonlinear  all         -1331 [-1907, -710]    -20.9%  upper  -11.2%  p=0.0193
+always_shift  tilts  nonlinear  any_one      -261 [-509, -28]      -15.5%  upper   -1.7%  p=1.0000
+always_shift  tilts  nonlinear  handover      144 [39, 262]         13.5%  upper   24.5%  p=0.6378
+never_shift   every  linear     mean         -733 [-878, -603]     -18.1%  upper  -14.9%  p=0.0013
+never_shift   every  nonlinear  mean         -734 [-828, -646]     -30.3%  upper  -26.7%  p=0.0013
+never_shift   moves  linear     mean        -1614 [-1826, -1415]   -34.8%  upper  -30.5%  p=0.0013
+never_shift   moves  linear     all         -2352 [-2728, -2009]   -26.8%  upper  -22.9%  p=0.0013
+never_shift   moves  linear     same_two     -934 [-1162, -708]    -32.2%  upper  -24.4%  p=0.0013
+never_shift   moves  linear     any_one      -808 [-1078, -552]    -41.6%  upper  -28.5%  p=0.0013
+never_shift   moves  linear     handover    -2362 [-3075, -1750]   -48.1%  upper  -35.6%  p=0.0013
+never_shift   moves  nonlinear  mean        -1669 [-1833, -1518]   -55.7%  upper  -50.7%  p=0.0013
+never_shift   moves  nonlinear  all         -4298 [-4941, -3684]   -59.4%  upper  -50.9%  p=0.0013
+never_shift   moves  nonlinear  same_two      357 [301, 411]        81.5%  upper   93.9%  p=0.0013
+never_shift   moves  nonlinear  any_one     -2245 [-2580, -1941]   -76.8%  upper  -66.4%  p=0.0013
+never_shift   moves  nonlinear  handover     -489 [-583, -394]     -35.2%  upper  -28.4%  p=0.0013
+never_shift   mixed  linear     mean         -673 [-1089, -302]    -15.3%  upper   -6.9%  p=0.0584
+never_shift   mixed  linear     all          -364 [-908, 125]       -4.9%  upper    1.7%  p=1.0000
+never_shift   mixed  linear     same_two     -341 [-658, -26]       -9.9%  upper   -0.8%  p=1.0000
+never_shift   mixed  linear     any_one      -546 [-1282, -17]     -26.7%  upper   -0.8%  p=1.0000
+never_shift   mixed  linear     handover    -1442 [-2697, -439]    -30.2%  upper   -9.2%  p=0.1900
+never_shift   mixed  nonlinear  mean         -541 [-724, -355]     -21.4%  upper  -14.0%  p=0.0028
+never_shift   mixed  nonlinear  all         -1322 [-1885, -714]    -20.8%  upper  -11.2%  p=0.0202
 never_shift   mixed  nonlinear  same_two       92 [38, 151]         21.5%  upper   35.3%  p=0.1825
-never_shift   mixed  nonlinear  any_one      -842 [-1233, -466]    -41.1%  upper  -22.7%  p=0.0036
-never_shift   mixed  nonlinear  handover     -119 [-306, 56]        -9.2%  upper    4.3%  p=1.0000
-never_shift   tilts  linear     mean           90 [25, 151]          2.9%  upper    4.8%  p=0.5334
-never_shift   tilts  linear     all           147 [-55, 341]         2.3%  upper    5.3%  p=1.0000
-never_shift   tilts  linear     same_two       62 [8, 115]           3.4%  upper    6.3%  p=1.0000
-never_shift   tilts  linear     any_one       151 [78, 236]          7.2%  upper   11.3%  p=0.0120
-never_shift   tilts  linear     handover        1 [-142, 111]        0.0%  upper    5.0%  p=1.0000
-never_shift   tilts  nonlinear  mean            4 [-115, 154]        0.2%  upper    8.8%  p=1.0000
-never_shift   tilts  nonlinear  all          -152 [-481, 163]       -3.8%  upper    4.0%  p=1.0000
-never_shift   tilts  nonlinear  same_two       63 [20, 109]         15.7%  upper   27.4%  p=0.5334
-never_shift   tilts  nonlinear  any_one       112 [-145, 432]        8.5%  upper   32.9%  p=1.0000
+never_shift   mixed  nonlinear  any_one      -817 [-1223, -424]    -39.9%  upper  -20.7%  p=0.0079
+never_shift   mixed  nonlinear  handover     -115 [-303, 56]        -9.0%  upper    4.3%  p=1.0000
+never_shift   tilts  linear     mean           87 [20, 150]          2.8%  upper    4.8%  p=0.7629
+never_shift   tilts  linear     all           142 [-57, 337]         2.2%  upper    5.3%  p=1.0000
+never_shift   tilts  linear     same_two       64 [9, 117]           3.5%  upper    6.4%  p=1.0000
+never_shift   tilts  linear     any_one       142 [70, 226]          6.8%  upper   10.8%  p=0.0129
+never_shift   tilts  linear     handover       -1 [-144, 110]       -0.0%  upper    5.0%  p=1.0000
+never_shift   tilts  nonlinear  mean            8 [-109, 155]        0.4%  upper    8.9%  p=1.0000
+never_shift   tilts  nonlinear  all          -135 [-466, 191]       -3.3%  upper    4.7%  p=1.0000
+never_shift   tilts  nonlinear  same_two       63 [20, 109]         15.7%  upper   27.4%  p=0.5383
+never_shift   tilts  nonlinear  any_one       110 [-147, 430]        8.4%  upper   32.8%  p=1.0000
 never_shift   tilts  nonlinear  handover       -7 [-155, 149]       -0.6%  upper   12.2%  p=1.0000
 
 === the earlier scenarios ===
@@ -168,89 +168,89 @@ never_shift   tilts  nonlinear  handover       -7 [-155, 149]       -0.6%  upper
 scenario                             learns              always_shift               never_shift
 stationary                       1.9 [1, 4]                1.9 [1, 4]                1.9 [1, 4]
 noise_burst                   56.0 [23, 95]             46.8 [18, 82]             44.7 [16, 80]
-abrupt_mild                   43.0 [35, 52]             39.7 [33, 48]             43.2 [37, 50]
+abrupt_mild                   42.9 [35, 52]             39.7 [33, 48]             43.2 [37, 50]
 gradual_mild                  20.0 [15, 26]             19.7 [15, 24]             24.8 [20, 31]
 abrupt_severe              252.5 [233, 272]          230.9 [216, 247]          328.1 [310, 349]
-gradual_severe             370.5 [264, 509]          388.9 [271, 527]          479.3 [347, 623]
-recurring                  719.9 [671, 778]          721.7 [675, 778]        1035.4 [960, 1137]
-high_noise                 525.2 [413, 666]          381.4 [356, 409]          682.6 [533, 858]
+gradual_severe             400.8 [290, 534]          388.9 [271, 527]          479.3 [347, 623]
+recurring                  720.0 [671, 778]          721.7 [675, 778]        1035.4 [960, 1137]
+high_noise                 525.6 [415, 667]          381.4 [356, 409]          682.6 [533, 858]
 sparse_feedback         1710.9 [1558, 1876]       1620.4 [1481, 1761]       2056.7 [1875, 2255]
 one_large                     73.9 [68, 80]             68.0 [63, 73]             90.0 [84, 96]
 one_small                     18.1 [13, 26]             14.6 [13, 18]             25.1 [20, 33]
-one_recurring              290.0 [256, 331]          246.8 [232, 265]          417.6 [376, 463]
+one_recurring              289.5 [256, 331]          246.8 [232, 265]          417.6 [376, 463]
 
 === nonlinear: cumulative regret, mean [95% CI] over seeds ===
 scenario                             learns              always_shift               never_shift
 stationary                      8.1 [4, 13]               8.1 [4, 13]               8.1 [4, 13]
 noise_burst                   29.7 [15, 51]             32.4 [16, 55]             24.6 [17, 33]
 abrupt_mild                   23.7 [18, 31]             21.8 [17, 27]             67.3 [62, 74]
-gradual_mild                  24.9 [20, 31]             33.2 [28, 38]             47.7 [43, 53]
+gradual_mild                  25.2 [20, 32]             33.2 [28, 38]             47.7 [43, 53]
 abrupt_severe              142.3 [135, 151]          138.6 [132, 147]          360.9 [338, 385]
-gradual_severe                85.9 [79, 94]            94.3 [82, 108]          157.7 [146, 171]
-recurring                  404.4 [397, 412]          400.7 [392, 411]          563.1 [534, 593]
-high_noise                 387.4 [363, 413]          341.6 [319, 366]          601.3 [552, 656]
+gradual_severe                86.0 [79, 94]            94.3 [82, 108]          157.7 [146, 171]
+recurring                  405.0 [398, 413]          400.7 [392, 411]          563.1 [534, 593]
+high_noise                 387.3 [363, 413]          341.6 [319, 366]          601.3 [552, 656]
 sparse_feedback            857.9 [789, 928]          856.7 [789, 925]       1281.9 [1207, 1365]
 one_large                     53.8 [49, 59]             53.3 [49, 58]             87.6 [84, 92]
 one_small                     18.5 [15, 23]             17.6 [14, 22]             27.5 [23, 32]
 one_recurring              154.0 [146, 161]          153.9 [148, 161]          115.6 [107, 126]
 
 === H5: mean regret over the scenarios, learns minus each fixed rule ===
-linear     always_shift  340 vs 315: 25 [3, 47]  8.0%, upper 14.8%  p=0.0319
-linear     never_shift   340 vs 436: -96 [-116, -77]  -21.9%, upper -17.7%  p=0.0000
-nonlinear  always_shift  183 vs 179: 3 [1, 5]  1.8%, upper 3.0%  p=0.0034
+linear     always_shift  343 vs 315: 28 [5, 49]  8.8%, upper 15.7%  p=0.0211
+linear     never_shift   343 vs 436: -93 [-114, -74]  -21.4%, upper -17.0%  p=0.0000
+nonlinear  always_shift  183 vs 179: 3 [1, 5]  1.8%, upper 3.0%  p=0.0032
 nonlinear  never_shift   183 vs 279: -96 [-103, -89]  -34.5%, upper -32.1%  p=0.0000
 
 === learns minus each other condition, regret (negative favours learns) ===
 against                 environment scenario          difference  95% CI                Holm p  verdict
 always_shift            linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
 always_shift            linear      noise_burst              9.2  [-16.1, 43.2]         1.0000  inconclusive
-always_shift            linear      abrupt_mild              3.3  [0.7, 6.5]            0.5265  inconclusive
-always_shift            linear      gradual_mild             0.3  [-3.4, 4.7]           1.0000  inconclusive
+always_shift            linear      abrupt_mild              3.2  [0.8, 6.1]            0.3576  inconclusive
+always_shift            linear      gradual_mild             0.3  [-3.3, 4.8]           1.0000  inconclusive
 always_shift            linear      abrupt_severe           21.6  [10.1, 34.9]          0.0042  WORSE
-always_shift            linear      gradual_severe         -18.5  [-207.1, 163.1]       1.0000  inconclusive
-always_shift            linear      recurring               -1.8  [-69.0, 62.0]         1.0000  inconclusive
-always_shift            linear      high_noise             143.8  [41.3, 272.9]         0.2685  inconclusive
-always_shift            linear      sparse_feedback         90.5  [46.8, 144.3]         0.0012  WORSE
+always_shift            linear      gradual_severe          11.9  [-184.1, 191.8]       1.0000  inconclusive
+always_shift            linear      recurring               -1.8  [-69.0, 62.1]         1.0000  inconclusive
+always_shift            linear      high_noise             144.2  [42.1, 273.2]         0.2662  inconclusive
+always_shift            linear      sparse_feedback         90.5  [46.8, 144.3]         0.0013  WORSE
 always_shift            linear      one_large                5.9  [2.2, 10.1]           0.0529  inconclusive
 always_shift            linear      one_small                3.5  [-0.3, 10.6]          1.0000  inconclusive
-always_shift            linear      one_recurring           43.2  [12.2, 82.1]          0.0010  WORSE
+always_shift            linear      one_recurring           42.7  [11.4, 82.0]          0.0031  WORSE
 always_shift            nonlinear   stationary               0.0  [0.0, 0.1]            1.0000  inconclusive
 always_shift            nonlinear   noise_burst             -2.7  [-8.9, 1.4]           1.0000  inconclusive
-always_shift            nonlinear   abrupt_mild              1.9  [-1.5, 6.9]           1.0000  inconclusive
-always_shift            nonlinear   gradual_mild            -8.3  [-12.3, -4.3]         0.0151  better
-always_shift            nonlinear   abrupt_severe            3.6  [0.6, 8.0]            0.8018  inconclusive
-always_shift            nonlinear   gradual_severe          -8.4  [-21.1, 2.4]          1.0000  inconclusive
-always_shift            nonlinear   recurring                3.7  [-0.9, 8.7]           1.0000  inconclusive
-always_shift            nonlinear   high_noise              45.8  [30.7, 63.7]          0.0010  WORSE
-always_shift            nonlinear   sparse_feedback          1.2  [-11.3, 12.7]         1.0000  inconclusive
+always_shift            nonlinear   abrupt_mild              1.8  [-1.5, 6.9]           1.0000  inconclusive
+always_shift            nonlinear   gradual_mild            -8.0  [-12.1, -4.0]         0.0286  better
+always_shift            nonlinear   abrupt_severe            3.6  [0.6, 8.0]            0.8036  inconclusive
+always_shift            nonlinear   gradual_severe          -8.3  [-21.1, 2.7]          1.0000  inconclusive
+always_shift            nonlinear   recurring                4.3  [-0.4, 9.2]           1.0000  inconclusive
+always_shift            nonlinear   high_noise              45.8  [30.5, 63.7]          0.0010  WORSE
+always_shift            nonlinear   sparse_feedback          1.2  [-11.3, 12.6]         1.0000  inconclusive
 always_shift            nonlinear   one_large                0.5  [-0.0, 1.4]           1.0000  inconclusive
 always_shift            nonlinear   one_small                1.0  [0.0, 2.4]            1.0000  inconclusive
 always_shift            nonlinear   one_recurring            0.1  [-6.4, 6.5]           1.0000  inconclusive
 never_shift             linear      stationary               0.0  [0.0, 0.0]            1.0000  inconclusive
 never_shift             linear      noise_burst             11.3  [-13.0, 41.5]         1.0000  inconclusive
-never_shift             linear      abrupt_mild             -0.1  [-6.0, 6.6]           1.0000  inconclusive
+never_shift             linear      abrupt_mild             -0.2  [-5.8, 6.2]           1.0000  inconclusive
 never_shift             linear      gradual_mild            -4.8  [-10.9, 1.7]          1.0000  inconclusive
 never_shift             linear      abrupt_severe          -75.7  [-99.8, -51.9]        0.0010  better
-never_shift             linear      gradual_severe        -108.8  [-271.8, 59.9]        1.0000  inconclusive
-never_shift             linear      recurring             -315.5  [-428.6, -224.6]      0.0010  better
-never_shift             linear      high_noise            -157.5  [-311.9, -39.2]       0.2678  inconclusive
+never_shift             linear      gradual_severe         -78.5  [-245.4, 88.3]        1.0000  inconclusive
+never_shift             linear      recurring             -315.5  [-428.5, -224.6]      0.0010  better
+never_shift             linear      high_noise            -157.1  [-311.2, -38.7]       0.2662  inconclusive
 never_shift             linear      sparse_feedback       -345.8  [-456.7, -243.7]      0.0010  better
 never_shift             linear      one_large              -16.1  [-19.9, -12.1]        0.0010  better
 never_shift             linear      one_small               -7.0  [-9.2, -5.3]          0.0010  better
-never_shift             linear      one_recurring         -127.6  [-184.2, -71.9]       0.0046  better
+never_shift             linear      one_recurring         -128.1  [-184.3, -72.8]       0.0042  better
 never_shift             nonlinear   stationary               0.0  [0.0, 0.1]            1.0000  inconclusive
 never_shift             nonlinear   noise_burst              5.1  [-5.5, 20.4]          1.0000  inconclusive
 never_shift             nonlinear   abrupt_mild            -43.6  [-50.2, -36.2]        0.0010  better
-never_shift             nonlinear   gradual_mild           -22.8  [-26.3, -19.2]        0.0010  better
+never_shift             nonlinear   gradual_mild           -22.5  [-26.2, -18.8]        0.0010  better
 never_shift             nonlinear   abrupt_severe         -218.7  [-240.7, -198.2]      0.0010  better
-never_shift             nonlinear   gradual_severe         -71.8  [-84.9, -59.0]        0.0010  better
-never_shift             nonlinear   recurring             -158.7  [-188.8, -128.8]      0.0010  better
-never_shift             nonlinear   high_noise            -213.9  [-259.1, -170.8]      0.0010  better
-never_shift             nonlinear   sparse_feedback       -424.0  [-476.2, -370.4]      0.0010  better
+never_shift             nonlinear   gradual_severe         -71.8  [-85.1, -58.7]        0.0010  better
+never_shift             nonlinear   recurring             -158.1  [-188.6, -128.5]      0.0010  better
+never_shift             nonlinear   high_noise            -214.0  [-259.4, -170.7]      0.0010  better
+never_shift             nonlinear   sparse_feedback       -424.0  [-476.2, -370.5]      0.0010  better
 never_shift             nonlinear   one_large              -33.9  [-37.0, -30.1]        0.0010  better
 never_shift             nonlinear   one_small               -9.0  [-10.7, -7.2]         0.0010  better
 never_shift             nonlinear   one_recurring           38.4  [28.1, 47.5]          0.0010  WORSE
 
-real	31m3.681s
-user	123m45.699s
-sys	0m0.530s
+real	32m50.962s
+user	130m45.107s
+sys	0m0.734s
