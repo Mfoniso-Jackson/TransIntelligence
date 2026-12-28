@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-five experiments below have now run. For a standalone summary of
+All thirty-six experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-five separate `RESULTS.md` files — see
+incremental updates or thirty-six separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1692,6 +1692,15 @@ domain out of ten, better in eight, and not worse than the present system at
 home. Worse than experiment 34's version where nothing changes. Full
 account: `experiments/exp35_doubting_unchecked_answers/RESULTS.md`.
 
+## 7zg. Experiment 36 — The assembled agent, with lasting effects (Phase 10)
+
+**Question.** Where actions have prices and lasting effects, does the
+integrated agent need all its parts, and does it beat a simple alternative?
+
+**Result.** Yes to both, in two simulated worlds built to exercise those
+parts. Structure inference earns least, planning most. Full account:
+`experiments/exp36_assembled_agent/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1927,7 +1936,7 @@ account: `experiments/exp35_doubting_unchecked_answers/RESULTS.md`.
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-35~~ — **done**, see §7r-7zf. Phases 7 and 8 built and
+22. ~~Experiments 21-36~~ — **done**, see §7r-7zg. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1965,7 +1974,7 @@ account: `experiments/exp35_doubting_unchecked_answers/RESULTS.md`.
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-five experiments are now done** (§5-7zf). If this program is
+- **All thirty-six experiments are now done** (§5-7zg). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

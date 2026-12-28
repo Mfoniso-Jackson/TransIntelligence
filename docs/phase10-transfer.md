@@ -3,8 +3,26 @@
 **Status: milestone reached, in simulation.** The governors did not transfer
 (experiment 33). Their simpler successor, which expects gradual change,
 narrowly missed the milestone (experiment 34) and then reached it
-(experiment 35). It is the recommended model manager. Still untested:
-actions with lasting effects, and real data.
+(experiment 35). It is the recommended model manager. Inside the full agent it
+also works where actions have lasting effects (experiment 36). Still
+untested: real data.
+
+## Experiment 36: the assembled agent, where actions have lasting effects
+
+Two new worlds, stock-keeping and machine upkeep. Regret as a percentage of
+random play's:
+
+| | regret |
+|---|---|
+| the agent | **5.6** |
+| without structure inference / drift handling / probing / planning | 9.1 / 16.9 / 22.0 / 64.8 |
+| a simple regression on all readings, with the same planning | 8.9 (7.6 at its best in hindsight) |
+| Q-learning; discounted LinUCB, one step ahead | 42.7; 68.4 |
+
+Every part earns its place, and none costs a measurable amount where it
+should be useless. The worlds were built to exercise these parts, so this
+does not show how often real problems need them. Full account:
+[experiment 36](../experiments/exp36_assembled_agent/RESULTS.md).
 
 ## Experiment 35: doubting answers that have not been checked
 
@@ -63,6 +81,11 @@ The plan that followed: [phase10-blueprint.md](phase10-blueprint.md).
   change, serving whichever has predicted best; and `ShortLivedAnswers`,
   which lets `SelfModelInvestigator` use its growing uncertainty.
 - `environments/domains/generated.py`: eleven kinds of generated domain.
+- `transintelligence/planning/values.py`: `LookaheadValues`, which judges an
+  action by the rewards along the way, not only by where a plan ends.
+- `transintelligence/meta_intelligence/planned_investigation.py`:
+  `PlannedInvestigator`, probing by what an action is worth from here on.
+- `environments/domains/lasting.py`: the worlds of experiment 36.
 - `experiments/exp34_expecting_drift/players.py`: one loop in which every
   method plays every place, at home or away.
 
