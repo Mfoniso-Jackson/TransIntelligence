@@ -749,6 +749,20 @@ only open a challenge, a likelihood test for promotion, and recall of
 retired models. RL-CD was not implemented as a baseline, so no claim is
 made against it. The experimental findings are the contribution.**
 
+## 7b. Learning in a changing world (Experiment 33, Phase 10)
+
+- **Forgetting smoothly.** Russac, Vernade, Cappé, *Weighted Linear Bandits
+  for Non-Stationary Environments*, NeurIPS 2019. Discounted regression
+  with an optimism bonus. Reimplemented here with an estimated noise level;
+  it beat the project's governors in three domains out of three.
+- **Detecting change and restarting.** Besson, Kaufmann, Maillard, Seznec,
+  *Efficient Change-Point Detection for Tackling Piecewise-Stationary
+  Bandits*, JMLR 23(77), 2022. `PerActionGovernor` belongs to this family;
+  they were not compared, so no claim is made against it.
+
+**Classification: established theory. That a method developed in one family
+of environments lost its advantage elsewhere is this project's finding.**
+
 ## 8. Frame semantics (linguistics) — motivating analogy only
 
 - Fillmore, *Frame Semantics*, 1982 (and the earlier *The Case for Case*,

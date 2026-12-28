@@ -11,6 +11,9 @@ well-calibrated detector in 13 of 24 settings and lost in 1
 separately, beat it in 22 and lost in none (experiment 30), given the
 right functional form.
 
+**This holds only for the home environments.** In three new domains neither
+governor kept its advantage ([experiment 33](../experiments/exp33_transfer/RESULTS.md)).
+
 Mechanism: `transintelligence/meta_intelligence/controller.py` and
 `per_action.py`. Unless it says otherwise, "the governor" below is the
 former.
@@ -159,9 +162,11 @@ This rests on one family of synthetic environments.
 
 ## Next
 
-Test all of this in a different domain (Phase 10). It is **not tested**:
-everything above comes from one family of environments, and carrying over
-between its linear and nonlinear versions is not evidence for transfer.
+In three other domains (Phase 10, experiment 33) the governors' advantage
+**did not carry over**, and discounted LinUCB beat them in all three. The
+likely reason, still untested, is that those domains change a little all
+the time, while the governors look for sudden changes. Next: a governor
+that expects both ([phase10-blueprint.md](phase10-blueprint.md)).
 
 Phase 9 has had **three tests**. No self-model helped
 `AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one

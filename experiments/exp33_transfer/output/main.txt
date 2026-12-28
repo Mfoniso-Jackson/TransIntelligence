@@ -1,0 +1,81 @@
+regret [95% CI], in the domain's own units; as a share of random play's; retries; revisions
+order_routing  random                    26630 [24747, 28422]   100.0%      0      0
+order_routing  never_adapts               7648 [6257, 9237]      28.7%      0      0
+order_routing  reset                      6599 [5844, 7401]      24.8%      0     12
+order_routing  governor                   7469 [6279, 8671]      28.0%      0     12
+order_routing  per_action                 6196 [5251, 7222]      23.3%      0     18
+order_routing  learn_moves                6038 [5139, 6957]      22.7%      0     18
+order_routing  self_model                 4532 [3847, 5332]      17.0%    396     23
+order_routing  self_model_learn_moves     4613 [3912, 5355]      17.3%    398     24
+order_routing  linucb_home                3542 [3308, 3801]      13.3%      0      0
+order_routing  linucb_tuned_here          3591 [3258, 3973]      13.5%      0      0
+congestion     random                    18901 [16966, 20779]   100.0%      0      0
+congestion     never_adapts               6504 [5544, 7627]      34.4%      0      0
+congestion     reset                      7078 [6130, 8047]      37.4%      0      9
+congestion     governor                   7127 [6157, 8103]      37.7%      0      6
+congestion     per_action                 9195 [7708, 10746]     48.6%      0     26
+congestion     learn_moves                9024 [7574, 10406]     47.7%      0     24
+congestion     self_model                 6963 [6044, 7814]      36.8%    479     33
+congestion     self_model_learn_moves     7281 [6279, 8187]      38.5%    490     34
+congestion     linucb_home                4397 [4004, 4811]      23.3%      0      0
+congestion     linucb_tuned_here          4151 [3760, 4551]      22.0%      0      0
+sources        random                     2610 [2532, 2686]     100.0%      0      0
+sources        never_adapts               1386 [1210, 1561]      53.1%      0      0
+sources        reset                       841 [757, 927]        32.2%      0      8
+sources        governor                   1233 [1070, 1391]      47.3%      0      6
+sources        per_action                 1178 [1059, 1308]      45.1%      0    108
+sources        learn_moves                1111 [977, 1280]       42.6%      0    119
+sources        self_model                  875 [765, 981]        33.5%    674    105
+sources        self_model_learn_moves      846 [711, 983]        32.4%    708    107
+sources        linucb_home                 411 [388, 432]        15.7%      0      0
+sources        linucb_tuned_here           393 [358, 428]        15.1%      0      0
+
+=== paired differences in regret (Holm over all lines) ===
+H1  per_action             - governor          order_routing    -1273 [-2498, -15]      -17.0%  upper   -0.2%  p=1.0000  inconclusive
+H1  per_action             - governor          congestion        2069 [1139, 3013]       29.0%  upper   42.3%  p=0.0075  WORSE
+H1  per_action             - governor          sources            -56 [-269, 170]        -4.5%  upper   13.8%  p=1.0000  inconclusive
+H2  self_model             - per_action        order_routing    -1664 [-2641, -732]     -26.9%  upper  -11.8%  p=0.0412  better
+H2  self_model             - per_action        congestion       -2232 [-3226, -1342]    -24.3%  upper  -14.6%  p=0.0007  better
+H2  self_model             - per_action        sources           -303 [-481, -152]      -25.7%  upper  -12.9%  p=0.0101  better
+H3  self_model             - reset             order_routing    -2067 [-2917, -1220]    -31.3%  upper  -18.5%  p=0.0042  better
+H3  self_model             - reset             congestion        -115 [-770, 558]        -1.6%  upper    7.9%  p=1.0000  inconclusive
+H3  self_model             - reset             sources             34 [-65, 136]          4.0%  upper   16.1%  p=1.0000  inconclusive
+H4  self_model             - linucb_home       order_routing      990 [398, 1626]        27.9%  upper   45.9%  p=0.0492  WORSE
+H4  self_model             - linucb_home       congestion        2566 [1941, 3181]       58.4%  upper   72.3%  p=0.0007  WORSE
+H4  self_model             - linucb_home       sources            464 [362, 565]        113.1%  upper  137.7%  p=0.0007  WORSE
+H5  self_model             - linucb_tuned_here order_routing      941 [374, 1544]        26.2%  upper   43.0%  p=0.0665  inconclusive
+H5  self_model             - linucb_tuned_here congestion        2812 [2177, 3438]       67.8%  upper   82.8%  p=0.0007  WORSE
+H5  self_model             - linucb_tuned_here sources            482 [386, 575]        122.8%  upper  146.3%  p=0.0007  WORSE
+--  self_model             - never_adapts      order_routing    -3116 [-4324, -2003]    -40.7%  upper  -26.2%  p=0.0016  better
+--  self_model             - never_adapts      congestion         459 [-427, 1220]        7.1%  upper   18.8%  p=1.0000  inconclusive
+--  self_model             - never_adapts      sources           -511 [-698, -317]      -36.9%  upper  -22.9%  p=0.0012  better
+--  governor               - reset             order_routing      870 [-167, 2023]       13.2%  upper   30.7%  p=1.0000  inconclusive
+--  governor               - reset             congestion          49 [-660, 856]         0.7%  upper   12.1%  p=1.0000  inconclusive
+--  governor               - reset             sources            392 [241, 538]         46.6%  upper   63.9%  p=0.0012  WORSE
+--  governor               - never_adapts      order_routing     -179 [-1533, 1224]      -2.3%  upper   16.0%  p=1.0000  inconclusive
+--  governor               - never_adapts      congestion         623 [-398, 1634]        9.6%  upper   25.1%  p=1.0000  inconclusive
+--  governor               - never_adapts      sources           -153 [-322, 21]        -11.0%  upper    1.6%  p=1.0000  inconclusive
+--  learn_moves            - per_action        order_routing     -158 [-808, 530]        -2.5%  upper    8.6%  p=1.0000  inconclusive
+--  learn_moves            - per_action        congestion        -172 [-872, 358]        -1.9%  upper    3.9%  p=1.0000  inconclusive
+--  learn_moves            - per_action        sources            -66 [-233, 111]        -5.6%  upper    9.5%  p=1.0000  inconclusive
+--  self_model_learn_moves - self_model        order_routing       81 [-317, 482]         1.8%  upper   10.6%  p=1.0000  inconclusive
+--  self_model_learn_moves - self_model        congestion         318 [-41, 701]          4.6%  upper   10.1%  p=1.0000  inconclusive
+--  self_model_learn_moves - self_model        sources            -30 [-136, 75]         -3.4%  upper    8.5%  p=1.0000  inconclusive
+--  self_model_learn_moves - linucb_home       order_routing     1071 [477, 1706]        30.2%  upper   48.2%  p=0.0378  WORSE
+--  self_model_learn_moves - linucb_home       congestion        2884 [2129, 3593]       65.6%  upper   81.7%  p=0.0007  WORSE
+--  self_model_learn_moves - linucb_home       sources            435 [310, 562]        105.9%  upper  136.9%  p=0.0007  WORSE
+--  linucb_home            - linucb_tuned_here order_routing      -49 [-266, 163]        -1.4%  upper    4.5%  p=1.0000  inconclusive
+--  linucb_home            - linucb_tuned_here congestion         247 [122, 367]          5.9%  upper    8.8%  p=0.0244  WORSE
+--  linucb_home            - linucb_tuned_here sources             18 [-7, 43]            4.6%  upper   10.9%  p=1.0000  inconclusive
+
+=== H6: at home, regret over long lives ===
+linear     all       self_model   4981   per_action   6452   linucb_home   7670   difference -2690 [-2901, -2474] -35.1%  p=0.0000
+linear     same_two  self_model   1721   per_action   1849   linucb_home   3057   difference -1336 [-1441, -1229] -43.7%  p=0.0000
+linear     any_one   self_model   1097   per_action   1355   linucb_home   2287   difference -1190 [-1306, -1076] -52.0%  p=0.0000
+linear     handover  self_model   1901   per_action   2468   linucb_home   3650   difference -1749 [-1955, -1551] -47.9%  p=0.0000
+linear     mean      self_model   2425   per_action   3031   linucb_home   4166   difference -1741 [-1824, -1652] -41.8%  p=0.0000
+nonlinear  all       self_model   2362   per_action   3040   linucb_home   7718   difference -5356 [-5528, -5210] -69.4%  p=0.0000
+nonlinear  same_two  self_model    829   per_action    790   linucb_home   5488   difference -4660 [-4868, -4474] -84.9%  p=0.0000
+nonlinear  any_one   self_model    548   per_action    623   linucb_home   5663   difference -5116 [-5383, -4864] -90.3%  p=0.0000
+nonlinear  handover  self_model    870   per_action    949   linucb_home   5329   difference -4460 [-4636, -4272] -83.7%  p=0.0000
+nonlinear  mean      self_model   1152   per_action   1350   linucb_home   6050   difference -4898 [-5002, -4789] -81.0%  p=0.0000

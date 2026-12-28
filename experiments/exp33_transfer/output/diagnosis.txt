@@ -1,0 +1,22 @@
+mean regret, seeds 1000-1007    order_routing     congestion        sources
+never_adapts                             6444           5415           1649
+reset                                    6118           6153           1022
+window 200                               7691           7407            830
+window 400                               6982           5762            649
+window 800                               6587           5637            667
+per_action                               5765          11231           1111
+per_action, evidence 20                  6624           8410           1162
+per_action, last 100                     5469           8368            928
+per_action, last 50                      5970           8578            771
+self_model                               4268           6034            831
+self_model, last 100                     4399           6734            847
+self_model, last 50                      3647           6706            616
+no fading, no bonus                      6643           4984           1683
+no fading, bonus 1                       5819           4576           1217
+fading, no bonus                         3648           3984            485
+fading, bonus 0.5                        3321           3762            333
+own fading .99, no bonus                 4298           4554            852
+own fading .98, no bonus                 3714           4357            920
+own fading .95, no bonus                 4309           4825            775
+own fading .98, bonus 1                  3785           4726            718
+own fading .98, bonus 2                  4169           5331            659

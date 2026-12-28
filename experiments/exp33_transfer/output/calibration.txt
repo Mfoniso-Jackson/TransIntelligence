@@ -29,6 +29,3 @@ chosen for order_routing: (0.99, 0.5)
 chosen for congestion: (0.995, 1.0)
 chosen for sources: (0.99, 0.25)
 
-real	0m23.739s
-user	1m22.555s
-sys	0m0.114s

@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Thirty-two falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
+A working core that represents entities, relationships, observations, states, contexts, and reference frames, then performs basic geometric and relative reasoning with traceable results. Thirty-three falsifiable experiments have run against the reference-frame-conditioning hypothesis and related claims (see `docs/research-agenda.md`, summarized in `docs/findings.md`).
 
 Three pre-Phase-4 loose ends from this milestone are now closed too: `ObservationStore`/`ObservationQuery` (`transintelligence/core/observations/`) gained list-valued entity/property filters, `max_confidence`, `limit`, and two aggregation helpers (`latest_per_entity`, `group_by_entity`); `ReferenceFrame` gained a `validate()` method (structural sanity checks -- non-empty name/domain, non-inverted `time_window` -- returned as a tuple of issue strings, the same non-raising, traceable-output convention `VerificationResult`/`CalibrationResult` already use, not an exception); and `examples/growth_demo.py`/`examples/property_demo.py` were added alongside the existing finance/knowledge demos, exercising the `domains/growth/` and `domains/property/` adapters that already existed but had no runnable example.
 
@@ -40,7 +40,7 @@ Phase 8 (meta-intelligence) is implemented: beliefs, assumption checks, separate
 
 After Phase 8, in order of expected value:
 
-1. Phase 10 (cross-domain transfer): **not tested**, and the largest gap in the evidence. The kernel is domain-neutral by construction, which is not evidence of transfer.
+1. Phase 10 (cross-domain transfer): **tested once, mostly negative** (experiment 33, [phase10-transfer.md](phase10-transfer.md)). The self-model carried over to three new domains. The governor did not, and a standard method beat the combination in all three. Next is a governor that also expects gradual change (experiment 34). The full plan is [phase10-blueprint.md](phase10-blueprint.md).
 2. Done: suspension that mistook noise for change (experiment 24), investigation that overpaid when nothing changed (experiment 25), tests of single-action changes and priced revisions (experiment 26), revising only what changed, at a known price (experiment 27), detecting and revising each action separately (experiment 30), learning whether changes are constant moves (experiment 31), and a self-model that pays its way (Phase 9, experiment 32, [phase9-self-model.md](phase9-self-model.md)).
 
 The state of the reasoning kernel before Phase 7:

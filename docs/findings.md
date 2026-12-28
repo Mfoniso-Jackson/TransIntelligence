@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-two experiments in
+A standalone summary of what the first thirty-three experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-two `RESULTS.md` files and the
+who wants the result without reading thirty-three `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1119,10 +1119,20 @@ record beat fixed assumptions in one environment and not in the other.
 
 → [experiments/exp32_self_model_per_action/RESULTS.md](../experiments/exp32_self_model_per_action/RESULTS.md)
 
+## Experiment 33 — Does any of it carry over to other domains?
+
+**Mostly not.** In three new domains with frozen settings, the self-model
+still cut regret by 24 to 27%. The per-action governor's advantage did not
+carry over, and the two together had 28 to 113% more regret than
+discounted LinUCB, a standard method, which they beat at home. Exploratory
+checks point to steady change, which the governors are not built for.
+
+→ [experiments/exp33_transfer/RESULTS.md](../experiments/exp33_transfer/RESULTS.md)
+
 ## What isn't tested yet
 
-- Governance when some but not all actions change, or outside one family
-  of synthetic environments. Whether
+- Transfer to domains with larger states or lasting effects of actions,
+  and to real data. Whether learning in one domain helps in another. Whether
   investigation reduces unnecessary model updates (RQ4).
 
 - A learned-embedding baseline that matches prior art's actual mechanism
@@ -1220,5 +1230,6 @@ record beat fixed assumptions in one environment and not in the other.
   regime-adaptation with the nonlinear dynamics model (experiment 15)
   remains untested.
 - The master context's remaining later phases: strange loops (Phase 9)
-  still has no agreed measurement, and cross-domain transfer of the
-  assembled architecture (Phase 10) has not been tested.
+  has only had a narrow self-model tested (experiments 28, 29, 32, 33), and
+  transfer of the *assembled* architecture (Phase 10) has not been tested:
+  experiment 33 tested its governance and self-model.
