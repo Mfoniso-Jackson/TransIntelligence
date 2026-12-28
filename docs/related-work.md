@@ -760,6 +760,17 @@ made against it. The experimental findings are the contribution.**
   Bandits*, JMLR 23(77), 2022. `PerActionGovernor` belongs to this family;
   they were not compared, so no claim is made against it.
 
+- **Forgetting by window.** Cheung, Simchi-Levi, Zhu, *Learning to Optimize
+  under Non-Stationarity*, AISTATS 2019. The second rival in experiment 34.
+- **Filters at several rates of change.** Harrison, Stevens, *Bayesian
+  Forecasting*, 1976; Raftery, Kárný, Ettler, *Online Prediction Under Model
+  Uncertainty via Dynamic Model Averaging*, Technometrics 52(1), 2010.
+  `DriftingModelManager` picks one rate where they average over several.
+- **Kalman filters for changing bandits.** Xu et al., *Thompson Sampling in
+  Dynamic Systems for Contextual Bandit Problems*, arXiv:1310.5008, 2013.
+  Close to experiment 34's method, which differs in learning the rate and in
+  how it decides to retry. Not compared, so no claim is made against it.
+
 **Classification: established theory. That a method developed in one family
 of environments lost its advantage elsewhere is this project's finding.**
 

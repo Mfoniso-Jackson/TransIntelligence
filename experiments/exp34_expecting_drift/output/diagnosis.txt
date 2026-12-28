@@ -1,0 +1,12 @@
+mean regret, seeds 1000-1003    drift_probe  shared_only
+home/all/linear                        3679         4684
+home/same_two/linear                   1039         1300
+home/any_one/linear                     756         1386
+home/handover/linear                   1125         1691
+home/all/nonlinear                     1467         1562
+home/same_two/nonlinear                 537          633
+home/any_one/nonlinear                  353          440
+home/handover/nonlinear                 549          643
+order_routing                          2041         2209
+congestion                             4394         4260
+sources                                 304          407

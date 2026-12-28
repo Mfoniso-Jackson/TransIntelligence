@@ -14,7 +14,7 @@ last few outcomes. After a sudden change the fast filters are briefly the
 best predictors, so no separate change detector is needed.
 
 The parts are established: dynamic linear models with several candidate
-settings (Harrison and Stevens, 1976; West and Harrison, 1997).
+settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 """
 from __future__ import annotations
 

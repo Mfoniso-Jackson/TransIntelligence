@@ -163,10 +163,11 @@ This rests on one family of synthetic environments.
 ## Next
 
 In three other domains (Phase 10, experiment 33) the governors' advantage
-**did not carry over**, and discounted LinUCB beat them in all three. The
-likely reason, still untested, is that those domains change a little all
-the time, while the governors look for sudden changes. Next: a governor
-that expects both ([phase10-blueprint.md](phase10-blueprint.md)).
+**did not carry over**, and discounted LinUCB beat them in all three. Those
+domains change a little all the time, while the governors look for sudden
+changes. `DriftingModelManager`, which expects drift, beat them at home and
+away ([experiment 34](../experiments/exp34_expecting_drift/RESULTS.md)). It
+missed one part of its adoption rule and is an option, not the default.
 
 Phase 9 has had **three tests**. No self-model helped
 `AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one
