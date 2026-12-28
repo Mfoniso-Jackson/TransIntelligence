@@ -21,8 +21,10 @@ Evidence: experiments [21](../experiments/exp21_adaptive_model_revision/RESULTS.
 [26](../experiments/exp26_local_and_costly_revision/RESULTS.md),
 [27](../experiments/exp27_local_and_priced_revision/RESULTS.md),
 [28](../experiments/exp28_self_model/RESULTS.md),
-[29](../experiments/exp29_long_lived_self_model/RESULTS.md) and
-[30](../experiments/exp30_per_action_governor/RESULTS.md). Experiments
+[29](../experiments/exp29_long_lived_self_model/RESULTS.md),
+[30](../experiments/exp30_per_action_governor/RESULTS.md),
+[31](../experiments/exp31_learning_how_worlds_change/RESULTS.md) and
+[32](../experiments/exp32_self_model_per_action/RESULTS.md). Experiments
 21, 22, 23 and 25 used the governor's earlier suspension rule, and all
 before 27 replaced the whole model at once.
 
@@ -113,13 +115,18 @@ Further results:
   significantly worse. Keeping old data shifted by the observed move helps
   when changes are constant moves, and costs 50% more regret in linear
   worlds where they are not (experiment 30).
+- **Learn how the world changes, given time.** With `learn_moves=True` the
+  governor infers from its own record whether changes are constant moves,
+  and over long lives does about as well as the better fixed rule. In
+  short linear runs learning costs 8%, so it is not the default
+  (experiment 31).
 
 ## When to use it
 
 | Situation | Suggested |
 |---|---|
 | Little or mild change expected | Do not adapt |
-| The functional form is known, and actions can change separately | `PerActionGovernor`; with `keep_shifted=False` if changes are not constant moves |
+| The functional form is known, and actions can change separately | `PerActionGovernor`; with `keep_shifted=False` if changes are not constant moves, or `learn_moves=True` for a long life in a world whose changes are unknown |
 | Clear changes, old regimes do not return, simplicity matters | Reset with a detector calibrated on settled errors |
 | Regimes return, noise bursts, or late or sparse feedback | Governor |
 | The functional form is in doubt | Governor, given alternative forms |
@@ -148,17 +155,15 @@ This rests on one family of synthetic environments.
 - About 1.2 false revisions per noise burst, against about 0.1.
 - It cannot compare functional forms, recall retired models or price a
   revision, and does not use the model registry.
-- It is told, not taught, whether changes are constant moves.
+- By default it is told, not taught, that changes are constant moves.
 
 ## Next
 
-Let `PerActionGovernor` learn whether changes are constant moves, then
-repeat the self-model test on it.
+Test all of this in a different domain (Phase 10). It is **not tested**:
+everything above comes from one family of environments, and carrying over
+between its linear and nonlinear versions is not evidence for transfer.
 
-Phase 9 has had **two tests**, and neither self-model was adopted
-([phase9-self-model.md](phase9-self-model.md)). The test corrected an
-earlier reading of the failures above: the governor is not mainly late
-under high noise. After switching it goes on trusting answers it has not
-checked since the change. Phase 10 (transfer across domains) is **not
-tested**. Carrying over between linear and nonlinear versions of one
-environment is not evidence for it.
+Phase 9 has had **three tests**. No self-model helped
+`AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one
+cut regret by 20% and 15% over long lives, and is adopted for use with it
+([phase9-self-model.md](phase9-self-model.md)).

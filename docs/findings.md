@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty experiments in
+A standalone summary of what the first thirty-two experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty `RESULTS.md` files and the
+who wants the result without reading thirty-two `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1100,6 +1100,24 @@ In linear worlds where they are not, the assumption costs 50% more regret
 than doing without it.
 
 → [experiments/exp30_per_action_governor/RESULTS.md](../experiments/exp30_per_action_governor/RESULTS.md)
+
+## Experiment 31 — Can the governor learn how its world changes?
+
+**Yes, given time.** From its own record it learned whether changes were
+constant moves, and over long lives did about as well as the better fixed
+rule in each kind of world. In short linear runs learning cost 8%, so by
+the rule fixed in advance it is an option, not the default.
+
+→ [experiments/exp31_learning_how_worlds_change/RESULTS.md](../experiments/exp31_learning_how_worlds_change/RESULTS.md)
+
+## Experiment 32 — Does a self-model help a governor quick enough to use it?
+
+**Yes.** The self-model that gained nothing in experiment 29 cut regret by
+20% and 15% over long lives on the per-action governor, and beat a simple
+retry rule. It costs a little where changes are mild. Learning from its
+record beat fixed assumptions in one environment and not in the other.
+
+→ [experiments/exp32_self_model_per_action/RESULTS.md](../experiments/exp32_self_model_per_action/RESULTS.md)
 
 ## What isn't tested yet
 
