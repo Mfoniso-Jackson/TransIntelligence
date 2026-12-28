@@ -77,7 +77,8 @@ def _job(job) -> dict[str, float]:
 
 def hindsight(here, warmup: int = 100) -> dict[str, float]:
     """Two references that see every option's outcome: the best single
-    option, and whichever was best in the hour before."""
+    option, and whichever was best in the 360 steps before: an hour on the
+    links, but no fixed time for clicks, whose steps are showings."""
     d = here.domain
     steps = range(warmup, d.n_steps)
     best = [max(d.sign * d.levels[a][t] for a in d.actions) for t in steps]
@@ -123,7 +124,7 @@ def main() -> None:
     print("\n=== clicks: mean regret in clicks per 100 showings (share of retries) ===")
     for c in shown:
         retries = f"  ({mean(out[c, w]['retries'] for w in PLACES if w[0] == 'clicks'):.2%})" if c in NAMES else ""
-        print(c.ljust(18) + f"{mean(clicks(c)):8.2f}   by block " + " ".join(f"{v:.1f}" for v in clicks(c)) + retries)
+        print(c.replace("last_hours_best", "last_360_best").ljust(18) + f"{mean(clicks(c)):8.2f}   by block " + " ".join(f"{v:.1f}" for v in clicks(c)) + retries)
     print("best topic's clicks per 100:", round(100 * abs(mean(r["level"] for w, r in seen.items() if w[0] == "clicks")), 1),
           "steps per block:", [PLACES["clicks", b].domain.n_steps for b in range(N_CLICK_BLOCKS)])
 

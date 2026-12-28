@@ -119,6 +119,8 @@ links, 10 for clicks. Holm over all twelve comparisons.
 
 ## Limitations
 
+- For clicks, the line `last_hours_best` in `output/run.txt` covers the last 360
+  showings, not an hour. The script now labels it so; it is not used above.
 - One cloud region, 2018 to 2019, and one app. Zones share links; consecutive
   blocks are not fully independent.
 - The datasets' summaries were known when the hypotheses were written.
