@@ -1,0 +1,65 @@
+Central-Frankfurt: via London, direct, via Ireland, via Paris, via NVirginia, via Ohio; 18 blocks
+Central-NCalifornia: via Ohio, direct, via NVirginia, via Oregon, via Ireland, via London; 18 blocks
+Central-Tokyo: direct, via Oregon, via NVirginia, via Ohio, via NCalifornia, via Seoul; 18 blocks
+Frankfurt-NCalifornia: direct, via Ohio, via Paris, via NVirginia, via London, via Ireland; 18 blocks
+Frankfurt-Tokyo: via Singapore, direct, via Mumbai, via Paris, via London, via Ireland; 18 blocks
+NCalifornia-Tokyo: direct, via Oregon, via Seoul, via Ohio, via NVirginia, via Central; 18 blocks
+
+=== routes: regret in % of the best route's latency ===
+                       Central-Frankfurt    Central-NCalifornia          Central-Tokyo  Frankfurt-NCalifornia        Frankfurt-Tokyo      NCalifornia-Tokyo     mean  worst block
+robust                             0.254                  0.342                  0.395                  0.128                  0.268                  0.006    0.232        1.222
+doubting                           0.295                  0.408                  0.924                  0.117                  0.319                  1.248    0.552        0.938
+linucb_away                        0.413                  0.463                  0.328                  0.152                  0.237                  0.019    0.269        0.774
+linucb_long                        0.472                  0.399                  0.033                  0.150                  0.302                  0.004    0.227        0.495
+window_linucb                      0.686                  0.701                  0.204                  0.268                  0.263                  0.268    0.398        1.178
+glr                                0.338                  0.468                  2.867                  0.494                  0.749                  0.538    0.909        2.951
+dal                                0.545                  0.631                  0.363                  0.179                  0.435                  0.009    0.360        1.314
+dal_printed                        0.385                  0.526                  0.360                  0.175                  0.408                  0.000    0.309        1.316
+average                            0.571                  0.520                  0.121                  0.471                  0.727                  0.043    0.409        0.689
+random                             5.317                 69.732                 16.611                  3.921                  1.803                 63.577   26.827       27.587
+best_single                        0.435                  0.498                  0.020                  0.147                  0.449                  0.000    0.258        0.715
+last_hours_best                    0.194                  0.138                  0.022                  0.030                  0.248                  0.000    0.105        0.224
+best route's latency, us: {'Central-Frankfurt': 98687, 'Central-NCalifornia': 74538, 'Central-Tokyo': 154487, 'Frankfurt-NCalifornia': 144276, 'Frankfurt-Tokyo': 237957, 'NCalifornia-Tokyo': 108138}
+
+=== domains without a state: share of random play's regret ===
+                           robust       doubting    linucb_away    linucb_long  window_linucb            glr            dal    dal_printed        average         random
+cycles                       5.7%           7.3%          12.1%          18.1%          10.1%          13.3%          13.5%          16.4%          20.8%         100.0%
+swaps                        7.8%          10.8%          12.0%          25.8%          11.6%          20.0%          22.3%          26.2%          38.1%         100.0%
+shocks                       8.6%           6.8%          19.5%          17.3%          10.3%          10.3%           7.3%           9.4%           8.2%         100.0%
+bursts                       4.3%           5.6%           7.9%          13.6%           9.2%          11.6%           9.8%          15.5%          17.0%         100.0%
+mixed                       10.4%           9.2%           9.4%          14.5%           9.5%          11.5%          13.8%          16.3%          38.4%         100.0%
+state_irrelevant             3.7%           4.9%           7.3%          12.5%           7.4%           9.7%           8.6%          13.8%          16.4%         100.0%
+ramps                        7.2%           9.8%           8.6%          19.6%          11.5%          15.1%          12.0%          31.0%          26.4%         100.0%
+outages                      5.1%           5.3%          10.1%          11.9%          10.5%          19.1%          12.2%          10.7%          29.6%         100.0%
+speeding_up                  3.5%           3.7%           5.6%           7.3%           6.3%           7.6%           6.2%           8.8%           9.4%         100.0%
+still                        1.5%           1.4%           1.2%           0.6%           1.8%           2.0%           2.0%           1.6%           2.9%         100.0%
+mean of nine                 6.3%           7.1%          10.3%          15.6%           9.6%          13.1%          11.7%          16.4%          22.7%         100.0%
+
+=== hypotheses (Holm over these lines) ===
+H1 routes: robust - glr                               -74.5% [-118.7%,  -38.0%]  p=0.0006  better       not worse
+H1 routes: robust - dal                               -35.6% [ -55.4%,  -20.2%]  p=0.0004  better       not worse
+H2 routes: robust - linucb_away                       -13.7% [ -56.6%,   39.5%]  p=1.0000  inconclusive NOT SHOWN
+H2 routes: robust - linucb_long                         2.5% [ -36.9%,   58.8%]  p=1.0000  inconclusive NOT SHOWN
+H2 routes: robust - window_linucb                     -41.7% [ -78.8%,   -2.5%]  p=0.1408  inconclusive not worse
+H3 domains: doubting - glr                            -46.3% [ -51.6%,  -41.0%]  p=0.0002  better       not worse
+H3 domains: doubting - dal                            -39.9% [ -45.6%,  -34.3%]  p=0.0002  better       not worse
+H4 domains: doubting - linucb_away                    -31.4% [ -38.8%,  -24.0%]  p=0.0002  better       not worse
+
+=== others (Holm over these lines) ===
+routes: robust - dal_printed                          -24.9% [ -46.6%,   -5.3%]  p=0.0845  inconclusive not worse
+routes: robust - average                              -43.3% [ -71.9%,   -3.0%]  p=0.0845  inconclusive not worse
+routes: robust - doubting                             -57.9% [ -82.2%,  -31.6%]  p=0.0037  better       not worse
+routes: robust - best_single                          -10.1% [ -48.7%,   38.2%]  p=0.7250  inconclusive NOT SHOWN
+domains: doubting - dal_printed                       -57.1% [ -63.7%,  -50.8%]  p=0.0003  better       not worse
+domains: doubting - window_linucb                     -26.5% [ -32.3%,  -20.2%]  p=0.0003  better       not worse
+domains: doubting - average                           -68.9% [ -77.0%,  -61.4%]  p=0.0003  better       not worse
+domains: doubting - robust                             12.7% [   6.3%,   19.6%]  p=0.0022  WORSE        NOT SHOWN
+swaps: doubting - glr                                 -46.0% [ -63.1%,  -30.2%]  p=0.0003  better       not worse
+swaps: doubting - dal                                 -51.5% [ -64.8%,  -38.8%]  p=0.0003  better       not worse
+outages: doubting - glr                               -72.1% [ -85.4%,  -58.2%]  p=0.0003  better       not worse
+outages: doubting - dal                               -56.1% [ -66.3%,  -46.3%]  p=0.0003  better       not worse
+mixed: doubting - glr                                 -20.0% [ -33.4%,   -6.7%]  p=0.0141  better       not worse
+mixed: doubting - dal                                 -33.0% [ -48.5%,  -17.2%]  p=0.0003  better       not worse
+still: doubting - glr                                 -33.1% [ -42.0%,  -24.1%]  p=0.0003  better       not worse
+still: doubting - dal                                 -31.9% [ -43.9%,  -18.9%]  p=0.0003  better       not worse
+

@@ -1,0 +1,4 @@
+mean worth x 100      steady   decline    dearer    topics       all
+rebuilt                56.79     55.13     55.69     57.22     56.21
+author's               56.80     55.14     55.68     57.29     56.23
+author's - rebuilt: +0.02 [+0.01, +0.03], p=0.014, 10 streams

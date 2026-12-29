@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All forty-one experiments below have now run. For a standalone summary of
+All forty-two experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or forty-one separate `RESULTS.md` files — see
+incremental updates or forty-two separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1767,6 +1767,18 @@ lead is not significant. A follow-up with a fairer rival found that a running av
 from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20 corrected). Full account:
 `experiments/exp41_test_first/RESULTS.md`.
 
+## 7zm. Experiment 42 — Rivals in their authors' own code (Phase 10)
+
+**Question.** Does the manager hold up against published rivals we did not write?
+
+**Result.** Our manager against two published methods for changing conditions, one of them in its
+author's code, and ParetoBandit's own code against our rebuild. The rebuild was fair (56.23 and 56.21 points).
+In simulated domains the manager had 46% less regret than GLR-klUCB and 40% less than DAL (rebuilt; no code was found),
+and stayed ahead when they were tuned on the test itself. On new real routes it beat both as
+tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**: discounted LinUCB is level (+2.5% [-36.9, +58.8]).
+One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again. Full account:
+`experiments/exp42_authors_code/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -2002,7 +2014,7 @@ from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-41~~ — **done**, see §7r-7zl. Phases 7 and 8 built and
+22. ~~Experiments 21-42~~ — **done**, see §7r-7zm. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -2040,7 +2052,7 @@ from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All forty-one experiments are now done** (§5-7zl). If this program is
+- **All forty-two experiments are now done** (§5-7zm). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

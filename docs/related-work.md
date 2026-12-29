@@ -786,6 +786,8 @@ Search of December 2026, for experiments 34 to 41 (abstracts read, unless noted)
   [arXiv:2102.05406](https://arxiv.org/abs/2102.05406), and a practical form in Gerogiannis et al. (DAL), [arXiv:2501.19401](https://arxiv.org/abs/2501.19401).
   Neighbours: Urteaga, Wiggins, [arXiv:1808.02933](https://arxiv.org/abs/1808.02933); Gornet, Sinopoli, [arXiv:2405.09584](https://arxiv.org/abs/2405.09584);
   Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587).
+  Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild) were run in experiment 42. Urteaga and Wiggins also learn unknown
+  dynamics, which is close to ours; not run.
 - **Nor is the retry rule.** It is a knowledge gradient (Ryzhov, Powell, Frazier, Operations Research 60(1), 2012, from search results). Seeking
   less of what soon goes out of date is the idea of predictive sampling (Liu, Van Roy, Xu, AISTATS 2023, [arXiv:2205.01970](https://arxiv.org/abs/2205.01970)).
 - **Agents that combine causal structure with adaptation** exist: Feng et al. (FANS-RL), NeurIPS 2022, [arXiv:2203.16582](https://arxiv.org/abs/2203.16582);
@@ -876,7 +878,7 @@ methods."**
 | Nonlinear dynamics + regime-adaptation (Experiment 19, Phase 6) | Page 1954; Pearl, Glymour & Jewell 2016 (both already cited) — no new citation, a synthesis | Established theory in full for every component — the contribution is a mechanistically-explained negative-under-mild-shift finding (a nonlinear model's cold-start cost) and a measured, only-partly-explained detection-reliability degradation, neither predictable from experiments 13 or 15 alone |
 | Noise sweep confirming experiment 16's compounding hypothesis (Experiment 20, Phase 6) | No new citation — a direct manipulation of experiment 16's own already-stated mechanism | Not new theory — the contribution is the first direct, positive confirmation of experiment 16's central hypothesis (the persistent multi-step-planning gap scales ~17-21x with environment noise), with detection reliability tracked as a confound control |
 | Competing-model governance, priced investigation (Experiments 21-23, Phase 8) | Doya et al. 2002; da Silva et al. 2006; Gama et al. 2014; Wald 1945; Ville 1939; Dawid 1984; Howard 1966 | Established theory for every mechanism — the combination is our synthesis, the mixed experimental results are the contribution |
-| Drift tracking, retrying, choosing AI models (Experiments 33-41, Phase 10) | Magill 1965; Raftery et al. 2010; Russac et al. 2019; Cheung et al. 2019; Wei & Luo 2021; Ryzhov et al. 2012; Liu et al. 2023; Taberner-Miller 2026 | Established theory for every mechanism — the contribution is the record of what survived away from home |
+| Drift tracking, retrying, choosing AI models (Experiments 33-42, Phase 10) | Magill 1965; Raftery et al. 2010; Russac et al. 2019; Cheung et al. 2019; Wei & Luo 2021; Ryzhov et al. 2012; Liu et al. 2023; Taberner-Miller 2026 | Established theory for every mechanism — the contribution is the record of what survived away from home |
 | Frame-dependence detection | Arjovsky et al. 2019; arXiv:2010.05761; Zhou et al. 2023; Wang et al. 2022 | Established theory; current `sensitivity()` is a naive baseline against it |
 | Geometric reasoning over non-physical spaces | Bronstein et al. 2021 | Established theory, directly prior art |
 | Cross-domain structural transfer | Gentner 1983; Lake & Baroni 2018/2023 | Established distinctions; TransIntelligence's specific transfer claim is a hypothesis |

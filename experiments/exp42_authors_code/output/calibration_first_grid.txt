@@ -1,0 +1,65 @@
+
+geometric mean regret                              simulated    virginia     domains       links         all
+ours for links                                         47.12    15071.75      334.52      842.75      619.35
+ours for domains                                       47.73    22923.12      347.31     1045.96      724.29
+linucb_long                                           102.48     7643.87      907.64      885.08      892.54
+dal as printed                                        118.95     7874.92      772.87      967.86      897.93
+dal scaled, bonus 0.4 explore 30.0 strict 0.1         118.14     9589.96      916.85     1064.41     1012.76
+dal scaled, bonus 0.4 explore 30.0 strict 1.0         165.66     7615.79     1012.00     1123.21     1084.85
+dal scaled, bonus 4.0 explore 30.0 strict 0.1          91.74    19078.25      781.14     1322.95     1109.87
+dal scaled, bonus 4.0 explore 30.0 strict 1.0         128.32    14122.33      810.81     1346.15     1136.85
+dal scaled, bonus 4.0 explore 30.0 strict 0.3         127.14    16849.54      821.12     1463.65     1207.15
+dal scaled, bonus 0.4 explore 30.0 strict 0.3         163.28    11353.96     1020.56     1361.58     1236.83
+linucb_away                                            64.48    63133.17      483.86     2017.57     1253.51
+average, fade 0.99                                    168.76    10014.17     1262.91     1299.99     1287.51
+glr bernoulli, spread 2 bonus 0.1 explore 0.1         170.09    12266.38     1075.59     1444.43     1309.22
+average, fade 0.995                                   221.57     9099.83     1151.76     1419.96     1324.25
+average, fade 1.0                                     281.70     6751.75     1250.96     1379.13     1335.01
+glr bernoulli, spread 2 bonus 0.3 explore 0.1         152.62    15523.87     1045.62     1539.22     1353.08
+glr bernoulli, spread 4 bonus 0.1 explore 0.1         157.74    19093.13      924.71     1735.42     1406.93
+average, fade 0.98                                    204.98    12386.29     1190.48     1593.41     1445.86
+glr bernoulli, spread 2 bonus 1.0 explore 0.1         125.13    28096.83      978.47     1875.03     1509.57
+dal scaled, bonus 0.4 explore 100.0 strict 0.1        111.10    46015.50      743.16     2261.07     1560.40
+dal scaled, bonus 4.0 explore 100.0 strict 0.3        123.52    39024.88      873.88     2195.55     1615.03
+dal scaled, bonus 0.4 explore 100.0 strict 0.3        134.01    31248.08     1080.21     2046.32     1653.81
+dal scaled, bonus 4.0 explore 100.0 strict 0.1         99.64    56959.67      823.80     2382.36     1672.16
+dal scaled, bonus 4.0 explore 100.0 strict 1.0        146.95    33862.92      960.41     2230.75     1684.43
+glr bernoulli, spread 4 bonus 0.3 explore 0.1         152.15    35911.62      909.09     2337.48     1706.22
+dal scaled, bonus 0.4 explore 100.0 strict 1.0        174.32    28073.33     1128.43     2212.18     1767.55
+glr bernoulli, spread 2 bonus 1.0 explore 0.3         139.82    49183.50     1131.41     2622.36     1981.53
+glr bernoulli, spread 4 bonus 0.1 explore 0.3         174.03    41449.04     1083.53     2685.74     1984.52
+glr bernoulli, spread 2 bonus 0.3 explore 0.3         178.67    38436.67     1143.63     2620.62     1987.76
+glr bernoulli, spread 2 bonus 0.1 explore 0.3         179.44    35757.29     1396.81     2533.04     2077.18
+glr gauss, bonus 3.0 explore 0.3                      140.54    79535.92      824.31     3343.34     2096.45
+glr gauss, bonus 3.0 explore 0.1                      155.40    94234.83      646.05     3826.71     2114.98
+glr bernoulli, spread 4 bonus 0.3 explore 0.3         161.00    56142.08     1104.96     3006.50     2153.56
+glr gauss, bonus 1.0 explore 0.1                      182.16    74570.29      761.37     3685.63     2178.74
+average, fade 0.998                                   188.75    51624.79     1136.93     3121.55     2229.25
+average, fade 0.95                                    169.81    71838.25     1117.78     3492.73     2389.07
+average, fade 0.999                                   247.48    51326.33     1154.14     3564.00     2447.44
+glr bernoulli, spread 4 bonus 1.0 explore 0.1         154.84    94566.63     1001.98     3826.64     2448.11
+glr gauss, bonus 1.0 explore 0.3                      174.00    98965.42      889.96     4149.66     2483.88
+glr gauss, bonus 0.3 explore 0.3                      174.81    89590.62      991.24     3957.39     2494.58
+glr gauss, bonus 0.3 explore 0.1                      213.00    88403.08      915.90     4339.37     2583.66
+glr bernoulli, spread 4 bonus 1.0 explore 0.3         166.79   106747.83     1073.79     4219.50     2673.91
+glr gauss, bonus 0.1 explore 0.1                      230.61    97420.33     1143.46     4739.89     2950.66
+glr gauss, bonus 0.1 explore 0.3                      200.27   120951.62     1113.06     4921.71     2998.59
+dal scaled, bonus 4.0 explore 300.0 strict 1.0        176.66   124624.38     1274.02     4692.18     3038.38
+glr gauss, bonus 3.0 explore 1.0                      167.69   153165.92     1207.44     5067.97     3141.80
+dal scaled, bonus 0.4 explore 300.0 strict 1.0        192.99   121253.12     1397.45     4837.47     3197.84
+dal scaled, bonus 4.0 explore 300.0 strict 0.3        163.41   178039.38     1178.63     5393.87     3248.82
+glr gauss, bonus 1.0 explore 1.0                      184.62   151305.62     1269.19     5285.23     3285.13
+glr gauss, bonus 0.3 explore 1.0                      177.89   161544.71     1267.71     5360.75     3315.06
+glr bernoulli, spread 2 bonus 0.3 explore 1.0         206.02   121219.96     1516.72     4997.32     3358.36
+glr bernoulli, spread 2 bonus 1.0 explore 1.0         192.08   127816.88     1554.84     4954.89     3367.07
+dal scaled, bonus 0.4 explore 300.0 strict 0.3        178.16   175520.42     1256.84     5591.95     3399.92
+glr bernoulli, spread 4 bonus 0.1 explore 1.0         223.89   123547.96     1466.52     5259.40     3436.00
+glr bernoulli, spread 4 bonus 0.3 explore 1.0         210.53   132681.38     1456.89     5285.15     3439.64
+glr gauss, bonus 0.1 explore 1.0                      194.25   159917.67     1363.19     5573.48     3485.54
+glr bernoulli, spread 2 bonus 0.1 explore 1.0         223.06   119477.88     1637.87     5162.41     3520.97
+glr bernoulli, spread 4 bonus 1.0 explore 1.0         212.52   168993.08     1478.47     5992.88     3758.62
+dal scaled, bonus 0.4 explore 300.0 strict 0.1        194.64   283377.38     1557.56     7426.71     4412.45
+dal scaled, bonus 4.0 explore 300.0 strict 0.1        205.59   298334.00     1705.96     7831.61     4712.20
+glr {'links': 'glr bernoulli, spread 2 bonus 0.1 explore 0.1', 'domains': 'glr gauss, bonus 3.0 explore 0.1'}
+dal scaled {'links': 'dal scaled, bonus 0.4 explore 30.0 strict 0.1', 'domains': 'dal scaled, bonus 0.4 explore 100.0 strict 0.1'}
+average {'links': 'average, fade 0.99', 'domains': 'average, fade 0.95'}
