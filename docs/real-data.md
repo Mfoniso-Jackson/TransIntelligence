@@ -104,7 +104,7 @@ card, a router trained on 30,968 prompts and scored on 6,637 others:
 - **That is a ceiling for learners, not a result of ours.** It saw every
   model's answer to every training prompt. A learner in use sees only the answer it paid for.
 - **It needs context of many numbers.** The kernel's models take one. Prompt
-  length alone gets half of the gain or less.
+  length alone gets 38% of the words' gain at 0.005, 51% at 0.01 and 77% at 0.05.
 - **Nothing changes over time in it.** Price changes or a model getting worse would have to be simulated on top.
 - Scores appear to come from an AI judge; the models are from 2024.
 - Neither dataset's page states a licence, so neither is redistributed here.
