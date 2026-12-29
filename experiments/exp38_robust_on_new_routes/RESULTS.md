@@ -119,6 +119,12 @@ Holm over all thirteen comparisons.
 - Every route is measured in the data, so in this setting one could simply
   measure; the experiment is about what to do where one cannot.
 
+- The cap leaves an outlier's say in the choice of rate to `worst_surprise` (25).
+  A review of pull request 11 suggested limiting it as tightly. On simulated long-tailed
+  links that looked better on 8 seeds, but not on 32 new ones (regret 77
+  against 62 with frequent shifts, p = .09; 18 against 19 with rare ones), so it was left. Calibration
+  used only 4 seeds per simulated cell and is as noisy.
+
 ## Future experiments
 
 1. Learn how long an answer stays useful, instead of setting it (20 or 60).

@@ -21,7 +21,9 @@ the answers themselves alone.
 
 `outlier_limit` caps what one outcome can teach, for noise with a long tail
 such as response times (experiment 38). Not for right-or-wrong outcomes:
-rare successes would look like outliers.
+rare successes would look like outliers. It does not limit an outlier's say
+in which rate serves, since large errors are also how a real change shows;
+`worst_surprise` limits that, separately and more loosely.
 
 The parts are established: dynamic linear models with several candidate
 settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
