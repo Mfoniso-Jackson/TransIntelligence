@@ -65,7 +65,8 @@ def sprout(folder: str, split: str):
 
 class OnlyTables(pickle.Unpickler):
     def find_class(self, module: str, name: str):
-        module = module.replace("numpy.core", "numpy._core")
+        if hasattr(np, "_core"):  # numpy 2 moved it
+            module = module.replace("numpy.core", "numpy._core")
         if (module.split(".")[0], name) in {("pandas", "DataFrame"), ("pandas", "BlockManager"), ("pandas", "_unpickle_block"), ("pandas", "_new_Index"),
                                             ("pandas", "Index"), ("pandas", "RangeIndex"), ("numpy", "_reconstruct"), ("numpy", "ndarray"),
                                             ("numpy", "dtype"), ("numpy", "_frombuffer"), ("builtins", "slice")}:
