@@ -6,6 +6,9 @@ between four AWS regions the revised manager is not worse than any of three
 LinUCB versions, by the margin set beforehand, and better than one of them.
 It is worse than before in some simulated domains, so it does not become the default.
 
+> **Added after experiment 42.** On routes between four other regions this was not repeated: discounted LinUCB was level with `robust`.
+> The text below is unchanged. See [experiment 42](../exp42_authors_code/RESULTS.md).
+
 ## Hypothesis
 
 Set before any method had met these routes (commit `d03959d`). "Not worse":

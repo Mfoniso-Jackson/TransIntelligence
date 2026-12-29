@@ -1,0 +1,13 @@
+links per end: {'Central': 14, 'Frankfurt': 14, 'NCalifornia': 14, 'Tokyo': 14}
+Central-Frankfurt   198 hours, best changes 53 times; best single 98930, best each hour 98198 us
+    via London 98339 (best 42%), direct 99804 (best 23%), via Ireland 99996 (best 35%), via Paris 101112 (best 0%), via NVirginia 102704 (best 0%), via Ohio 120084 (best 0%)
+Central-NCalifornia 230 hours, best changes 7 times; best single 76137, best each hour 74234 us
+    via Ohio 73492 (best 72%), direct 76078 (best 28%), via NVirginia 76560 (best 0%), via Oregon 86862 (best 0%), via Ireland 222167 (best 0%), via London 222995 (best 0%)
+Central-Tokyo       168 hours, best changes 0 times; best single 154993, best each hour 154993 us
+    direct 154886 (best 100%), via Oregon 166317 (best 0%), via NVirginia 177793 (best 0%), via Ohio 179405 (best 0%), via NCalifornia 183199 (best 0%), via Seoul 217103 (best 0%)
+Frankfurt-NCalifornia197 hours, best changes 19 times; best single 146269, best each hour 145908 us
+    direct 144048 (best 84%), via Ohio 145979 (best 3%), via Paris 146072 (best 1%), via NVirginia 147048 (best 2%), via London 147801 (best 11%), via Ireland 167377 (best 0%)
+Frankfurt-Tokyo     193 hours, best changes 81 times; best single 236163, best each hour 232880 us
+    via Singapore 233025 (best 32%), via Mumbai 233162 (best 20%), direct 233776 (best 31%), via Paris 237194 (best 15%), via London 244153 (best 2%), via Ireland 245336 (best 1%)
+NCalifornia-Tokyo   217 hours, best changes 0 times; best single 107872, best each hour 107872 us
+    direct 107091 (best 100%), via Oregon 121154 (best 0%), via Seoul 169270 (best 0%), via Ohio 205299 (best 0%), via NVirginia 221928 (best 0%), via Central 230963 (best 0%)

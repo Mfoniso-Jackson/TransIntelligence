@@ -1,0 +1,9 @@
+robust: mean regret 9469 us; steps on each route: {'direct': 15, 'via Oregon': 42862, 'via Ohio': 4, 'via NCalifornia': 3, 'via NVirginia': 2}
+  direct in the warm-up, ms: [154, 154, 154, 154, 154, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156]
+  its next tries, ms: [252, 243, 241, 253, 240, 244, 239, 249, 231, 240, 253, 227, 246, 241, 226], steps [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]
+  tried 15 times after the warm-up, last at step 74, first after step 200: None
+doubting: mean regret 3186 us; steps on each route: {'direct': 29102, 'via Oregon': 13773, 'via Ohio': 6, 'via NVirginia': 2, 'via NCalifornia': 3}
+  direct in the warm-up, ms: [154, 154, 154, 154, 154, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156]
+  its next tries, ms: [252, 243, 154, 154, 154, 154, 154, 154, 154, 156, 156, 156, 156, 156, 154], steps [60, 61, 2069, 2070, 2071, 2072, 2073, 2074, 2075, 2076, 2077, 2078, 2079, 2080, 2081]
+  tried 29102 times after the warm-up, last at step 42945, first after step 200: 2069
+mean level over the block, ms: {'direct': 154.7, 'via Oregon': 164.2, 'via NVirginia': 183.2, 'via Ohio': 178.9, 'via NCalifornia': 183.0, 'via Seoul': 217.5}

@@ -23,7 +23,8 @@ Most public data fails the third or fourth.
 | LLM provider latency (llmlatency.dev) | all measured together | yes | a little | 39 to 158 daily values per region | no; better with the raw probes |
 | Yahoo Today Module (R6) | random | not checked | said to | 45.8 million rows | needs an application by the user |
 
-Candidates not examined: CALM's eleven other regions, GeoCables (daily values), the
+CALM's Central Canada, Frankfurt, North California and Tokyo became the test of [experiment 42](../experiments/exp42_authors_code/RESULTS.md) and are used up.
+Candidates not examined: CALM's seven other regions, GeoCables (daily values), the
 Vienna drive tests.
 
 ## AWS links, Virginia

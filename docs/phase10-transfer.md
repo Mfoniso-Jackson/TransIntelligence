@@ -6,7 +6,18 @@ narrowly missed the milestone (experiment 34) and then reached it
 (experiment 35). It is the recommended model manager. Inside the full agent it
 also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
-manager held its own on new real routes (experiment 38).
+manager held its own on new real routes (experiment 38), which a second set of
+routes did not repeat: discounted LinUCB is level there (experiment 42).
+
+## Experiment 42: rivals in their authors' own code
+
+Our manager against two published methods for changing conditions, one of them in its
+author's code, and ParetoBandit's own code against our rebuild. The rebuild was fair (56.23 and 56.21 points).
+In simulated domains the manager had 46% less regret than GLR-klUCB and 40% less than DAL (rebuilt; no code was found),
+and stayed ahead when they were tuned on the test itself. On new real routes it beat both as
+tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**: discounted LinUCB is level (+2.5% [-36.9, +58.8]).
+One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
+[Full account](../experiments/exp42_authors_code/RESULTS.md).
 
 ## Experiment 41: testing the models first
 

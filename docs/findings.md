@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first forty-one experiments in
+A standalone summary of what the first forty-two experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading forty-one `RESULTS.md` files and the
+who wants the result without reading forty-two `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1220,6 +1220,17 @@ lead is not significant. A follow-up with a fairer rival found that a running av
 from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20 corrected).
 
 → [experiments/exp41_test_first/RESULTS.md](../experiments/exp41_test_first/RESULTS.md)
+
+## Experiment 42 — Rivals in their authors' own code
+
+Our manager against two published methods for changing conditions, one of them in its
+author's code, and ParetoBandit's own code against our rebuild. The rebuild was fair (56.23 and 56.21 points).
+In simulated domains the manager had 46% less regret than GLR-klUCB and 40% less than DAL (rebuilt; no code was found),
+and stayed ahead when they were tuned on the test itself. On new real routes it beat both as
+tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**: discounted LinUCB is level (+2.5% [-36.9, +58.8]).
+One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
+
+→ [experiments/exp42_authors_code/RESULTS.md](../experiments/exp42_authors_code/RESULTS.md)
 
 ## What isn't tested yet
 
