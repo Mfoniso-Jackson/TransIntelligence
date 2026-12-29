@@ -74,3 +74,26 @@ def test_world_keeps_the_sample_apart_and_changes_only_the_stream():
     assert (decline.worth[:third] == steady.worth[:third]).all() and decline.worth[third:2 * third, best].mean() < steady.worth[third:2 * third, best].mean()
     assert np.allclose(dearer.bill[third:, best], 5 * steady.bill[third:, best]) and np.allclose(steady.sample_bill, 0.1 * data[2][rows[:SAMPLE]][:, some].sum(1))
     assert all((a == b).all() for a, b in zip(data, before))
+
+
+def test_the_learning_retest_uses_answers_between_tests():
+    from experiments.exp41_test_first.followup import RetestLearning
+    p = RetestLearning(2, 2, 100, 50, 5, 1.0, 1.0, True)
+    p.start(np.zeros((4, 2)), np.array([[1.0, 0.8]] * 4))
+    assert p.model == 0
+    for t in range(4):
+        p.observe(np.zeros(2), 0, 0.0, t)
+    assert p.model == 1 and p.total == pytest.approx([4.0, 3.2]) and p.weight == pytest.approx([8.0, 4.0])
+
+
+def test_the_suggested_retest_only_switches_after_a_round():
+    from experiments.exp41_test_first.followup import RetestLearning
+    p = RetestLearning(2, 2, 100, 50, 2, 0.5, 1.0, False)
+    p.start(np.zeros((4, 2)), np.array([[1.0, 0.8]] * 4))
+    for t in range(50):
+        p.observe(np.zeros(2), 0, 0.0, t)
+    assert p.model == 0
+    p.observe_all(np.array([0.0, 0.8]), 50)
+    assert p.model == 0
+    p.observe_all(np.array([0.0, 0.8]), 51)
+    assert p.model == 1
