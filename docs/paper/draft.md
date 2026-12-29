@@ -90,8 +90,9 @@ short batch of trials and the last few states seen, exceeds what the retry gives
 state, and dynamic programming over the learned effects.
 
 **Rules.** For each experiment, hypotheses, seeds, settings and the decision they lead to were committed to version
-control before evaluation. Seeds or data used for tuning were not used for testing; each real data set was used as a
-test once. Differences are paired by seed, block or stream, with bootstrap 95% intervals and permutation tests, corrected by Holm's
+control before evaluation. In the committed comparisons, seeds or data used for tuning were not used for testing, and each real data set was used as a
+test once. Checks made afterwards do not have that separation: a rival given its best setting on the test data (Table 2, section 6), and the
+repaired rule of experiment 41, which met data already used. They are marked where they appear. Differences are paired by seed, block or stream, with bootstrap 95% intervals and permutation tests, corrected by Holm's
 method within an experiment. "Not worse" means that the interval excludes a loss of 10%, or 0.5 points in section 6.
 Commits, failures and corrections are in the repository.
 
