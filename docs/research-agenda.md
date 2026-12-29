@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-eight experiments below have now run. For a standalone summary of
+All thirty-nine experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-eight separate `RESULTS.md` files — see
+incremental updates or thirty-nine separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1726,6 +1726,19 @@ comes from two of six pairs of regions. It was 7% worse in simulated domains, so
 recommended for one-step choices like these and is **not the default**. Full account:
 `experiments/exp38_robust_on_new_routes/RESULTS.md`.
 
+## 7zj. Experiment 39 — Routing questions to AI models (Phase 10)
+
+**Question.** With real context and prices, does the manager beat LinUCB?
+
+**Result.** The manager, now able to use several numbers as context, chose among 11 AI
+models for 36,497 real questions it had not been developed on. When the best
+model got worse for a while (simulated), it was clearly better than a tuned
+LinUCB; otherwise the two were level. It missed the margin for "not worse
+when steady" narrowly, so **no edge is claimed**. A LinUCB that forgets faster
+would have matched it overall: the manager's merit is not having to know that
+setting. Over the long run both beat always using the best single model. Full account:
+`experiments/exp39_routing_models/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1961,7 +1974,7 @@ recommended for one-step choices like these and is **not the default**. Full acc
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-38~~ — **done**, see §7r-7zi. Phases 7 and 8 built and
+22. ~~Experiments 21-39~~ — **done**, see §7r-7zj. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1999,7 +2012,7 @@ recommended for one-step choices like these and is **not the default**. Full acc
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-eight experiments are now done** (§5-7zi). If this program is
+- **All thirty-nine experiments are now done** (§5-7zj). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

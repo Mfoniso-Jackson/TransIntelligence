@@ -1,0 +1,11 @@
+lambda = score points one dollar per 1000 calls is worth
+lambda | best single | +length only | +dataset label | +words(ridge) | oracle | gain of words over single [se] | cost single, words
+     0 | 0.8482 openai-gpt-4o | 0.8497 | 0.8658 | 0.8564 | 0.9791 | +0.0082 [0.0035] | 5.00 3.03 score 0.848 0.856 | models used 13
+ 0.002 | 0.8382 openai-gpt-4o | 0.8388 | 0.8591 | 0.8513 | 0.9782 | +0.0131 [0.0036] | 5.00 2.43 score 0.848 0.856 | models used 13
+ 0.005 | 0.8232 openai-gpt-4o | 0.8320 | 0.8545 | 0.8463 | 0.9770 | +0.0230 [0.0037] | 5.00 1.87 score 0.848 0.856 | models used 13
+  0.01 | 0.8038 openai-gpt-4o-mini | 0.8218 | 0.8475 | 0.8388 | 0.9751 | +0.0350 [0.0043] | 0.34 1.36 score 0.807 0.852 | models used 13
+ 0.015 | 0.8021 openai-gpt-4o-mini | 0.8190 | 0.8405 | 0.8326 | 0.9736 | +0.0305 [0.0043] | 0.34 1.07 score 0.807 0.849 | models used 13
+  0.02 | 0.8004 openai-gpt-4o-mini | 0.8169 | 0.8336 | 0.8271 | 0.9723 | +0.0267 [0.0042] | 0.34 0.88 score 0.807 0.845 | models used 13
+  0.05 | 0.7901 openai-gpt-4o-mini | 0.8028 | 0.8172 | 0.8065 | 0.9659 | +0.0164 [0.0042] | 0.34 0.55 score 0.807 0.834 | models used 13
+   0.1 | 0.7731 openai-gpt-4o-mini | 0.7832 | 0.7954 | 0.7845 | 0.9562 | +0.0114 [0.0040] | 0.34 0.45 score 0.807 0.829 | models used 13
+   0.3 | 0.7047 openai-gpt-4o-mini | 0.7024 | 0.7095 | 0.7108 | 0.9261 | +0.0061 [0.0039] | 0.34 0.33 score 0.807 0.811 | models used 12

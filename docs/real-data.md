@@ -79,6 +79,43 @@ far", and "the last one that was best". The summaries above used all the
 data, so nothing may be tuned on it. Hypotheses and the smallest difference
 worth caring about come first.
 
+## Choosing an AI model for each question
+
+**Status: used in [experiment 39](../experiments/exp39_routing_models/RESULTS.md); RouterBench is no longer unseen.** Here context matters
+and options differ in price.
+
+| dataset | size | verdict |
+|---|---|---|
+| **SPROUT** | 44,241 prompts, 13 models, every model scored on every prompt, token counts | **use to develop** |
+| **RouterBench** | over 30,000 prompts, 11 models, scores and costs | **used once as the test**, after only its file structure and some prompt names had been looked at |
+| AutoBench router benchmark | 252 questions, 20 models | too few questions |
+
+Worth is score minus a price per dollar. With prices from the authors' model
+card, a router trained on 30,968 prompts and scored on 6,637 others:
+
+| a dollar per 1000 calls costs | best single model | knows prompt length | knows its words | knows its source |
+|---|---|---|---|---|
+| 0.005 | 0.823 | 0.832 | 0.846 | 0.855 |
+| 0.01 | 0.804 | 0.822 | 0.839 | 0.848 |
+| 0.05 | 0.790 | 0.803 | 0.807 | 0.817 |
+
+- **There is something to gain.** Knowing the words, a router matched the
+  best single model's score (0.849 against 0.848) at $1.07 instead of $5.00 per 1000 calls.
+- **That is a ceiling for learners, not a result of ours.** It saw every
+  model's answer to every training prompt. A learner in use sees only the answer it paid for.
+- **It needs context of many numbers.** The kernel's models took one until experiment 39. Prompt
+  length alone gets 38% of the words' gain at 0.005, 51% at 0.01 and 77% at 0.05.
+- **Nothing changes over time in it.** Price changes or a model getting worse would have to be simulated on top.
+- Scores appear to come from an AI judge; the models are from 2024.
+- Neither dataset's page states a licence, so neither is redistributed here.
+
+The field is crowded: [ParetoBandit](https://arxiv.org/abs/2604.00136)
+already combines budgets with forgetting; see also
+[BaRP](https://arxiv.org/abs/2510.07429),
+[PILOT](https://arxiv.org/abs/2508.21141) and
+[NeuralUCB routing](https://arxiv.org/abs/2603.30035). These were seen in
+search results only, not read.
+
 ## Sources and licences
 
 The data is not in this repository. Checks: `experiments/real_data_screening/`.
@@ -94,3 +131,5 @@ The data is not in this repository. Checks: `experiments/real_data_screening/`.
 - [LLM latency tracker](https://huggingface.co/datasets/llmlatency/llm-latency-tracker), CC BY 4.0.
 - Yahoo R6: [program description](https://library.mcmaster.ca/data/yahoo-webscope-program-datasets);
   non-commercial, for academics. Its site could not be reached from here.
+- SPROUT: *CARROT: A Cost Aware Rate Optimal Router*, [arXiv:2502.03261](https://arxiv.org/abs/2502.03261); [data](https://huggingface.co/datasets/CARROT-LLM-Routing/SPROUT). Prices are from a search excerpt of the authors' model card, matched by order.
+- [RouterBench](https://huggingface.co/datasets/withmartian/routerbench), [AutoBench router benchmark](https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10) (CC BY 4.0).
