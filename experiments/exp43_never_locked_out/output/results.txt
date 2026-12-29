@@ -1,0 +1,58 @@
+Ireland-Mumbai: via Paris, direct, via London, via Frankfurt, via Singapore, via NVirginia; 18 blocks
+Ireland-NVirginia: direct, via London, via Central, via Paris, via Ohio, via Frankfurt; 18 blocks
+Ireland-Oregon: direct, via Central, via NVirginia, via Ohio, via London, via NCalifornia; 18 blocks
+Mumbai-NVirginia: via Paris, direct, via London, via Frankfurt, via Ireland, via Ohio; 18 blocks
+Mumbai-Oregon: direct, via Singapore, via Tokyo, via NCalifornia, via London, via Ireland; 17 blocks
+NVirginia-Oregon: direct, via Ohio, via NCalifornia, via Central, via Ireland, via London; 18 blocks
+
+=== real routes: regret in % of the best route's latency ===
+                      Ireland-Mumbai  Ireland-NVirginia     Ireland-Oregon   Mumbai-NVirginia      Mumbai-Oregon   NVirginia-Oregon     mean  worst block  worst single
+floored                        0.152              0.020              0.058              0.041              0.145              0.448    0.144        0.269         1.039  retries 3.01%
+doubting                       0.251              0.025              0.112              0.162              0.298              0.798    0.273        0.624         2.614  retries 2.25%
+robust                         0.145              0.053              0.222              0.094              0.324              0.572    0.235        0.876         2.151  retries 2.63%
+robust floored                 0.123              0.009              0.041              0.031              0.102              0.421    0.121        0.224         0.883  retries 3.40%
+linucb 0.99                    0.515              0.004              0.419              0.081              0.595              1.271    0.477        1.706         6.776  retries 0.00%
+linucb 0.995                   0.572              0.002              0.476              0.128              0.610              0.908    0.445        1.237         4.592  retries 0.00%
+linucb 0.998                   0.435              0.002              0.389              0.177              0.302              0.949    0.374        1.727         5.323  retries 0.00%
+random                        37.329             29.651             11.988              4.778              8.688             59.310   25.474       28.488        65.237  retries 0.00%
+best_single                    0.172              0.001              0.091              0.073              0.280              0.607    0.203        0.541         3.198
+last_hours_best                0.130              0.001              0.042              0.028              0.133              0.320    0.108        0.276         1.166
+best route's latency, us: {'Ireland-Mumbai': 120546, 'Ireland-NVirginia': 70188, 'Ireland-Oregon': 132446, 'Mumbai-NVirginia': 182542, 'Mumbai-Oregon': 221069, 'NVirginia-Oregon': 77706}
+
+=== simulations: share of random play's regret ===
+                           floored        doubting  robust floored     linucb 0.99    linucb 0.995    linucb 0.998
+cycles                       7.14%           6.96%           7.35%           8.89%          11.16%          16.43%
+swaps                       12.78%          11.44%          12.31%          12.13%          16.24%          26.79%
+shocks                       9.16%           8.82%          12.72%          17.20%          22.13%          17.82%
+bursts                       4.62%           5.27%           5.17%           7.49%           7.51%          11.82%
+mixed                       12.71%          11.98%          18.94%          14.05%          12.53%          14.52%
+state_irrelevant             5.29%           5.31%           5.85%           7.55%           8.37%          14.23%
+ramps                        7.75%           7.99%           6.60%           7.07%           8.19%          17.42%
+outages                      7.46%           7.24%           7.59%          10.81%          10.20%          12.06%
+tilts                        9.39%           9.78%          10.11%          12.02%          14.27%          18.50%
+speeding_up                  5.30%           5.29%           6.17%           7.44%           6.70%           6.66%
+still                        4.38%           4.38%           5.46%           7.23%           4.81%           3.49%
+mean of ten                  8.16%           8.01%           9.28%          10.46%          11.73%          15.62%
+early spell                  2.43%           5.21%           2.91%           5.17%           5.08%           6.75%
+
+=== hypotheses (Holm over these lines) ===
+H1 routes: floored - doubting                         -47.4% [ -64.4%,  -31.0%]  p=0.0002  better       not worse
+H2 domains: floored - doubting                          1.9% [  -1.4%,    5.1%]  p=0.2749  inconclusive not worse
+H3 early spell: floored - doubting                    -53.3% [ -87.9%,  -26.6%]  p=0.0002  better       not worse
+H3 early spell: floored - linucb 0.99                 -53.0% [ -74.1%,  -33.9%]  p=0.0002  better       not worse
+H3 early spell: floored - linucb 0.995                -52.1% [ -79.8%,  -30.0%]  p=0.0002  better       not worse
+H3 early spell: floored - linucb 0.998                -64.0% [ -94.9%,  -40.0%]  p=0.0002  better       not worse
+H4 routes: floored - linucb 0.99                      -69.9% [-111.5%,  -35.9%]  p=0.0002  better       not worse
+H4 routes: floored - linucb 0.995                     -67.7% [-104.4%,  -33.5%]  p=0.0004  better       not worse
+H4 routes: floored - linucb 0.998                     -61.6% [-111.9%,  -20.7%]  p=0.0052  better       not worse
+
+=== others (Holm over these lines) ===
+routes: floored - robust                              -38.8% [ -74.4%,  -11.4%]  p=0.0233  better       not worse
+routes: floored - robust floored                       18.7% [  13.6%,   23.8%]  p=0.0002  WORSE        NOT SHOWN
+routes: floored - best_single                         -29.1% [ -54.6%,   -7.5%]  p=0.0378  better       not worse
+routes: robust floored - robust                       -48.4% [ -84.1%,  -21.5%]  p=0.0004  better       not worse
+still: floored - doubting                              -0.1% [  -2.3%,    2.1%]  p=0.9327  inconclusive not worse
+domains: floored - linucb 0.99                        -22.0% [ -25.8%,  -18.2%]  p=0.0002  better       not worse
+domains: floored - linucb 0.995                       -30.4% [ -34.6%,  -26.0%]  p=0.0002  better       not worse
+domains: floored - linucb 0.998                       -47.8% [ -56.0%,  -39.9%]  p=0.0002  better       not worse
+

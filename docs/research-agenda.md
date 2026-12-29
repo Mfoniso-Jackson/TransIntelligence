@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All forty-two experiments below have now run. For a standalone summary of
+All forty-three experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or forty-two separate `RESULTS.md` files — see
+incremental updates or forty-three separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1779,6 +1779,17 @@ tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again. Full account:
 `experiments/exp42_authors_code/RESULTS.md`.
 
+## 7zn. Experiment 43 — Never locked out (Phase 10)
+
+**Question.** Can the manager be kept from leaving the best option for good, and at what cost?
+
+**Result.** After a bad spell the manager could leave the best option for good (experiment 42). `BoundedRechecks` looks again soon
+after a bad surprise, then ever less often, and retries every option within a small budget. On six new pairs of real
+regions that halved the manager's regret (-47% [-64, -31]) and put it 62 to 70% below three discounted LinUCBs, all
+significant; the lead holds, at 49%, over LinUCB tuned on the test data. In ten simulated domains it cost nothing detectable (+1.9% [-1.4, +5.1]).
+It is the first significant lead over every simple rival we named on real data, from one provider, and is worth about 0.2% of latency. Full account:
+`experiments/exp43_never_locked_out/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -2052,7 +2063,7 @@ One five-day block shows a defect: after a slow spell at the start, the manager 
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All forty-two experiments are now done** (§5-7zm). If this program is
+- **All forty-three experiments are now done** (§5-7zn). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

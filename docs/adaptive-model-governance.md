@@ -171,7 +171,7 @@ one fix it also matched or beat discounted LinUCB in ten kinds of changing
 domain ([experiment 35](../experiments/exp35_doubting_unchecked_answers/RESULTS.md)),
 and is now the recommended manager. On real network data a differently tuned LinUCB did better (experiment 37);
 with `outlier_limit=3` and `ShortLivedAnswers(60)` the manager was not worse
-on new routes (experiment 38). Those settings are for one-step choices with
+on new routes (experiment 38), and with `BoundedRechecks` better (experiment 43). Those settings are for one-step choices with
 slow change and long-tailed noise, not for right-or-wrong outcomes. For those, and for contexts of several
 numbers (`ContextForm`), `own_memory=0`, `least_doubt=3e-4` and
 `prior_variance=1` did much better (experiment 39); for choosing AI models
