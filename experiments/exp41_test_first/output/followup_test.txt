@@ -1,0 +1,16 @@
+=== mean worth x 100 after bills, 17 streams ===
+                         steady   topics  decline   dearer     all
+manager                   58.75    58.37    57.30    56.49   57.73
+learns                    58.20    58.50    56.41    56.18   57.32
+commit                    58.08    58.08    51.55    52.14   54.96
+retest                    57.49    57.51    56.35    55.97   56.83
+retest, suggested         57.65    57.18    52.84    54.41   55.52
+retest, learning          58.59    57.99    56.19    56.14   57.23
+
+=== difference in points [95% CI], Holm within this table ===
+H1 real answers: manager - retest, suggested           +1.15 [+0.66, +1.66]  p=0.0035  better
+H2 all kinds: manager - retest, suggested              +2.21 [+1.43, +2.94]  p=0.0007  better
+H1 real answers: manager - retest, learning            +0.28 [-0.23, +0.90]  p=1.0000  inconclusive
+H2 all kinds: manager - retest, learning               +0.50 [+0.06, +1.07]  p=0.2045  inconclusive
+H1 real answers: learns - retest, learning             +0.06 [-0.49, +0.77]  p=1.0000  inconclusive
+H2 all kinds: learns - retest, learning                +0.09 [-0.41, +0.74]  p=1.0000  inconclusive

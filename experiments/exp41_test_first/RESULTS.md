@@ -6,6 +6,12 @@ point of the manager, which is not a significant difference. By the rule
 set beforehand, **model routing is not pursued as a product.** When the best
 model declined or got dearer, going on learning was clearly worth it.
 
+> **Corrected afterwards.** `retest` ignored answers it had paid for, which
+> made it a weak rival. A fairer one, a simple rule that keeps the leading
+> model while it goes on doing well, is **not significantly behind the manager, even with
+> simulated change**. See [the follow-up](#follow-up-a-fairer-retest). The text and
+> tables elsewhere are as first written. The decision is unchanged, and firmer.
+
 ## Hypothesis
 
 Set before any outcome of the test data was seen (commit `2a40254`). Worth in
@@ -93,6 +99,38 @@ advantage of a point is not excluded, nor is none.
   by 0.41 with each at its own sample, which partly reflects the smaller bill: with the same 20 questions
   the lead is 0.25 [-0.10, +0.61], not significant.
 - **A small sample first seems to help the manager:** +1.1 points, bill included (p = .07 after correction).
+
+## Follow-up: a fairer `retest`
+
+Found by an automated review, after the results. `followup.py` was committed before its run on the
+test data, but the test data were no longer unseen: this corrects a rival and is not a new
+test. Outputs: `output/followup_develop.txt`, `output/followup_test.txt`. The unchanged methods
+reproduced their scores.
+
+- `retest, suggested`: the original settings, with the answers between tests added in.
+- `retest, learning`: also forgets a little, and may switch at any time. Of 60 settings the best
+  in development **never tests again**: 20 sample questions, then the best mean so
+  far, forgetting 0.5% a step. It does not read the question.
+
+| | steady | topics | decline | dearer | all |
+|---|---|---|---|---|---|
+| manager | 58.8 | 58.4 | 57.3 | 56.5 | 57.7 |
+| `learns` | 58.2 | 58.5 | 56.4 | 56.2 | 57.3 |
+| **`retest, learning`** | 58.6 | 58.0 | 56.2 | 56.1 | 57.2 |
+| `retest`, as first run | 57.5 | 57.5 | 56.4 | 56.0 | 56.8 |
+| `retest, suggested` | 57.6 | 57.2 | 52.8 | 54.4 | 55.5 |
+
+| manager better than | real answers only | all four kinds |
+|---|---|---|
+| `retest, suggested` | +1.15 [+0.66, +1.66], p = .004 | +2.21 [+1.43, +2.94], p = .0007 |
+| `retest, learning` | +0.28 [-0.23, +0.90], p = 1 | +0.50 [+0.06, +1.07], p = .20 |
+
+p-values are Holm-adjusted over six comparisons. The suggested version did worse than the original: old answers of the model
+in use outweigh the new tests, so it notices a decline late. Forgetting and free switching cure that.
+
+**What changes.** "Learning on is insurance" still holds against committing for good.
+But a running average gives nearly all of it. The manager's advantage over the best simple
+rule is about half a point and not established, with or without change.
 
 ## Limitations
 

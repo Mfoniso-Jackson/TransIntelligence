@@ -1215,8 +1215,9 @@ for it and then always using the best came within half a point of the manager
 where nothing was made to change (+0.49 [-0.24, +1.30], not significant). By the rule set
 beforehand, **model routing is not pursued as a product**. When the best model
 declined or got dearer (simulated), the manager was 4 to 6 points better than
-committing, but only about a point better than retesting now and then. It also beat a
-self-tuning LinUCB, by 0.4 points; with equal samples that lead is not significant.
+committing. It also beat a self-tuning LinUCB, by 0.4 points; with equal samples that
+lead is not significant. A follow-up with a fairer rival found that a running average, started
+from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20 corrected).
 
 → [experiments/exp41_test_first/RESULTS.md](../experiments/exp41_test_first/RESULTS.md)
 

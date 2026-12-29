@@ -68,7 +68,7 @@ def learning(every: int, again: int, keep: float, fade: float, any_time: bool):
 GRID = {(f"retest every {e}, {a}, fade {f}", m): learning(e, a, 1.0, f, True)
         for e, a, f, m in product((500, 1000, LENGTH), (10, 20), (0.99, 0.995, 0.998, 1.0), (20, 50, 100)) if e < LENGTH or a == 10}
 SUGGESTED = learning(1000, 20, 0.6, 1.0, False), 50
-# Best of 31 on the development data (`output/followup_develop.txt`). It never tests
+# Best of 60 on the development data (`output/followup_develop.txt`). It never tests
 # again: a sample of 20, then the best mean so far, forgetting 0.5% a step.
 CHOSEN = GRID["retest every 3000, 10, fade 0.995", 20], 20
 
