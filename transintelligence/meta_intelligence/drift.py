@@ -25,6 +25,9 @@ rare successes would look like outliers. It does not limit an outlier's say
 in which rate serves, since large errors are also how a real change shows;
 `worst_surprise` limits that, separately and more loosely.
 
+With a `ContextForm` the state is a tuple of numbers (experiment 39). The
+prior then does the work of early data, so one outcome makes an action known.
+
 The parts are established: dynamic linear models with several candidate
 settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 """
@@ -33,11 +36,12 @@ from __future__ import annotations
 import math
 from collections import deque
 from dataclasses import dataclass
+from operator import mul
 from typing import Hashable
 
 from transintelligence.agents.interfaces import ModelUpdate
 from transintelligence.prediction import Prediction, Transition
-from transintelligence.world_models import FunctionalForm
+from transintelligence.world_models import ContextForm, FunctionalForm
 from .controller import AnswerSource
 from .interfaces import RevisionAction
 from .self_model import SelfAssessment, SelfModel, SelfReporting
@@ -105,9 +109,44 @@ class _Filter:
         self.cov = [[c - gi * gj / total for c, gj in zip(row, gain)] for row, gi in zip(cov, gain)]
 
 
+_dot = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod: Python 3.12
+
+
+class _ContextFilter(_Filter):
+    """The same for many numbers, of which every one's effect wanders."""
+
+    __slots__ = ()
+
+    def __init__(self, p: int, rate: float, config: DriftConfig) -> None:
+        super().__init__(p, rate, config)
+        self.drift = [rate] + [rate / config.state_variance] * (p - 1)
+
+    def predict(self, x: tuple[float, ...], time: int) -> tuple[float, float]:
+        elapsed = max(time - self.time, 0)
+        variance = _dot(x, [_dot(row, x) for row in self.cov])
+        if elapsed and self.drift[0]:
+            variance += elapsed * (self.drift[0] + self.drift[1] * (_dot(x, x) - 1.0))
+        return _dot(self.mean, x), max(variance, 0.0)
+
+    def update(self, x: tuple[float, ...], y: float, time: int, limit: float = math.inf) -> None:
+        elapsed = max(time - self.time, 0)
+        self.time = max(time, self.time)
+        cov = self.cov
+        if elapsed and self.drift[0]:
+            cov = [list(row) for row in cov]  # never changed in place, so that it can be gone back to
+            for i, d in enumerate(self.drift):
+                cov[i][i] += elapsed * d
+        gain = [_dot(row, x) for row in cov]
+        total = 1.0 + _dot(gain, x)
+        most = limit * math.sqrt(total)
+        step = max(-most, min(y - _dot(self.mean, x), most)) / total
+        self.mean = [m + g * step for m, g in zip(self.mean, gain)]
+        self.cov = [[c - share * g for c, g in zip(row, gain)] for row, share in zip(cov, [g / total for g in gain])]
+
+
 class _Action:
-    def __init__(self, p: int, config: DriftConfig) -> None:
-        self.filters = [_Filter(p, rate, config) for rate in config.rates]
+    def __init__(self, p: int, config: DriftConfig, kind: type[_Filter] = _Filter) -> None:
+        self.filters = [kind(p, rate, config) for rate in config.rates]
         self.recent = [0.0] * len(config.rates)  # the action's own scores
         self.outcomes = 0
         self.chosen, self.chosen_at = 0, -1      # the serving rate, and after how many scores it was chosen
@@ -144,12 +183,14 @@ class DriftingModelManager:
 
     revised = True
 
-    def __init__(self, form: FunctionalForm = FunctionalForm.LINEAR, config: DriftConfig = DriftConfig()) -> None:
+    def __init__(self, form: FunctionalForm | ContextForm = FunctionalForm.LINEAR, config: DriftConfig = DriftConfig()) -> None:
         if not config.rates or min(config.rates) < 0:
             raise ValueError("need at least one rate, none negative")
         if config.outlier_limit is not None and config.outlier_limit <= 0:
             raise ValueError("outlier_limit must be positive")
         self.form, self.config = form, config
+        self._many = isinstance(form, ContextForm)
+        self._enough = 0 if self._many else form.n_parameters  # outcomes before an action's model is trusted
         self.time = 0
         self._actions: dict[Hashable, _Action] = {}
         self._shared = [0.0] * len(config.rates)
@@ -159,12 +200,12 @@ class DriftingModelManager:
     # -- ModelManager --------------------------------------------------
 
     def known_actions(self) -> set[Hashable]:
-        return {a for a, own in self._actions.items() if own.outcomes > self.form.n_parameters}
+        return {a for a, own in self._actions.items() if own.outcomes > self._enough}
 
     def reliable(self) -> bool:
         return bool(self.known_actions())
 
-    def predict(self, state: float, action: Hashable) -> Prediction | None:
+    def predict(self, state: float | tuple[float, ...], action: Hashable) -> Prediction | None:
         own = self._actions.get(action)
         if own is None:
             return None
@@ -173,19 +214,20 @@ class DriftingModelManager:
         noise = self._squares / self._weight
         if c.least_doubt:
             unchecked = max(self.time + 1 - own.filters[chosen].time, 0)
-            variance += unchecked * max(c.least_doubt - c.rates[chosen], 0.0) * (1.0 + state * state / c.state_variance)
+            size = _dot(state, state) if self._many else state * state
+            variance += unchecked * max(c.least_doubt - c.rates[chosen], 0.0) * (1.0 + size / c.state_variance)
         return Prediction(action, mean, math.sqrt(noise), math.sqrt(noise * variance), f"{action}/{own.outcomes}.{chosen}")
 
     def observe(self, transition: Transition) -> ModelUpdate:
         c, x, y = self.config, self.form.features(transition.state), transition.next_state
         self.time = max(self.time, transition.time)
-        own = self._actions.setdefault(transition.action, _Action(self.form.n_parameters, c))
+        own = self._actions.setdefault(transition.action, _Action(self.form.n_parameters, c, _ContextFilter if self._many else _Filter))
         if own.outcomes and transition.time < own.filters[0].time:
             # Too late to say anything about which rate predicts best now.
             if not own.learn_late(x, y, transition.time, self._error_limit()):
                 return ModelUpdate(RevisionAction.RETAIN.value, reason="outcome arrived too late to use")
         else:
-            if own.outcomes > self.form.n_parameters:
+            if own.outcomes > self._enough:
                 self._score(own, x, y, transition.time)
             own.learn(x, y, transition.time, self._error_limit())
         own.outcomes += 1
