@@ -8,6 +8,17 @@ also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
 manager held its own on new real routes (experiment 38).
 
+## Experiment 41: testing the models first
+
+On about 60,000 new questions, having every AI model answer 50 samples, paying
+for it and then always using the best came within half a point of the manager
+where nothing was made to change (+0.49 [-0.24, +1.30], not significant). By the rule set
+beforehand, **model routing is not pursued as a product**. When the best model
+declined or got dearer (simulated), the manager was 4 to 6 points better than
+committing, but only about a point better than retesting now and then. It also beat a
+self-tuning LinUCB, by 0.4 points; with equal samples that lead is not significant.
+[Full account](../experiments/exp41_test_first/RESULTS.md).
+
 ## Experiment 40: rivals built for change
 
 On 23,423 new questions with 23 newer AI models, the manager beat ParetoBandit's

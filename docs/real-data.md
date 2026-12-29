@@ -89,6 +89,7 @@ and options differ in price.
 | **SPROUT** | 44,241 prompts, 13 models, every model scored on every prompt, token counts | **use to develop** |
 | **RouterBench** | over 30,000 prompts, 11 models, scores and costs | **used once as the test**, after only its file structure and some prompt names had been looked at |
 | **LLMRouterBench** ([data](https://huggingface.co/datasets/NPULH/LLMRouterBench), [paper](https://arxiv.org/abs/2601.07206), MIT) | 23,423 questions used, 12 large and 11 small models of 2025, scores and recorded costs | **used once as the test of [experiment 40](../experiments/exp40_tougher_rivals/RESULTS.md)** |
+| **R2-Bench, EmbedLLM** (from [RoutingCompendium](https://huggingface.co/datasets/Wikit/RoutingCompendium-perf)) | about 60,000 questions, 10 and 108 models, scores; costs estimated from prices | **used once as the test of [experiment 41](../experiments/exp41_test_first/RESULTS.md)** |
 | AutoBench router benchmark | 252 questions, 20 models | too few questions |
 
 Worth is score minus a price per dollar. With prices from the authors' model

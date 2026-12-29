@@ -469,6 +469,12 @@ Changing the scores could change it.
 
 ### Recommendation
 
+> **Update after experiments 39 to 41.** This was tested on real questions and
+> AI models. Testing the models once and keeping the best was not significantly worse
+> than the manager unless something changed, and the lead over other learners
+> was under a point of 100. Model routing is therefore not pursued as a product. See
+> [experiment 41](../experiments/exp41_test_first/RESULTS.md). The original text follows.
+
 **Enterprise decisions, starting with routing requests among AI models or
 vendors [C].** Outcomes and costs are logged, mistakes are reversible, and
 rivals can be compared offline before anyone relies on it. It is the best
