@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first forty experiments in
+A standalone summary of what the first forty-one experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading forty `RESULTS.md` files and the
+who wants the result without reading forty-one `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1207,6 +1207,19 @@ points below the best single model in hindsight over 2000 questions, and
 testing the models beforehand was not tried as a rival.
 
 → [experiments/exp40_tougher_rivals/RESULTS.md](../experiments/exp40_tougher_rivals/RESULTS.md)
+
+## Experiment 41 — Testing the models first
+
+On about 60,000 new questions, having every AI model answer 50 samples, paying
+for it and then always using the best came within half a point of the manager
+where nothing was made to change (+0.49 [-0.24, +1.30], not significant). By the rule set
+beforehand, **model routing is not pursued as a product**. When the best model
+declined or got dearer (simulated), the manager was 4 to 6 points better than
+committing. It also beat a self-tuning LinUCB, by 0.4 points; with equal samples that
+lead is not significant. A follow-up with a fairer rival found that a running average, started
+from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20 corrected).
+
+→ [experiments/exp41_test_first/RESULTS.md](../experiments/exp41_test_first/RESULTS.md)
 
 ## What isn't tested yet
 

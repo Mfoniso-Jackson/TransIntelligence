@@ -1,0 +1,11 @@
+mean worth x 100, bills paid                sample   steady   topics  decline   dearer     sprout  routerben   flagship      small     all
+best_single                                      0    67.86    67.86    64.51    65.59      80.15      67.45      52.98      65.25   66.46
+random                                           0    53.55    53.55    52.56    52.87      66.26      49.47      42.32      54.48   53.13
+manager useful 5, doubt 0.001, prior 0.1        20    67.20    67.89    65.11    65.55      79.87      69.54      51.98      64.35   66.44
+manager useful 20, doubt 0.0003, prior 0.1      20    67.22    67.42    65.33    65.71      80.20      69.51      51.41      64.56   66.42
+manager useful 5, doubt 0.001, prior 0.03       20    67.17    67.50    65.43    65.55      79.76      69.37      51.80      64.72   66.41
+manager useful 5, doubt 0.001, prior 0.1        50    67.25    67.42    65.29    65.51      80.44      69.60      51.64      63.80   66.37
+manager useful 5, doubt 0.0003, prior 0.1       20    67.05    67.47    65.08    65.54      79.78      69.58      51.67      64.11   66.29
+manager useful 5, doubt 0.001, prior 0.1        10    66.97    67.43    65.09    65.49      80.04      69.75      51.13      64.06   66.24
+manager useful 5, doubt 0.001, prior 0.1         0    67.02    66.40    64.84    65.06      79.13      69.30      51.39      63.50   65.83
+manager useful 5, doubt 0.001, prior 0.1         5    66.49    66.87    64.27    64.48      79.81      68.08      50.46      63.75   65.52

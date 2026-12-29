@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All forty experiments below have now run. For a standalone summary of
+All forty-one experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or forty separate `RESULTS.md` files — see
+incremental updates or forty-one separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1753,6 +1753,20 @@ points below the best single model in hindsight over 2000 questions, and
 testing the models beforehand was not tried as a rival. Full account:
 `experiments/exp40_tougher_rivals/RESULTS.md`.
 
+## 7zl. Experiment 41 — Testing the models first (Phase 10)
+
+**Question.** Is it enough to test the models once and pick the best?
+
+**Result.** On about 60,000 new questions, having every AI model answer 50 samples, paying
+for it and then always using the best came within half a point of the manager
+where nothing was made to change (+0.49 [-0.24, +1.30], not significant). By the rule set
+beforehand, **model routing is not pursued as a product**. When the best model
+declined or got dearer (simulated), the manager was 4 to 6 points better than
+committing. It also beat a self-tuning LinUCB, by 0.4 points; with equal samples that
+lead is not significant. A follow-up with a fairer rival found that a running average, started
+from 20 samples, is within half a point even then (+0.50 [+0.06, +1.07], p = .20 corrected). Full account:
+`experiments/exp41_test_first/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1988,7 +2002,7 @@ testing the models beforehand was not tried as a rival. Full account:
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-40~~ — **done**, see §7r-7zk. Phases 7 and 8 built and
+22. ~~Experiments 21-41~~ — **done**, see §7r-7zl. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -2026,7 +2040,7 @@ testing the models beforehand was not tried as a rival. Full account:
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All forty experiments are now done** (§5-7zk). If this program is
+- **All forty-one experiments are now done** (§5-7zl). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and
