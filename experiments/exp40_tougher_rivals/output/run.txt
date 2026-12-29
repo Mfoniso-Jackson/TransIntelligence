@@ -1,0 +1,36 @@
+=== mean worth x 100, 10 streams ===
+                      steady   decline    dearer    topics   flagship      small   @0.005   @0.015    @0.05      all
+manager                57.51     55.80     56.11     57.76      50.28      63.31    60.26    57.73    52.40    56.80
+learns                 56.52     55.15     55.59     57.47      49.80      62.57    59.75    57.15    51.64    56.18
+pareto                 56.79     55.13     55.69     57.22      49.72      62.69    59.56    57.11    51.95    56.21
+pareto_published       55.89     54.46     54.85     57.34      49.25      62.03    58.72    56.64    51.54    55.64
+linucb                 56.17     54.79     55.21     57.57      49.41      62.46    59.31    56.85    51.64    55.93
+best_single            60.01     57.46     58.30     60.01      52.97      64.93    62.53    59.87    54.44    58.95
+sees_everything        60.28     58.62     59.09     60.13      53.76      65.30    62.85    60.43    55.31    59.53
+random                 48.67     47.95     47.80     48.67      42.27      54.27    50.66    49.32    44.84    48.27
+
+=== hypotheses: difference in points [95% CI], Holm within this table ===
+H1 manager - learns                          +0.62 [+0.19, +1.08]  p=0.0298  better       not worse
+H2 manager - pareto                          +0.59 [+0.32, +0.87]  p=0.0152  better       not worse
+H3 manager - linucb                          +0.86 [+0.34, +1.41]  p=0.0298  better       not worse
+
+=== by kind, manager against each: difference in points [95% CI], Holm within this table ===
+steady: manager - learns                     +0.99 [+0.38, +1.64]  p=0.1411  inconclusive not worse
+steady: manager - pareto                     +0.72 [+0.28, +1.17]  p=0.1411  inconclusive not worse
+steady: manager - linucb                     +1.34 [+0.65, +2.05]  p=0.0702  inconclusive not worse
+decline: manager - learns                    +0.65 [+0.28, +1.07]  p=0.0702  inconclusive not worse
+decline: manager - pareto                    +0.68 [+0.45, +0.92]  p=0.0190  better       not worse
+decline: manager - linucb                    +1.02 [+0.50, +1.50]  p=0.0702  inconclusive not worse
+dearer: manager - learns                     +0.52 [+0.11, +0.99]  p=0.2328  inconclusive not worse
+dearer: manager - pareto                     +0.43 [+0.18, +0.76]  p=0.0614  inconclusive not worse
+dearer: manager - linucb                     +0.90 [+0.30, +1.61]  p=0.1411  inconclusive not worse
+topics: manager - learns                     +0.30 [-0.30, +0.92]  p=0.7705  inconclusive not worse
+topics: manager - pareto                     +0.54 [+0.03, +1.05]  p=0.2451  inconclusive not worse
+topics: manager - linucb                     +0.19 [-0.41, +0.73]  p=0.7705  inconclusive not worse
+
+=== others: difference in points [95% CI], Holm within this table ===
+manager - pareto_published                   +1.16 [+0.85, +1.51]  p=0.0079  better       not worse
+learns - pareto                              -0.03 [-0.32, +0.29]  p=0.8758  inconclusive not worse
+learns - linucb                              +0.25 [-0.07, +0.55]  p=0.3298  inconclusive not worse
+manager - best_single                        -2.15 [-2.70, -1.57]  p=0.0079  WORSE        NOT SHOWN
+learns - best_single                         -2.77 [-3.20, -2.31]  p=0.0079  WORSE        NOT SHOWN

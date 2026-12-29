@@ -8,6 +8,18 @@ also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
 manager held its own on new real routes (experiment 38).
 
+## Experiment 40: rivals built for change
+
+On 23,423 new questions with 23 newer AI models, the manager beat ParetoBandit's
+learner, a LinUCB that learns its own forgetting and a retuned discounted
+LinUCB. By the rule set beforehand that is an edge, but a small one: about 0.6
+points of 100, or 18% less loss. It was largest where nothing
+changes, so knowing how fast to forget is probably not the reason. With a setting chosen in
+hindsight the self-tuning LinUCB was level. Every learner stayed 2 to 3
+points below the best single model in hindsight over 2000 questions, and
+testing the models beforehand was not tried as a rival.
+[Full account](../experiments/exp40_tougher_rivals/RESULTS.md).
+
 ## Experiment 39: choosing AI models
 
 The manager, now able to use several numbers as context, chose among 11 AI
