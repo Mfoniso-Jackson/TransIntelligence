@@ -419,6 +419,8 @@ holds up.
    that a self-model is useless on a slow governor and useful on a quick one
    (29, 32); and that it kept its value away from home when the governor
    did not (33). A proper literature search has not been done for any of them.
+   *Added December 2026: a search now covers experiments 34 to 41 ([related-work.md](related-work.md), 7b) and
+   found no new mechanism there. The three items above were not searched specifically.*
 5. **Untested:** real data, planning with governance, transfer of
    experience, comparison with most of the rivals above.
 6. **For a publishable result:** a public benchmark with held-out
