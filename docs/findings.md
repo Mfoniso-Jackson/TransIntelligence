@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-eight experiments in
+A standalone summary of what the first thirty-nine experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-eight `RESULTS.md` files and the
+who wants the result without reading thirty-nine `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1182,6 +1182,18 @@ comes from two of six pairs of regions. It was 7% worse in simulated domains, so
 recommended for one-step choices like these and is **not the default**.
 
 → [experiments/exp38_robust_on_new_routes/RESULTS.md](../experiments/exp38_robust_on_new_routes/RESULTS.md)
+
+## Experiment 39 — Which AI model should answer each question?
+
+The manager, now able to use several numbers as context, chose among 11 AI
+models for 36,497 real questions it had not been developed on. When the best
+model got worse for a while (simulated), it was clearly better than a tuned
+LinUCB; otherwise the two were level. It missed the margin for "not worse
+when steady" narrowly, so **no edge is claimed**. A LinUCB that forgets faster
+would have matched it overall: the manager's merit is not having to know that
+setting. Over the long run both beat always using the best single model.
+
+→ [experiments/exp39_routing_models/RESULTS.md](../experiments/exp39_routing_models/RESULTS.md)
 
 ## What isn't tested yet
 

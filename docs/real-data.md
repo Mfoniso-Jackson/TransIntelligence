@@ -81,13 +81,13 @@ worth caring about come first.
 
 ## Choosing an AI model for each question
 
-**Status: screened, no method of this kernel run on it.** Here context matters
+**Status: used in [experiment 39](../experiments/exp39_routing_models/RESULTS.md); RouterBench is no longer unseen.** Here context matters
 and options differ in price.
 
 | dataset | size | verdict |
 |---|---|---|
 | **SPROUT** | 44,241 prompts, 13 models, every model scored on every prompt, token counts | **use to develop** |
-| **RouterBench** | over 30,000 prompts, 11 models, scores and costs | **keep unseen as the test**; only file structure and some prompt names were looked at |
+| **RouterBench** | over 30,000 prompts, 11 models, scores and costs | **used once as the test**, after only its file structure and some prompt names had been looked at |
 | AutoBench router benchmark | 252 questions, 20 models | too few questions |
 
 Worth is score minus a price per dollar. With prices from the authors' model
@@ -103,7 +103,7 @@ card, a router trained on 30,968 prompts and scored on 6,637 others:
   best single model's score (0.849 against 0.848) at $1.07 instead of $5.00 per 1000 calls.
 - **That is a ceiling for learners, not a result of ours.** It saw every
   model's answer to every training prompt. A learner in use sees only the answer it paid for.
-- **It needs context of many numbers.** The kernel's models take one. Prompt
+- **It needs context of many numbers.** The kernel's models took one until experiment 39. Prompt
   length alone gets 38% of the words' gain at 0.005, 51% at 0.01 and 77% at 0.05.
 - **Nothing changes over time in it.** Price changes or a model getting worse would have to be simulated on top.
 - Scores appear to come from an AI judge; the models are from 2024.

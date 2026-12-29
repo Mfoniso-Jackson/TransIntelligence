@@ -8,6 +8,17 @@ also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
 manager held its own on new real routes (experiment 38).
 
+## Experiment 39: choosing AI models
+
+The manager, now able to use several numbers as context, chose among 11 AI
+models for 36,497 real questions it had not been developed on. When the best
+model got worse for a while (simulated), it was clearly better than a tuned
+LinUCB; otherwise the two were level. It missed the margin for "not worse
+when steady" narrowly, so **no edge is claimed**. A LinUCB that forgets faster
+would have matched it overall: the manager's merit is not having to know that
+setting. Over the long run both beat always using the best single model.
+[Full account](../experiments/exp39_routing_models/RESULTS.md).
+
 ## Experiment 38: a fix, on new real routes
 
 Two changes, a cap on what one outlier can teach and a longer view of what a
