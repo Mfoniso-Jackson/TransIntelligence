@@ -102,7 +102,10 @@ Each rival with its best setting *on the test data* (`hindsight.py`), which is u
 | | GLR-klUCB | DAL | LinUCB |
 |---|---|---|---|
 | routes | -13.1% [-42.9, +30.6] | -4.2% [-28.8, +25.5] | +15.9% [-30.1, +81.2] |
-| domains | -46.0% [-52.7, -39.3] | -42.7% [-49.3, -36.4] | -15.6% [-23.8, -7.8] |
+| domains | -45.2% [-50.9, -39.4] | -39.9% [-45.6, -34.3] | -16.8% [-23.3, -10.1] |
+
+*Corrected.* The domain row first used raw regret instead of this experiment's score, as an automated review noticed:
+-46.0% [-52.7, -39.3], -42.7% [-49.3, -36.4], -15.6% [-23.8, -7.8] (`output/hindsight.txt`). The right score (`hindsight_shares.py`) changes no conclusion.
 
 On routes nothing separates the good methods. H1's margins there are mostly about tuning. For GLR-klUCB, our mapping of
 outcomes to [0, 1] is part of it: six routes of very different length share one scale, and the Gaussian version, scaled to the noise, did far better.
@@ -138,5 +141,5 @@ data we could find.
 ## Future experiments
 
 1. Fix the lock-out: a retry must be worth more when it could pay for days, and one bad spell must not settle the matter. Develop in simulation with glitches at the start.
-   Routes from all eight regions are now used up as a test.
+   Routes from eight of CALM's fifteen regions are now used up as a test.
 2. Predictive sampling and a bandit over bandit, the nearest published relatives still not run.

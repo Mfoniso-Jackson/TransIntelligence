@@ -140,9 +140,9 @@ since we found no code. Both were tuned on our development data for each arena.
 
 | arena | rival | settings chosen beforehand | rival's best setting on the test data |
 |---|---|---|---|
-| simulated domains, nine kinds of change | GLR-klUCB | -46% [-52, -41] | -46% [-53, -39] |
-| | DAL (rebuilt) | -40% [-46, -34] | -43% [-49, -36] |
-| | discounted LinUCB | -31% [-39, -24] | -16% [-24, -8] |
+| simulated domains, nine kinds of change | GLR-klUCB | -46% [-52, -41] | -45% [-51, -39] |
+| | DAL (rebuilt) | -40% [-46, -34] | -40% [-46, -34] |
+| | discounted LinUCB | -31% [-39, -24] | -17% [-23, -10] |
 | real routes | GLR-klUCB | -75% [-119, -38] | -13% [-43, 31] |
 | | DAL (rebuilt) | -36% [-55, -20] | -4% [-29, 26] |
 | | discounted LinUCB | +2% [-37, 59] | +16% [-30, 81] |

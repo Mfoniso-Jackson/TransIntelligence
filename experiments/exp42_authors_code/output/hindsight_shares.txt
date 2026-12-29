@@ -1,0 +1,27 @@
+=== domains, share of random play's regret ===
+doubting                        7.1%
+linucb (0.99, 1.0)              8.5%
+linucb (0.98, 1.0)              8.5%
+linucb (0.99, 0.5)              9.6%
+dal (0.4, 30.0, 0.03)           11.7%
+linucb (0.995, 0.5)             12.3%
+dal (4.0, 30.0, 0.03)           12.7%
+glr gauss (10.0, 0.01)          12.9%
+glr gauss (3.0, 0.01)           13.0%
+glr gauss (3.0, 0.1)            13.1%
+glr gauss (10.0, 0.1)           13.2%
+dal (4.0, 100.0, 0.1)           14.3%
+linucb (0.998, 1.0)             15.6%
+glr bernoulli (4, 0.3, 0.01)    15.8%
+dal (4.0, 10.0, 0.03)           15.9%
+glr bernoulli (4, 1.0, 0.01)    17.6%
+glr bernoulli (2, 0.3, 0.01)    18.3%
+linucb (0.998, 0.5)             18.6%
+linucb (0.999, 1.0)             20.1%
+glr bernoulli (2, 0.1, 0.01)    22.3%
+dal (0.4, 10.0, 0.03)           22.6%
+dal (4.0, 100.0, 0.03)          26.1%
+random                          100.0%
+doubting - glr gauss (10.0, 0.01)                     -45.2% [ -50.9%,  -39.4%]  p=0.0001  better       not worse
+doubting - dal (0.4, 30.0, 0.03)                      -39.9% [ -45.6%,  -34.3%]  p=0.0001  better       not worse
+doubting - linucb (0.99, 1.0)                         -16.8% [ -23.3%,  -10.1%]  p=0.0001  better       not worse
