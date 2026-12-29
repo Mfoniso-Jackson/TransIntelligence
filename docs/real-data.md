@@ -1,6 +1,7 @@
 # Real data: what was screened, and what is worth using
 
-**Status: both datasets used once, in [experiment 37](../experiments/exp37_real_data/RESULTS.md).** December 2026.
+**Status: both datasets used once, in [experiment 37](../experiments/exp37_real_data/RESULTS.md); CALM's links
+between regions, and Singapore's zones, in [experiment 38](../experiments/exp38_robust_on_new_routes/RESULTS.md).** December 2026.
 
 The kernel's claim is that it handles *change*. A dataset can test that only
 if
@@ -22,7 +23,7 @@ Most public data fails the third or fourth.
 | LLM provider latency (llmlatency.dev) | all measured together | yes | a little | 39 to 158 daily values per region | no; better with the raw probes |
 | Yahoo Today Module (R6) | random | not checked | said to | 45.8 million rows | needs an application by the user |
 
-Candidates not examined: other CALM regions, GeoCables (daily values), the
+Candidates not examined: CALM's eleven other regions, GeoCables (daily values), the
 Vienna drive tests.
 
 ## AWS links, Virginia

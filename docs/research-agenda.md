@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-seven experiments below have now run. For a standalone summary of
+All thirty-eight experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-seven separate `RESULTS.md` files — see
+incremental updates or thirty-eight separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1713,6 +1713,19 @@ was significantly better than one of six rivals. **The simulated advantage is no
 real data.** Full account:
 `experiments/exp37_real_data/RESULTS.md`.
 
+## 7zi. Experiment 38 — New real routes (Phase 10)
+
+**Question.** Can the manager's failure on real links be fixed, and does the
+fix hold on routes it has not seen?
+
+**Result.** Two changes, a cap on what one outlier can teach and a longer view of what a
+retry is worth, were tested on real routes between four AWS regions. The
+revised manager was not worse than any of three LinUCB versions, by the
+margin set beforehand, though significantly better than only one. Its lead
+comes from two of six pairs of regions. It was 7% worse in simulated domains, so it is
+recommended for one-step choices like these and is **not the default**. Full account:
+`experiments/exp38_robust_on_new_routes/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1948,7 +1961,7 @@ real data.** Full account:
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-37~~ — **done**, see §7r-7zh. Phases 7 and 8 built and
+22. ~~Experiments 21-38~~ — **done**, see §7r-7zi. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -1986,7 +1999,7 @@ real data.** Full account:
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-seven experiments are now done** (§5-7zh). If this program is
+- **All thirty-eight experiments are now done** (§5-7zi). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

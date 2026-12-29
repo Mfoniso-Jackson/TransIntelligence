@@ -5,7 +5,18 @@
 narrowly missed the milestone (experiment 34) and then reached it
 (experiment 35). It is the recommended model manager. Inside the full agent it
 also works where actions have lasting effects (experiment 36). On real
-network latencies a simpler method did better (experiment 37).
+network latencies a simpler method did better (experiment 37); with a fix the
+manager held its own on new real routes (experiment 38).
+
+## Experiment 38: a fix, on new real routes
+
+Two changes, a cap on what one outlier can teach and a longer view of what a
+retry is worth, were tested on real routes between four AWS regions. The
+revised manager was not worse than any of three LinUCB versions, by the
+margin set beforehand, though significantly better than only one. Its lead
+comes from two of six pairs of regions. It was 7% worse in simulated domains, so it is
+recommended for one-step choices like these and is **not the default**.
+[Full account](../experiments/exp38_robust_on_new_routes/RESULTS.md).
 
 ## Experiment 37: real data
 

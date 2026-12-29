@@ -19,6 +19,12 @@ checking the others for good. `least_doubt` prevents that: it adds to the
 uncertainty of unchecked answers, whatever rate is believed, and leaves
 the answers themselves alone.
 
+`outlier_limit` caps what one outcome can teach, for noise with a long tail
+such as response times (experiment 38). Not for right-or-wrong outcomes:
+rare successes would look like outliers. It does not limit an outlier's say
+in which rate serves, since large errors are also how a real change shows;
+`worst_surprise` limits that, separately and more loosely.
+
 The parts are established: dynamic linear models with several candidate
 settings (Harrison and Stevens, 1976; Raftery, Karny and Ettler, 2010).
 """
@@ -51,6 +57,7 @@ class DriftConfig:
     least_doubt: float = 3e-3      # rate at which answers are at least assumed to go stale while unchecked
     late_limit: int = 100          # outcomes per action that a late one may arrive behind; later still, it is ignored
     worst_surprise: float = 25.0   # squared error, in predicted variances, beyond which more does not count
+    outlier_limit: float | None = None  # predicted standard deviations beyond which an error teaches no more; None: no limit
 
 
 class _Filter:
@@ -82,7 +89,8 @@ class _Filter:
             variance += xi * (xi * elapsed * self.drift[i] + sum(c * xj for c, xj in zip(row, x)))
         return mean, max(variance, 0.0)
 
-    def update(self, x: tuple[float, ...], y: float, time: int) -> None:
+    def update(self, x: tuple[float, ...], y: float, time: int, limit: float = math.inf) -> None:
+        """`limit` caps the error, per square root of its predicted variance."""
         elapsed = max(time - self.time, 0)
         self.time = max(time, self.time)
         cov = [list(row) for row in self.cov]  # never changed in place, so that it can be gone back to
@@ -91,6 +99,8 @@ class _Filter:
         gain = [sum(c * xj for c, xj in zip(row, x)) for row in cov]
         total = 1.0 + sum(g * xi for g, xi in zip(gain, x))
         error = y - sum(m * xi for m, xi in zip(self.mean, x))
+        most = limit * math.sqrt(total)
+        error = max(-most, min(error, most))
         self.mean = [m + g * error / total for m, g in zip(self.mean, gain)]
         self.cov = [[c - gi * gj / total for c, gj in zip(row, gain)] for row, gi in zip(cov, gain)]
 
@@ -104,12 +114,12 @@ class _Action:
         # Recent outcomes, each with the filters as they stood before it.
         self.history: deque = deque(maxlen=config.late_limit)
 
-    def learn(self, x: tuple[float, ...], y: float, time: int) -> None:
+    def learn(self, x: tuple[float, ...], y: float, time: int, limit: float = math.inf) -> None:
         self.history.append((x, y, time, [(f.mean, f.cov, f.time) for f in self.filters]))
         for f in self.filters:
-            f.update(x, y, time)
+            f.update(x, y, time, limit)
 
-    def learn_late(self, x: tuple[float, ...], y: float, time: int) -> bool:
+    def learn_late(self, x: tuple[float, ...], y: float, time: int, limit: float = math.inf) -> bool:
         """Goes back to before the first newer outcome and learns again
         from there, in order. False if that is too long ago."""
         newer = []
@@ -119,9 +129,9 @@ class _Action:
         if reachable:
             for f, before in zip(self.filters, newer[-1][3]):
                 f.mean, f.cov, f.time = before
-            self.learn(x, y, time)
+            self.learn(x, y, time, limit)
             for x, y, time, _ in reversed(newer):
-                self.learn(x, y, time)
+                self.learn(x, y, time, limit)
         else:
             self.history.extend(reversed(newer))
         return reachable
@@ -137,6 +147,8 @@ class DriftingModelManager:
     def __init__(self, form: FunctionalForm = FunctionalForm.LINEAR, config: DriftConfig = DriftConfig()) -> None:
         if not config.rates or min(config.rates) < 0:
             raise ValueError("need at least one rate, none negative")
+        if config.outlier_limit is not None and config.outlier_limit <= 0:
+            raise ValueError("outlier_limit must be positive")
         self.form, self.config = form, config
         self.time = 0
         self._actions: dict[Hashable, _Action] = {}
@@ -170,12 +182,12 @@ class DriftingModelManager:
         own = self._actions.setdefault(transition.action, _Action(self.form.n_parameters, c))
         if own.outcomes and transition.time < own.filters[0].time:
             # Too late to say anything about which rate predicts best now.
-            if not own.learn_late(x, y, transition.time):
+            if not own.learn_late(x, y, transition.time, self._error_limit()):
                 return ModelUpdate(RevisionAction.RETAIN.value, reason="outcome arrived too late to use")
         else:
             if own.outcomes > self.form.n_parameters:
                 self._score(own, x, y, transition.time)
-            own.learn(x, y, transition.time)
+            own.learn(x, y, transition.time, self._error_limit())
         own.outcomes += 1
         return ModelUpdate(RevisionAction.UPDATE.value)
 
@@ -194,6 +206,10 @@ class DriftingModelManager:
         """The one that has predicted best over all actions."""
         return self.config.rates[max(range(len(self._shared)), key=self._shared.__getitem__)]
 
+    def _error_limit(self) -> float:
+        limit = self.config.outlier_limit
+        return math.inf if limit is None else limit * math.sqrt(self._squares / self._weight)
+
     def _choose(self, own: _Action) -> int:
         if own.chosen_at != self._scored:
             w = self.config.shared_weight
@@ -211,6 +227,8 @@ class DriftingModelManager:
             own.recent[i] = c.own_memory * own.recent[i] + score * (c.own_memory > 0)
             if i == serving:
                 squares = surprise
+        if c.outlier_limit is not None:
+            squares = min(squares, c.outlier_limit ** 2 * noise)
         self._scored += 1
         self._squares = c.long_memory * self._squares + squares
         self._weight = c.long_memory * self._weight + 1.0
