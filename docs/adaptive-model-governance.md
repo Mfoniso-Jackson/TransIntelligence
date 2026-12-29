@@ -174,7 +174,9 @@ with `outlier_limit=3` and `ShortLivedAnswers(60)` the manager was not worse
 on new routes (experiment 38). Those settings are for one-step choices with
 slow change and long-tailed noise, not for right-or-wrong outcomes. For those, and for contexts of several
 numbers (`ContextForm`), `own_memory=0`, `least_doubt=3e-4` and
-`prior_variance=1` did much better (experiment 39).
+`prior_variance=1` did much better (experiment 39); for choosing AI models
+`ShortLivedAnswers(5)`, `least_doubt=1e-3` and `prior_variance=0.1` are the
+tested settings (experiment 40).
 
 Phase 9 has had **three tests**. No self-model helped
 `AdaptiveModelGovernor` enough to be adopted. On `PerActionGovernor` one

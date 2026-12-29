@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All thirty-nine experiments below have now run. For a standalone summary of
+All forty experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or thirty-nine separate `RESULTS.md` files — see
+incremental updates or forty separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1739,6 +1739,20 @@ would have matched it overall: the manager's merit is not having to know that
 setting. Over the long run both beat always using the best single model. Full account:
 `experiments/exp39_routing_models/RESULTS.md`.
 
+## 7zk. Experiment 40 — Rivals built for change (Phase 10)
+
+**Question.** Does the manager's advantage survive a published router's learner and a LinUCB that learns its forgetting?
+
+**Result.** On 23,423 new questions with 23 newer AI models, the manager beat ParetoBandit's
+learner, a LinUCB that learns its own forgetting and a retuned discounted
+LinUCB. By the rule set beforehand that is an edge, but a small one: about 0.6
+points of 100, or 18% less loss. It was largest where nothing
+changes, so knowing how fast to forget is probably not the reason. With a setting chosen in
+hindsight the self-tuning LinUCB was level. Every learner stayed 2 to 3
+points below the best single model in hindsight over 2000 questions, and
+testing the models beforehand was not tried as a rival. Full account:
+`experiments/exp40_tougher_rivals/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -1974,7 +1988,7 @@ setting. Over the long run both beat always using the best single model. Full ac
     functional form, in
     [experiments/exp20_noise_sweep_compounding_error/](../experiments/exp20_noise_sweep_compounding_error/RESULTS.md).
 
-22. ~~Experiments 21-39~~ — **done**, see §7r-7zj. Phases 7 and 8 built and
+22. ~~Experiments 21-40~~ — **done**, see §7r-7zk. Phases 7 and 8 built and
     tested, with mixed results summarised in
     [adaptive-model-governance.md](adaptive-model-governance.md).
 
@@ -2012,7 +2026,7 @@ setting. Over the long run both beat always using the best single model. Full ac
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All thirty-nine experiments are now done** (§5-7zj). If this program is
+- **All forty experiments are now done** (§5-7zk). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

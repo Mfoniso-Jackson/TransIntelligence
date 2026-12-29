@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first thirty-nine experiments in
+A standalone summary of what the first forty experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading thirty-nine `RESULTS.md` files and the
+who wants the result without reading forty `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1194,6 +1194,19 @@ would have matched it overall: the manager's merit is not having to know that
 setting. Over the long run both beat always using the best single model.
 
 → [experiments/exp39_routing_models/RESULTS.md](../experiments/exp39_routing_models/RESULTS.md)
+
+## Experiment 40 — Rivals built for change
+
+On 23,423 new questions with 23 newer AI models, the manager beat ParetoBandit's
+learner, a LinUCB that learns its own forgetting and a retuned discounted
+LinUCB. By the rule set beforehand that is an edge, but a small one: about 0.6
+points of 100, or 18% less loss. It was largest where nothing
+changes, so knowing how fast to forget is probably not the reason. With a setting chosen in
+hindsight the self-tuning LinUCB was level. Every learner stayed 2 to 3
+points below the best single model in hindsight over 2000 questions, and
+testing the models beforehand was not tried as a rival.
+
+→ [experiments/exp40_tougher_rivals/RESULTS.md](../experiments/exp40_tougher_rivals/RESULTS.md)
 
 ## What isn't tested yet
 
