@@ -238,6 +238,14 @@ class DriftingModelManager:
         the time since an action was last tried."""
         return {a: AnswerSource(False, ()) for a in self._actions}
 
+    def last_outcome(self, action: Hashable) -> tuple[int, float] | None:
+        """When the action was last tried, and what came of it."""
+        own = self._actions.get(action)
+        if own is None or not own.history:
+            return None
+        _, y, time, _ = own.history[-1]
+        return time, y
+
     # -- how fast is it changing? --------------------------------------
 
     def rate(self, action: Hashable) -> float:

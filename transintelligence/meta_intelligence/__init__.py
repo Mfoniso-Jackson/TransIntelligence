@@ -17,6 +17,7 @@ from .monitor import (
 from .planned_investigation import PlannedInvestigator, PredictedWorth
 from .per_action import PerActionConfig, PerActionGovernor
 from .revision_value import RevisionValue
+from .rechecks import BoundedRechecks
 from .self_model import RecheckInvestigator, SelfAssessment, SelfModel, SelfModelInvestigator
 from .self_record import LearnedSelfModel, RecordKeepingInvestigator
 from .uncertainty import ResidualRecord, UncertaintyReport, assess_uncertainty
@@ -30,7 +31,7 @@ __all__ = [
     "DataReference", "Evaluation", "ModelRecord", "ModelRegistry", "ModelStatus",
     "Assumption", "AssumptionCheck", "AssumptionMonitor", "AssumptionStatus", "Belief", "BeliefMonitor",
     "BeliefRevision", "ValidityCondition", "combine_evidence",
-    "DriftConfig", "DriftingModelManager", "ShortLivedAnswers",
+    "DriftConfig", "DriftingModelManager", "ShortLivedAnswers", "BoundedRechecks",
     "PlannedInvestigator", "PredictedWorth",
     "PerActionConfig", "PerActionGovernor", "RevisionValue", "still_valid", "RecheckInvestigator", "SelfAssessment",
     "SelfModel", "LearnedSelfModel", "RecordKeepingInvestigator", "SelfModelInvestigator",
