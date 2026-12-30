@@ -1,0 +1,145 @@
+weights: [-0.988, -0.1161, -0.0486, 0.1623, 0.1671, -0.0308, -0.0247, 0.0141] 
+spread: [0.1337, 0.5406, 0.5463, 0.5364, 0.5265, 0.5284, 0.526, 0.4653]
+
+moving quantile
+  last 7, +0.2             17.41
+  last 7, +0.4             17.41
+  last 10, +0.4            17.50
+  last 10, +0.2            17.50
+  last 14, +0.2            17.58
+  last 14, +0.4            17.58
+                          ...
+  last 7, +0.1             34.20
+  last 5, +0.0             36.73
+  last 5, +0.1             36.73
+
+step
+  step 0.3                 16.64
+  step 0.2                 16.67
+  step 0.4                 16.85
+  step 0.15                16.85
+  step 0.1                 17.37
+  step 0.6                 17.48
+  step 0.05                18.73
+
+regression
+  last 10, +0.2            15.81
+  last 14, +0.2            15.81
+  last 14, +0.1            15.82
+  last 10, +0.1            15.83
+  last 7, +0.2             15.83
+  last 7, +0.1             15.96
+                          ...
+  last 10, +0.0            23.29
+  last 7, +0.0             25.83
+  last 5, +0.0             28.39
+
+discounted LinUCB
+  0.8 1.0 guess 1.3        16.13
+  0.8 0.0 guess 1.3        16.13
+  0.8 0.3 guess 1.3        16.13
+  0.85 0.0 guess 1.3       16.18
+  0.85 0.3 guess 1.3       16.18
+  0.85 1.0 guess 1.3       16.18
+                          ...
+  0.75 1.0 own             38.38
+  0.7 1.0 own              40.03
+  0.6 1.0 own              41.96
+
+sliding LinUCB
+  7 0.0 guess 1.3          16.52
+  7 0.3 guess 1.3          16.52
+  7 0.0 guess 1.45         16.55
+  7 0.3 guess 1.45         16.55
+  10 0.3 guess 1.45        16.66
+  10 0.0 guess 1.45        16.66
+                          ...
+  10 0.3 own               33.83
+  7 0.3 own                34.82
+  5 0.3 own                36.45
+
+fixed step
+  0.2 0.0 guess 1.3        16.13
+  0.2 0.0 guess 1.45       16.24
+  0.1 0.0 guess 1.45       16.28
+  0.2 0.05 guess 1.3       16.29
+  0.3 0.0 guess 1.3        16.36
+  0.1 0.0 guess 1.3        16.38
+                          ...
+  0.3 0.0 all              37.71
+  0.4 0.05 all             38.41
+  0.4 0.0 all              40.33
+
+detect and restart (100 series)
+  width x0.2               35.17
+  width x0.3               40.54
+  width x0.1               41.23
+  width x0.03              52.62
+  width x0.05              87.32
+  width x1.0               92.44
+
+DAL (100 series)
+  0.4 1.0 guess 1.6        21.96
+  0.4 10.0 guess 1.6       21.96
+  4.0 1.0 guess 1.6        21.96
+  4.0 10.0 guess 1.6       21.96
+  4.0 1.0 guess 1.45       22.24
+  4.0 10.0 guess 1.45      22.24
+                          ...
+  0.4 10.0 own             27.22
+  4.0 1.0 smaller          27.71
+  4.0 10.0 smaller         27.71
+
+floored (100 series)
+  guess 1.3                17.72
+  guess 1.45               18.53
+  guess 1.6                18.78
+  guess 1.15               21.26
+  own                      25.73
+  smaller                  26.63
+  all                      34.08
+
+doubting (100 series)
+  guess 1.3                17.72
+  guess 1.45               18.53
+  guess 1.6                18.78
+  guess 1.15               21.26
+  own                      26.24
+  smaller                  28.18
+  all                      35.04
+
+governor (100 series)
+  guess 1.6                19.91
+  guess 1.45               20.10
+  guess 1.3                20.15
+  guess 1.15               24.18
+  own                      28.22
+  smaller                  29.04
+  all                      31.61
+
+context LinUCB (100 series)
+  0.95 0.0 guess 1.45      17.94
+  0.95 0.3 guess 1.45      17.94
+  0.95 0.3 guess 1.3       18.24
+  0.95 0.0 guess 1.3       18.24
+  0.9 0.0 guess 1.45       18.27
+  0.9 0.3 guess 1.45       18.27
+                          ...
+  0.9 0.3 smaller          32.01
+  0.8 0.0 smaller          34.13
+  0.8 0.3 smaller          35.01
+
+context manager (100 series)
+  guess 1.3                17.90
+  guess 1.45               18.20
+  guess 1.15               19.81
+  smaller                  25.35
+
+fast ones on the same 100 series
+  moving quantile     last 7, +0.2             17.90
+  step                step 0.3                 17.03
+  regression          last 10, +0.2            16.36
+  discounted LinUCB   0.8 1.0 guess 1.3        16.60
+  sliding LinUCB      7 0.0 guess 1.3          17.02
+  fixed step          0.2 0.0 guess 1.3        16.60
+
