@@ -1,0 +1,33 @@
+
+experiment 48, same information, r = 0.7: 179 units
+   linucb                    16.145   best in 116
+   fixed step                16.303   best in  10
+   sliding linucb            16.531   best in  16
+   step                      16.568   best in  16
+   floored                   17.136   best in   0
+   linucb slow               17.190   best in  16
+   quantile                  17.350   best in   5
+   linucb as in 43           19.577   best in   0
+   dal                       21.571   best in   0
+   fixed from warm-up        26.025   best in   0
+   restart tuned             34.401   best in   0
+   random                    44.877   best in   0
+   restart as stated         89.433   best in   0
+   perfect choice per unit   16.073   -0.4% against always linucb
+
+experiment 48, adapt or not: 179 units
+   linucb                    16.145   best in 179
+   fixed from warm-up        26.025   best in   0
+   perfect choice per unit   16.145   +0.0% against always linucb
+
+RIPE Atlas groups, our manager or the long-memory LinUCB: 18 units
+   floored                    0.690   best in  11
+   optimism 0.999 0.5         1.053   best in   7
+   perfect choice per unit    0.616   -10.6% against always floored
+
+read 65 pairs in 18 groups from experiment 44
+
+RIPE Atlas pairs, adapt or keep the early favourite: 65 units
+   floored                    0.741   best in  29
+   early_favourite            1.697   best in  36
+   perfect choice per unit    0.640   -13.6% against always floored
