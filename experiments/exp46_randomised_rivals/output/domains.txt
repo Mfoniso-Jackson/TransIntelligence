@@ -1,0 +1,72 @@
+=== domains: 540 runs, 60 units; regret in % of random play ===
+  floored                 6.702
+  optimism 0.99 1.0       7.935
+  optimism 0.98 0.5       8.050   tuned in development
+  own 0.98 0.25           8.154
+  optimism 0.98 1.0       8.260
+  shared 0.98 0.5         8.369
+  own 0.98 0.5            8.419
+  own 0.99 0.5            8.452   tuned in development
+  shared 0.99 0.5         8.618
+  shared 0.98 0.25        8.803   tuned in development
+  optimism 0.99 2.0       8.882
+  optimism 0.99 0.5       9.298
+  shared 0.99 1.0         9.321
+  own 0.99 0.25           9.357
+  optimism 0.995 2.0      9.441
+  shared 0.98 1.0         9.516
+  own 0.99 1.0            9.875
+  shared 0.99 0.25        10.267
+  optimism 0.995 1.0      10.388
+  optimism 0.98 0.25      10.397
+  own 0.995 1.0           10.718
+  shared 0.995 1.0        10.946
+  optimism 0.98 2.0       11.175
+  shared 0.99 2.0         11.236
+  own 0.995 0.5           11.305
+  own 0.98 1.0            11.764
+  shared 0.995 0.5        12.022
+  shared 0.995 2.0        12.134
+  optimism 0.995 0.5      12.285
+  optimism 0.99 0.25      12.706
+  own 0.995 0.25          12.879
+  shared 0.98 2.0         13.106
+  shared 0.995 0.25       13.700
+  optimism 0.998 2.0      13.832
+  own 0.995 2.0           14.166
+  own 0.998 1.0           15.099
+  optimism 0.995 0.25     15.489
+  own 0.99 2.0            15.585
+  optimism 0.998 1.0      16.063
+  shared 0.998 2.0        16.213
+  shared 0.998 1.0        16.247
+  own 0.998 2.0           16.408
+  own 0.998 0.5           16.938
+  optimism 0.999 2.0      17.521
+  shared 0.998 0.5        17.540
+  optimism 0.998 0.5      18.485
+  own 0.998 0.25          18.807
+  own 0.999 1.0           18.863
+  own 0.999 2.0           18.962
+  shared 0.999 2.0        19.233
+  shared 0.998 0.25       19.257
+  shared 0.999 1.0        20.041
+  own 0.98 2.0            20.429
+  optimism 0.999 1.0      21.028
+  own 0.999 0.5           21.304
+  optimism 0.998 0.25     21.468
+  shared 0.999 0.5        21.554
+  own 0.999 0.25          23.507
+  shared 0.999 0.25       23.716
+  optimism 0.999 0.5      24.059
+  optimism 0.999 0.25     25.936
+tuned in development (Holm over the first two)
+floored - own 0.99 0.5                                -20.7% [ -25.8%,  -15.3%]  p=0.0000  better       not worse
+floored - shared 0.98 0.25                            -23.9% [ -30.6%,  -17.3%]  p=0.0000  better       not worse
+others (Holm over these lines)
+floored - optimism 0.98 0.5                           -16.7% [ -25.0%,   -9.2%]  p=0.0005  better       not worse
+floored - optimism 0.99 1.0 (best in hindsight)       -15.5% [ -22.5%,   -8.3%]  p=0.0004  better       not worse
+floored - own 0.98 0.25 (best in hindsight)           -17.8% [ -24.2%,  -11.6%]  p=0.0001  better       not worse
+floored - shared 0.98 0.5 (best in hindsight)         -19.9% [ -25.5%,  -14.1%]  p=0.0001  better       not worse
+own 0.99 0.5 - optimism 0.98 0.5                        5.0% [  -2.6%,   12.0%]  p=0.1858  inconclusive NOT SHOWN
+shared 0.98 0.25 - optimism 0.98 0.5                    9.3% [   2.9%,   15.3%]  p=0.0089  WORSE        NOT SHOWN

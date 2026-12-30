@@ -1255,6 +1255,15 @@ is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not s
 
 → [experiments/exp44_ripe_atlas/RESULTS.md](../experiments/exp44_ripe_atlas/RESULTS.md)
 
+## Experiment 46 — Rivals that explore at random
+
+Every linear rival so far explored by optimism, and Werge et al. (2026) found randomised versions much better in their simulations. Here two randomised
+discounted bandits did not take the lead away: the manager had 21 to 24% less regret in simulated domains on new seeds, and 45 to 75% less on the two network data sets where a lead is
+claimed (reused data). With the rivals tuned on the test itself, 18 to 34%. Randomising was never shown to be better than optimism. A wider grid also cuts experiment 43's lead over LinUCB with
+hindsight from 49 to 40%. Choosing language models was not covered.
+
+→ [experiments/exp46_randomised_rivals/RESULTS.md](../experiments/exp46_randomised_rivals/RESULTS.md)
+
 ## What isn't tested yet
 
 - Transfer to domains with larger states or lasting effects of actions,

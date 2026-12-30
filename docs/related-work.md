@@ -788,7 +788,7 @@ reference list of [paper/draft.md](paper/draft.md); ten were later read in full,
   [arXiv:2102.05406](https://arxiv.org/abs/2102.05406), and a practical form in Gerogiannis et al. (DAL), [arXiv:2501.19401](https://arxiv.org/abs/2501.19401).
   Neighbours: Urteaga, Wiggins, [arXiv:1808.02933](https://arxiv.org/abs/1808.02933); Gornet, Sinopoli, [arXiv:2405.09584](https://arxiv.org/abs/2405.09584);
   Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587), who need the amount of change to be known, and whose randomised
-  versions beat optimism by a wide margin in simulation. No randomised discounted rival was run here; it might be stronger than ours.
+  versions beat optimism by a wide margin in simulation. Two randomised discounted rivals (after Kim, Tewari, [arXiv:1912.05695](https://arxiv.org/abs/1912.05695)) were run in experiment 46; with few actions and little context they were never shown to be better than optimism.
   Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild, corrected in experiment 45) were run in experiment 42. Urteaga and Wiggins also learn unknown
   dynamics, which is close to ours; not run.
 - **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985, 4-22 (record checked, paper not read).
