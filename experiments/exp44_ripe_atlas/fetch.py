@@ -5,7 +5,9 @@
 Positions FIRST up to, not including, LAST form a group; every anchor pings every other each 240 seconds. Kept: the first round trip of each ping, in ms. Files already there are not fetched again.
 **Positions 0 to 11 were used for screening** and must not be test data.
 
-Run: python experiments/exp44_ripe_atlas/fetch.py DIRECTORY FIRST LAST START_UNIX DAYS
+Run: python experiments/exp44_ripe_atlas/fetch.py DIRECTORY FIRST LAST START_UNIX DAYS [pairs]
+
+With `pairs`, only what routes from even to odd positions need: pings from even positions to all, and from all to odd positions.
 """
 from __future__ import annotations
 
@@ -72,13 +74,18 @@ def main() -> None:
     group = [a[0] for a in json.loads(ANCHORS.read_text())[first:last]]
     ids = cached(folder / f"mesh_{first}_{last}.json", lambda: mesh(group, cached(folder / "places.json", places)))
     end = start + days * 86400
+    starts = [str(a) for a in group[::2] if str(a) in ids]
+
+    def sources(target: str) -> list[str]:
+        wanted = starts if "pairs" in sys.argv and int(target) in group[::2] else ids
+        return [a for a in wanted if a != target]
 
     def fetch(job) -> None:
         target, part = job
         begin = start + part * PART_DAYS * 86400
         path = folder / f"pings_{first}_{last}_{start}_{target}_{part}.json"
         cached(path, lambda: [(r["prb_id"], r["timestamp"], next((x["rtt"] for x in r["result"] if "rtt" in x), None))
-                              for r in get(f"measurements/{ids[target]}/results/", probe_ids=",".join(ids), start=begin,
+                              for r in get(f"measurements/{ids[target]}/results/", probe_ids=",".join(sources(target)), start=begin,
                                            stop=min(begin + PART_DAYS * 86400, end) - 1, format="json")])
         print(path.name, flush=True)
 
