@@ -19,7 +19,7 @@ A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between
 is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here.
 [Full account](../experiments/exp44_ripe_atlas/RESULTS.md).
 
-*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 58%, 43% against an extension of ours, and 11% against that extension's best setting in hindsight.
 
 ## Experiment 43: never locked out
 
@@ -40,7 +40,7 @@ tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
 [Full account](../experiments/exp42_authors_code/RESULTS.md).
 
-*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 58%, 43% against an extension of ours, and 11% against that extension's best setting in hindsight.
 
 ## Experiment 41: testing the models first
 
