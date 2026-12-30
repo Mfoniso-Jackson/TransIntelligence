@@ -18,7 +18,7 @@ At home the method had up to 81% less regret than a standard rival, discounted L
 Redesigned, it had 20% less over ten generated kinds of change, but on real network links another setting of the same rival, also chosen in simulation,
 beat it by a third. After two repairs it had 62 to 70% less regret on fresh routes. Frozen, it then had 32 to 42% less on independent networks, and 28% less than a
 LinUCB tuned there: a gain of a fraction of a millisecond. Of two published methods for changing conditions, one stayed far behind in simulated domains even with
-hindsight, and the other came within 11%. In choosing language models our method kept a lead of about 0.6 points of 100 over learners built for change, and no
+hindsight, and the other, extended by us and tuned in hindsight, came within 11%. In choosing language models our method kept a lead of about 0.6 points of 100 over learners built for change, and no
 significant lead over a running average.
 
 The mechanisms are known; we claim no new algorithm. We offer the record and three lessons. Simulated advantages predicted neither the size nor the order of
@@ -137,22 +137,23 @@ best beat all learners. On randomised video clicks, the other real data of exper
 average loss but was significantly better than only one of six rivals.
 
 **Rivals we did not write** (exp. 42). GLR-klUCB [Besson et al. 2022] was run in its author's package, DAL [Gerogiannis et al. 2026] in our rebuild,
-since we found no code. GLR-klUCB was tuned on our development data for each arena. DAL has the settings its authors state.
+since we found no code. GLR-klUCB was tuned on our development data for each arena. DAL has the settings its authors state, except where marked.
 
 **Table 2. Regret of our method relative to published rivals** [95% CI].
 
 | arena | rival | settings chosen beforehand | rival's best setting on the test data |
 |---|---|---|---|
 | simulated domains, nine kinds of change | GLR-klUCB | -46% [-52, -41] | -45% [-51, -39] |
-| | DAL (rebuilt), as stated | -43% [-48, -39] | -11% [-18, -5] |
+| | DAL (rebuilt), as stated | -58% [-65, -52] | |
+| | DAL (rebuilt), our extension | -43% [-48, -39] | -11% [-18, -5] |
 | | discounted LinUCB | -31% [-39, -24] | -17% [-23, -10] |
 | real routes | GLR-klUCB | -75% [-119, -38] | -13% [-43, 31] |
 | | DAL (rebuilt), as stated | -25% [-47, -5], p = .07 | -6% [-39, 41] |
 | | discounted LinUCB | +2% [-37, 59] | +16% [-30, 81] |
 
 **The DAL rows are corrected.** We first ran DAL with a detector far stricter than its paper recommends for practice, and reported leads of 40 and 36%, both significant. We noticed when we read
-that paper in full (exp. 45). One point stays open. In their experiments the authors let the detector also watch the learner's own choices of options outside the set that is tried on purpose. In our tests every option is in that set, so it is unclear
-whether the detector should see every outcome or only forced tries. We ran both, and the table takes the reading that did better in each arena. The correction reuses the test data.
+that paper in full (exp. 45). One point stays open. In their experiments the authors let the detector also watch the learner's own choices of options outside the set that is tried on purpose. In our tests every option is in that set, so this adds nothing, and
+DAL as stated sees forced tries only. We also ran an extension of our own in which the detector sees every outcome. It did better in the simulated domains, where the table shows both, and far worse on real routes. The correction reuses the test data.
 
 The left column alone would have been a success on both arenas. The right one shows that on real routes it was mostly tuning, and that no good
 method can be told from another there. In simulated domains the lead stands, though over DAL it is small. We designed those.
@@ -243,7 +244,7 @@ real answers: the best model declines for a while, or becomes five times dearer.
 - The simulated domains favour what we thought of. On real data, change was observed only in the network links; for language models it was simulated, and
   call costs in experiment 41 were estimated.
 - Choices between experiments were adaptive. Corrections cover each experiment, not the whole sequence.
-- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. DAL was run only in our rebuild, in two readings. At
+- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. DAL was run only in our rebuild, as stated and with an extension of ours. At
   the exploration rate its authors state, forced tries are not repeated within our horizons. In experiment 37, Besson et al.'s method was our adaptation; in experiment 42 it was the author's code.
 - The routes of experiments 38, 42 and 43 come from one provider and the same dates. Experiment 44 repeats the last lead on other networks, but it is latency again.
 - Short records: 18 to 20 blocks or groups of network data, 10 blocks of clicks, 10 to 17 streams of questions.

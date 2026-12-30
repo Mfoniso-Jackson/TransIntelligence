@@ -10,6 +10,8 @@ Experiments 42 to 44 rebuilt DAL (Gerogiannis et al., ICML 2026), for which we f
 - **An open reading.** Algorithm 1 shows the detector forced tries only. Remark 3.1 allows the inner bandit's choices too, for actions outside the covering set,
   and says that the authors' own experiments use this variant.
   Here every option is in that set. We ran both: `forced` and `all`.
+  *Later note:* an automated review pointed out that the remark then adds nothing here. `forced` is DAL as stated, and `all` is **our extension**, not a reading of the paper,
+  though the text and output below call both "as stated". Against `forced` the difference in domains is -58% [-65, -52]. On routes and RIPE Atlas the table already uses `forced`.
 
 The exploration rate was as printed, and still means that forced tries are not repeated within our horizons.
 
