@@ -55,8 +55,10 @@ Kalman filters that differ in assumed drift, and serves the one that has predict
 are due to Magill [1965]; dynamic model averaging [Raftery et al. 2010] averages over
 models under forgetting. For bandits, Xu et al. [2013] combine Thompson sampling with dynamic models and study decay rates;
 Urteaga and Wiggins [2018] use sequential Monte Carlo for changing rewards and average over unknown dynamics (on their one real data set, news clicks, the version that expects change did no better than the one that does not); Gornet and Sinopoli [2024] learn a predictor for linear Gaussian rewards with
-unknown dynamics; Werge et al. [2026] give weighted Bayesian inference for linear contextual bandits. Not having to know the rate has been treated
-with guarantees by Cheung et al. [2019] (bandit over bandit) and Wei and Luo [2021] (a black-box reduction), and
+unknown dynamics; Werge et al. [2026] give weighted Bayesian posteriors for linear contextual bandits, with the forgetting rate set from a known amount of change; in their simulations, randomised exploration had far less regret than optimism.
+Our main rival, discounted LinUCB, is due to Russac et al. [2019]. They tune its forgetting from a known horizon and amount of change; later papers report a flaw in the proof and a weaker rate [Wei and Luo 2021; Werge et al. 2026].
+Not having to know the rate has been treated
+with guarantees by Cheung et al. [2019] (a sliding window whose length a second bandit chooses, at a rate short of optimal) and Wei and Luo [2021] (a black-box reduction with the optimal rate for bandits, and no experiments), and
 by Gerogiannis et al. [2026] (DAL: any stationary bandit plus a change detector). DAL's guarantee is for abrupt changes that lie far enough apart, and its authors report the best results on nine real data sets.
 Besson et al. [2022] combine a detector with forced exploration, tested on synthetic data.
 
@@ -67,17 +69,18 @@ predictive sampling [Liu et al. 2023], which has a regret bound; ours has none. 
 Retrying every option now and then whatever its value, as our repaired method does (section 4), is forced exploration, as old as Lai and Robbins [1985].
 
 **Agents in changing worlds.** Keeping several models and switching between them goes back to Doya et al. [2002] and da Silva et
-al. [2006]; Alegre et al. [2021] add detection with bounded false alarms, Nagabandi et al. [2018] recall of old models.
-Feng et al. [2022] and Zhang et al. [2023] combine causal structure with adaptation, which is the nearest to our combined agent. **We
+al. [2006]; Alegre et al. [2021] add change detection designed to bound false alarms, and return to an earlier model when its context recurs. Nagabandi et al. [2019] add and recall neural models, trained beforehand to adapt fast, without being told when the task changes.
+Feng et al. [2022] and Zhang et al. [2024] combine causal structure with adaptation, which is the nearest to our combined agent. Zhang et al. learn a graph implicitly inside a neural policy and do not check it against the true causes; our agent chooses among three named candidates, a far smaller problem. **We
 have not run any of these.**
 
-**Choosing language models.** CARROT [Somerstep et al. 2025], RouterBench [Hu et al. 2024] and LLMRouterBench [Li et al. 2026] provide data. ParetoBandit
+**Choosing language models.** RouterBench [Hu et al. 2024], CARROT [Somerstep et al. 2025] and LLMRouterBench [Li et al. 2026] provide data, and results that disagree. On RouterBench's main tasks, its authors found that no router they trained to predict the best model
+significantly beat a mixture of single models that ignores the question; on its retrieval questions all did. Somerstep et al. blame the data set: on their own, SPROUT, trained routers clearly beat that mixture. There they match the best model's accuracy at a fraction of its cost, but do not exceed it. ParetoBandit
 [Taberner-Miller 2026] forgets geometrically and paces a budget; OrcaRouter [Bao et al. 2026] starts a bandit from offline
 tests of every model, as our learners in section 6 do. Li et al. report that several recent
-routers, a commercial one among them, fail to reliably beat the best single model, while the best routers gain up to 4% in accuracy or save up to 32% of cost. Those are trained offline; our finding, for learners that adapt, agrees with the first part.
+routers, a commercial one among them, fail to reliably beat the best single model, while the best routers gain up to 4% in accuracy or save up to 32% of cost. All these routers are trained offline, CARROT's on every model's answer to each training question. Our learners see only the answers they pay for. That they mostly stayed below the best single model agrees with the sceptical results and does not contradict CARROT's.
 
 **Strong simple baselines.** Bietti et al. [2021] found a greedy method
-close behind the best contextual bandit on over 500 datasets. All were stationary: they set change aside as hard to evaluate.
+close behind the best contextual bandit on over 500 datasets, though further behind when every method was tuned to each dataset. Uniform exploration mostly hurt, a warning for forced retries like ours. All the datasets were stationary, which they call a key limitation.
 
 ## 3. Method and rules of evaluation
 
@@ -244,7 +247,7 @@ real answers: the best model declines for a while, or becomes five times dearer.
 - The simulated domains favour what we thought of. On real data, change was observed only in the network links; for language models it was simulated, and
   call costs in experiment 41 were estimated.
 - Choices between experiments were adaptive. Corrections cover each experiment, not the whole sequence.
-- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. DAL was run only in our rebuild, as stated and with an extension of ours. At
+- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. Our discounted and windowed LinUCB explore by optimism, with the bonus tuned and the noise estimated; randomised versions, which did much better in the simulations of Werge et al. [2026], were not run and might be stronger rivals. DAL was run only in our rebuild, as stated and with an extension of ours. At
   the exploration rate its authors state, forced tries are not repeated within our horizons. In experiment 37, Besson et al.'s method was our adaptation; in experiment 42 it was the author's code.
 - The routes of experiments 38, 42 and 43 come from one provider and the same dates. Experiment 44 repeats the last lead on other networks, but it is latency again.
 - Short records: 18 to 20 blocks or groups of network data, 10 blocks of clicks, 10 to 17 streams of questions.
@@ -266,11 +269,11 @@ Code, commits, seeds and outputs: the project repository, experiments 33 to 45. 
 - The title fits the story less well since experiment 43. The repeat (experiment 44) held. A candidate: "Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs".
 - Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run. Ask the DAL authors for their code.
 - Authors, disclosure of AI assistance, and a reader outside the project.
-- Read the papers marked * in full. Those marked † were checked against index records only.
+- Those marked † were checked against index records only. Read them, or cite them only for priority.
 
 ## References
 
-Checked December 2026. No mark: main text read, appendices not. *: abstract and passages only. †: not read; the bibliographic record was confirmed through search results, from indexes, authors' pages or preprints.
+Checked December 2026. No mark: main text read, appendices not. *: read in full with appendices, as text extracted from the PDF, so figures were not seen and some equations and tables were garbled. †: not read; the bibliographic record was confirmed through search results, from indexes, authors' pages or preprints.
 
 - *Alegre, Bazzan, da Silva. Minimum-Delay Adaptation in Non-Stationary Reinforcement Learning via Online High-Confidence Change-Point Detection. AAMAS 2021. [arXiv:2105.09452](https://arxiv.org/abs/2105.09452)
 - Bao, Tian, Zhang, Chen et al. OrcaRouter. 2026. [arXiv:2605.30736](https://arxiv.org/abs/2605.30736)
@@ -288,16 +291,16 @@ Checked December 2026. No mark: main text read, appendices not. *: abstract and 
 - Li, Zhang, Guo, Wang et al. LLMRouterBench. 2026. [arXiv:2601.07206](https://arxiv.org/abs/2601.07206)
 - Liu, Van Roy, Xu. Nonstationary Bandit Learning via Predictive Sampling. AISTATS 2023. [arXiv:2205.01970](https://arxiv.org/abs/2205.01970) (the extended version of June 2026 was read)
 - †Magill. Optimal Adaptive Estimation of Sampled Stochastic Processes. IEEE Trans. Automatic Control 10(4), 1965, 434-439.
-- *Nagabandi, Finn, Levine. Deep Online Learning via Meta-Learning: Continual Adaptation for Model-Based RL. 2018. [arXiv:1812.07671](https://arxiv.org/abs/1812.07671)
+- *Nagabandi, Finn, Levine. Deep Online Learning via Meta-Learning: Continual Adaptation for Model-Based RL. ICLR 2019. [arXiv:1812.07671](https://arxiv.org/abs/1812.07671)
 - †Raftery, Kárný, Ettler. Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill. Technometrics 52(1), 2010, 52-66.
 - *Russac, Vernade, Cappé. Weighted Linear Bandits for Non-Stationary Environments. NeurIPS 2019. [arXiv:1909.09146](https://arxiv.org/abs/1909.09146) (discounted LinUCB)
 - †Ryzhov, Powell, Frazier. The Knowledge Gradient Algorithm for a General Class of Online Learning Problems. Operations Research 60(1), 2012, 180-195.
 - *Somerstep, Polo, de Oliveira, Mangal et al. CARROT: A Cost Aware Rate Optimal Router (SPROUT data). 2025. [arXiv:2502.03261](https://arxiv.org/abs/2502.03261)
 - Taberner-Miller. ParetoBandit. 2026. [arXiv:2604.00136](https://arxiv.org/abs/2604.00136) (method and set-up read)
 - Urteaga, Wiggins. Sequential Monte Carlo Bandits. 2018. [arXiv:1808.02933](https://arxiv.org/abs/1808.02933)
-- *Wei, Luo. Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach. 2021. [arXiv:2102.05406](https://arxiv.org/abs/2102.05406)
+- *Wei, Luo. Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach. COLT 2021. [arXiv:2102.05406](https://arxiv.org/abs/2102.05406)
 - *Werge, Wu, Akgül, Kandemir. Weighted Sequential Bayesian Inference for Non-Stationary Linear Contextual Bandits. UAI 2026. [arXiv:2307.03587](https://arxiv.org/abs/2307.03587)
 - Xu, Yu, Turner, Regan. Thompson Sampling in Dynamic Systems for Contextual Bandit Problems. 2013. [arXiv:1310.5008](https://arxiv.org/abs/1310.5008)
-- *Zhang, Li, Yang, Lu. Tackling Non-Stationarity in Reinforcement Learning via Causal-Origin Representation. 2023. [arXiv:2306.02747](https://arxiv.org/abs/2306.02747)
+- *Zhang, Li, Yang, Lu. Tackling Non-Stationarity in Reinforcement Learning via Causal-Origin Representation. ICML 2024. [arXiv:2306.02747](https://arxiv.org/abs/2306.02747)
 
 Data: KuaiRand ([arXiv:2208.08696](https://arxiv.org/abs/2208.08696)); R2-Bench ([arXiv:2602.02823](https://arxiv.org/abs/2602.02823)); EmbedLLM ([arXiv:2410.02223](https://arxiv.org/abs/2410.02223)); RoutingCompendium ([data](https://huggingface.co/datasets/Wikit/RoutingCompendium-perf)); CALM (see `docs/real-data.md`); [RIPE Atlas](https://atlas.ripe.net/) anchor measurements, July and August 2025, used under its terms (research; commercial use needs the RIPE NCC's permission).

@@ -753,7 +753,8 @@ made against it. The experimental findings are the contribution.**
 
 - **Forgetting smoothly.** Russac, Vernade, Cappé, *Weighted Linear Bandits
   for Non-Stationary Environments*, NeurIPS 2019. Discounted regression
-  with an optimism bonus. Reimplemented here with an estimated noise level;
+  with an optimism bonus. Two later papers (Wei and Luo; Werge et al.) report
+  a flaw in its regret proof and a weaker rate. Reimplemented here with an estimated noise level;
   it beat the project's governors in three domains out of three.
 - **Detecting change and restarting.** Besson, Kaufmann, Maillard, Seznec,
   *Efficient Change-Point Detection for Tackling Piecewise-Stationary
@@ -778,14 +779,16 @@ made against it. The experimental findings are the contribution.**
   Close to experiment 34's method, which differs in learning the rate and in
   how it decides to retry. Not compared, so no claim is made against it.
 
-Search of December 2026, for experiments 34 to 41 (abstracts read, unless noted):
+Search of December 2026, for experiments 34 to 41. What was read of each paper is marked in the
+reference list of [paper/draft.md](paper/draft.md); ten were later read in full, and the notes below corrected:
 
 - **The drift tracker is not new.** Banks of filters weighted by likelihood go
   back to Magill, IEEE Trans. Automatic Control 10, 1965 (from search results). Acting well without knowing the rate of change has
   guarantees in Cheung et al. (above, bandit over bandit) and Wei, Luo,
   [arXiv:2102.05406](https://arxiv.org/abs/2102.05406), and a practical form in Gerogiannis et al. (DAL), [arXiv:2501.19401](https://arxiv.org/abs/2501.19401).
   Neighbours: Urteaga, Wiggins, [arXiv:1808.02933](https://arxiv.org/abs/1808.02933); Gornet, Sinopoli, [arXiv:2405.09584](https://arxiv.org/abs/2405.09584);
-  Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587).
+  Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587), who need the amount of change to be known, and whose randomised
+  versions beat optimism by a wide margin in simulation. No randomised discounted rival was run here; it might be stronger than ours.
   Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild, corrected in experiment 45) were run in experiment 42. Urteaga and Wiggins also learn unknown
   dynamics, which is close to ours; not run.
 - **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985, 4-22 (record checked, paper not read).
@@ -795,7 +798,8 @@ Search of December 2026, for experiments 34 to 41 (abstracts read, unless noted)
   Zhang et al. (COREP), [arXiv:2306.02747](https://arxiv.org/abs/2306.02747). See also Alegre et al., AAMAS 2021, [arXiv:2105.09452](https://arxiv.org/abs/2105.09452). None was run here.
 - **Choosing AI models as a bandit** is crowded: Taberner-Miller (ParetoBandit), [arXiv:2604.00136](https://arxiv.org/abs/2604.00136), method read, learner rebuilt in experiment 40;
   Bao et al. (OrcaRouter), [arXiv:2605.30736](https://arxiv.org/abs/2605.30736); Li, Li (StageRoute), [arXiv:2506.17254](https://arxiv.org/abs/2506.17254). That many routers fail to
-  beat a simple baseline is already reported by Li et al. (LLMRouterBench), [arXiv:2601.07206](https://arxiv.org/abs/2601.07206).
+  beat a simple baseline is already reported by Hu et al. (RouterBench), [arXiv:2403.12031](https://arxiv.org/abs/2403.12031), and Li et al. (LLMRouterBench), [arXiv:2601.07206](https://arxiv.org/abs/2601.07206).
+  Somerstep et al. (CARROT), [arXiv:2502.03261](https://arxiv.org/abs/2502.03261), disagree: on SPROUT, routers trained on every model's answers do beat it.
 - **Simple baselines are strong:** Bietti, Agarwal, Langford, JMLR 2021, [arXiv:1802.04064](https://arxiv.org/abs/1802.04064).
 
 The search was not exhaustive. What remains to offer is the account of how one method's
