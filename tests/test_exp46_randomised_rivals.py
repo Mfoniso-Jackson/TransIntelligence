@@ -43,3 +43,14 @@ def test_a_shared_draw_cannot_separate_equally_known_actions():
 def test_same_settings_same_choices():
     runs = [[(b := _fed(RandomisedLinear("ab", 0.9, 3.0, False), 50)) and b.choose(0.0, _within) for _ in range(3)] for _ in range(2)]
     assert runs[0] == runs[1]
+
+
+def test_replicates_and_worlds_have_their_own_draws():
+    def draws(first, replicate):
+        bandit = RandomisedLinear("ab", 0.99, 1.0, False, replicate)
+        bandit.observe(0.0, "a", first)
+        return [bandit.rng.random() for _ in range(3)]
+
+    assert draws(1.0, 0) == draws(1.0, 0)
+    assert len({tuple(draws(y, r)) for y in (1.0, 2.0) for r in (0, 1)}) == 4
+    assert draws(1.0, None) == draws(2.0, None)  # as first reported

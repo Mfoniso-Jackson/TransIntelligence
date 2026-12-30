@@ -1,0 +1,9 @@
+=== routes42: floored 0.134; rivals, mean of 5 (each replicate) ===
+  own 0.995 0.5     0.246  (0.253, 0.242, 0.227, 0.231, 0.276)
+  shared 0.995 2.0  0.188  (0.187, 0.189, 0.195, 0.186, 0.184)
+  own 0.998 2.0     0.167  (0.162, 0.167, 0.176, 0.164, 0.165)
+  shared 0.998 2.0  0.191  (0.194, 0.185, 0.198, 0.183, 0.196)
+floored - own 0.995 0.5                               -45.6% [ -72.9%,  -20.9%]  p=0.0049  better       not worse
+floored - shared 0.995 2.0                            -28.9% [ -48.4%,  -11.4%]  p=0.0081  better       not worse
+floored - own 0.998 2.0 (hindsight)                   -19.8% [ -38.4%,   -4.7%]  p=0.0162  better       not worse
+floored - shared 0.998 2.0 (hindsight)                -30.0% [ -50.6%,  -11.5%]  p=0.0081  better       not worse

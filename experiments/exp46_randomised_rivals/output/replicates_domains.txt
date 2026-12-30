@@ -1,0 +1,9 @@
+=== domains: floored 6.702; rivals, mean of 5 (each replicate) ===
+  own 0.99 0.5      8.497  (8.444, 8.520, 8.499, 8.615, 8.409)
+  shared 0.98 0.25  8.766  (8.593, 8.873, 8.891, 8.706, 8.765)
+  own 0.98 0.25     8.136  (7.990, 8.041, 8.158, 8.185, 8.305)
+  shared 0.98 0.5   8.248  (8.305, 8.075, 8.309, 8.227, 8.325)
+floored - own 0.99 0.5                                -21.1% [ -26.3%,  -15.5%]  p=0.0001  better       not worse
+floored - shared 0.98 0.25                            -23.5% [ -28.9%,  -18.0%]  p=0.0001  better       not worse
+floored - own 0.98 0.25 (hindsight)                   -17.6% [ -23.5%,  -11.8%]  p=0.0001  better       not worse
+floored - shared 0.98 0.5 (hindsight)                 -18.7% [ -24.0%,  -13.3%]  p=0.0001  better       not worse

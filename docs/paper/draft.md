@@ -175,8 +175,8 @@ tuned LinUCB and 36% [14, 63] less than a tuned sliding window. Against DAL as s
 LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without one very short route, whose percentages are extreme, these two leads are about 40% but not significant (p = .09). The lead comes from the 35 pairs in which the best route changes. In the other 30, a LinUCB with long memory was better in all but one. That the repair is what helped was not shown (-55% [-164, +12]).
 
 **Rivals that explore at random** (exp. 46). All the linear rivals above explore by optimism, and in the simulations of Werge et al. [2026] randomised versions did much better. We ran two on top of our discounted LinUCB,
-after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 45 to 75% less.
-With their best settings on the test data the leads over the better style were 18 to 34%, all significant. Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
+after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 44 to 75% less.
+With their best settings on the test data the leads over the better style were 18 to 41%, all significant. (Each rival is the mean of five runs with separate random draws. We had first given all worlds the same draws, which an automated review noticed; no conclusion changed.) Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
 
 ## 5. The combined agent, in simulation
 
@@ -265,7 +265,7 @@ change, and our data cannot say. Records of that would be worth more than anothe
 
 ## Reproducibility
 
-Code, commits, seeds and outputs: the project repository, experiments 33 to 45. No third-party data or code is redistributed; sources are in
+Code, commits, seeds and outputs: the project repository, experiments 33 to 46. No third-party data or code is redistributed; sources are in
 `docs/real-data.md`. The code is under the MIT licence. **[TODO]** Archive a release.
 
 ## Before submission [TODO]

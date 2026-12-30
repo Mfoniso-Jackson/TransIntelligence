@@ -1,0 +1,7 @@
+=== with a state: floored 8.335; rivals, mean of 5 (each replicate) ===
+  own 0.99 0.25     10.732  (10.532, 10.900, 10.599, 10.841, 10.788)
+  shared 0.99 0.25  10.933  (10.918, 10.957, 10.949, 11.010, 10.831)
+  shared 0.99 0.5   10.835  (10.938, 10.774, 10.884, 10.757, 10.824)
+floored - own 0.99 0.25 (hindsight)                   -22.3% [ -24.6%,  -20.1%]  p=0.0001  better       not worse
+floored - shared 0.99 0.25                            -23.8% [ -26.1%,  -21.6%]  p=0.0001  better       not worse
+floored - shared 0.99 0.5 (hindsight)                 -23.1% [ -24.9%,  -21.2%]  p=0.0001  better       not worse

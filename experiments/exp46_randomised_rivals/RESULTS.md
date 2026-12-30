@@ -1,5 +1,9 @@
 # Experiment 46: rivals that explore at random
 
+> **Correction, 30 December 2026.** An automated review noticed that each rival replayed one sequence of random draws in every world. With separate draws per world and five
+> replicates (`replicates.py`, `output/replicates_*.txt`) no conclusion changes. On routes (43) the hindsight lead is 41%, not 34%; on routes (42) it is 20%, now p = .02. "The gap is closed"
+> below holds only for few actions and at most one number of context. The text and tables below are as first written. Full [audit](../../docs/milestone11/experiment46-independent-audit.md).
+
 **In one line.** Randomised versions of discounted LinUCB do not take the lead away. They were mostly no better than the optimistic version we had been using.
 
 ## Background

@@ -16,9 +16,17 @@ from experiments.exp34_expecting_drift.players import Player, discounted
 
 
 class RandomisedLinear(DiscountedLinUCB):
-    def __init__(self, actions, discount: float, spread: float, shared: bool) -> None:
+    """`replicate` None: the draws of the run reported first, the same sequence in every world.
+    A number: a sequence of its own for each world (from its first outcome) and each number."""
+
+    def __init__(self, actions, discount: float, spread: float, shared: bool, replicate: int | None = None) -> None:
         super().__init__(actions, discount, spread)
-        self.shared, self.rng = shared, random.Random(f"{discount}/{spread}/{shared}")
+        self.shared, self.replicate, self.rng = shared, replicate, random.Random(f"{discount}/{spread}/{shared}")
+
+    def observe(self, x: float, action: Hashable, y: float) -> None:
+        if self.replicate is not None and not self.weight:
+            self.rng = random.Random(f"{self.replicate}/{x}/{y}/{self.discount}/{self.bonus}/{self.shared}")
+        super().observe(x, action, y)
 
     def choose(self, x: float, best_within) -> Hashable:
         noise = self.bonus * (math.sqrt(self.squares / self.weight) if self.weight else 1.0)
@@ -32,10 +40,10 @@ class RandomisedLinear(DiscountedLinUCB):
         return max(self.actions, key=value)
 
 
-def player(style: str, discount: float, spread: float) -> Player:
+def player(style: str, discount: float, spread: float, replicate: int | None = None) -> Player:
     if style == "optimism":
         return discounted(discount, spread)
-    return Player(bandit=lambda actions: RandomisedLinear(actions, discount, spread, style == "shared"))
+    return Player(bandit=lambda actions: RandomisedLinear(actions, discount, spread, style == "shared", replicate))
 
 
 STYLES = ("optimism", "own", "shared")

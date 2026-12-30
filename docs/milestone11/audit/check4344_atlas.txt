@@ -1,0 +1,4 @@
+atlas: 18 units; floored 0.690. p-values not adjusted
+  against linucb 0.99    -41.7%  BCa [-76, -25]  t p=0.0030  Wilcoxon p=0.0003  sign flips p=0.0002  behind in 3  leaving one out -61 to -36%
+  against linucb 0.995   -32.0%  BCa [-49, -17]  t p=0.0014  Wilcoxon p=0.0016  sign flips p=0.0009  behind in 4  leaving one out -51 to -28%
+  against linucb 0.998   -33.7%  BCa [-55, -18]  t p=0.0028  Wilcoxon p=0.0034  sign flips p=0.0013  behind in 5  leaving one out -50 to -29%
