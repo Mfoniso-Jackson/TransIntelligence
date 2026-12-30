@@ -1,0 +1,28 @@
+=== atlas: 65 runs, 18 units; regret in % of the best latency ===
+  floored                 0.690
+  dal 4.0 1.0 forced      0.925   as stated
+  dal 4.0 3.0 forced      0.925
+  dal 0.4 1.0 forced      1.111
+  dal 0.4 3.0 forced      1.111
+  dal 4.0 10.0 forced     1.210
+  dal 0.4 10.0 forced     1.393
+  doubting                1.543
+  dal 4.0 30.0 forced     2.220
+  dal 0.4 30.0 forced     2.348
+  dal 4.0 100.0 forced    8.373
+  dal 0.4 100.0 forced    8.428
+  dal 4.0 1.0 all         37.000   as stated
+  dal 4.0 3.0 all         37.003
+  dal 0.4 1.0 all         37.123
+  dal 0.4 3.0 all         37.134
+  dal 4.0 10.0 all        37.136
+  dal 0.4 10.0 all        37.269
+  dal 0.4 30.0 all        38.608
+  dal 4.0 30.0 all        38.638
+  dal 0.4 100.0 all       49.533
+  dal 4.0 100.0 all       49.582
+floored - dal 4.0 1.0 forced (best in hindsight)      -25.5% [ -50.6%,   -2.4%]  p=0.1207  inconclusive not worse
+floored - dal 4.0 1.0 all                             -98.1% [-258.3%,  -12.1%]  p=0.0001  better       not worse
+doubting - dal 4.0 1.0 forced (best in hindsight)      66.7% [ -59.3%,  255.1%]  p=0.5786  inconclusive NOT SHOWN
+doubting - dal 4.0 1.0 all                            -95.8% [-256.6%,   -8.7%]  p=0.0022  better       not worse
+

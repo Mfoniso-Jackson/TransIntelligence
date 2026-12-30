@@ -1,5 +1,8 @@
 # Experiment 44: the lead holds on networks that are not AWS
 
+> **Correction (experiment 45).** Our rebuild of DAL used too strict a detector. With the setting its authors state, the lead over DAL is 26% and not significant (p = .12); "not worse", which H2 claimed, holds.
+> The text below is as first written.
+
 **In one line:** on 65 routes between independent servers around the world, the manager, frozen since experiment 43, had 28 to 44% less regret
 than six rivals, three of them tuned on this kind of data. All six differences are significant. The gain is 0.2 to 0.5 ms on an average route of 125 ms.
 

@@ -19,6 +19,8 @@ A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between
 is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here.
 [Full account](../experiments/exp44_ripe_atlas/RESULTS.md).
 
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
+
 ## Experiment 43: never locked out
 
 After a bad spell the manager could leave the best option for good (experiment 42). `BoundedRechecks` looks again soon
@@ -37,6 +39,8 @@ and stayed ahead when they were tuned on the test itself. On new real routes it 
 tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**: discounted LinUCB is level (+2.5% [-36.9, +58.8]).
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
 [Full account](../experiments/exp42_authors_code/RESULTS.md).
+
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
 
 ## Experiment 41: testing the models first
 

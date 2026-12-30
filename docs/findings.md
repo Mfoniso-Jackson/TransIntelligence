@@ -1230,6 +1230,8 @@ and stayed ahead when they were tuned on the test itself. On new real routes it 
 tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**: discounted LinUCB is level (+2.5% [-36.9, +58.8]).
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
 
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
+
 → [experiments/exp42_authors_code/RESULTS.md](../experiments/exp42_authors_code/RESULTS.md)
 
 ## Experiment 43 — Never locked out
@@ -1248,6 +1250,8 @@ A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between
 32 to 42% less regret than three discounted LinUCBs and 28 to 44% less than three rivals tuned on this kind of data, all significant. With rivals tuned on the test itself the lead is
 26 to 28%, not significant against DAL. It comes from the pairs where the best route changes; where one route is always best, a LinUCB with long memory does better. The gain
 is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here.
+
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
 
 → [experiments/exp44_ripe_atlas/RESULTS.md](../experiments/exp44_ripe_atlas/RESULTS.md)
 

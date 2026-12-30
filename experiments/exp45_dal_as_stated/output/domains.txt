@@ -1,0 +1,29 @@
+=== domains: 540 runs, 60 units; regret in % of random play ===
+  floored                 6.871
+  doubting                7.033
+  dal 0.4 1.0 all         7.910
+  dal 0.4 10.0 all        7.976
+  dal 0.4 30.0 all        8.097
+  dal 0.4 3.0 all         8.303
+  dal 0.4 100.0 all       11.154
+  dal 4.0 3.0 all         12.152
+  dal 4.0 1.0 all         12.381   as stated
+  dal 4.0 10.0 all        12.387
+  dal 4.0 30.0 all        12.979
+  dal 4.0 30.0 forced     13.774
+  dal 4.0 100.0 forced    13.980
+  dal 0.4 100.0 forced    15.642
+  dal 4.0 100.0 all       15.764
+  dal 4.0 10.0 forced     16.186
+  dal 4.0 3.0 forced      16.516
+  dal 4.0 1.0 forced      16.915   as stated
+  dal 0.4 30.0 forced     19.043
+  dal 0.4 10.0 forced     23.750
+  dal 0.4 1.0 forced      24.213
+  dal 0.4 3.0 forced      24.448
+floored - dal 4.0 1.0 forced                          -59.4% [ -66.1%,  -53.1%]  p=0.0001  better       not worse
+floored - dal 4.0 1.0 all                             -44.5% [ -48.9%,  -40.0%]  p=0.0001  better       not worse
+floored - dal 0.4 1.0 all (best in hindsight)         -13.1% [ -19.0%,   -7.1%]  p=0.0004  better       not worse
+doubting - dal 4.0 1.0 forced                         -58.4% [ -65.4%,  -52.0%]  p=0.0001  better       not worse
+doubting - dal 4.0 1.0 all                            -43.2% [ -47.5%,  -38.8%]  p=0.0001  better       not worse
+doubting - dal 0.4 1.0 all (best in hindsight)        -11.1% [ -17.6%,   -4.6%]  p=0.0022  better       not worse

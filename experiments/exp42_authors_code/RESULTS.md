@@ -1,5 +1,8 @@
 # Experiment 42: published rivals, in their authors' own code
 
+> **Correction (experiment 45).** Our rebuild of DAL used too strict a detector. With the setting its authors state, "better than DAL" on routes is withdrawn (-25%, p = .07; "not worse" holds),
+> and the hindsight lead in domains is 11%, not 40%. The text below is as first written.
+
 **In one line.** Our manager beat two published methods in both arenas as
 planned. On real routes that lead depended on how the rivals were tuned, and the
 encouraging result of experiment 38 was **not repeated**: plain LinUCB is level with ours.
