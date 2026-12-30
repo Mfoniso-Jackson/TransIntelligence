@@ -149,6 +149,18 @@ already combines budgets with forgetting; see also
 [NeuralUCB routing](https://arxiv.org/abs/2603.30035). These were seen in
 search results only, not read.
 
+## FreshRetailNet-LT, daily sales of fresh food
+
+Screened on 30 December 2026 for [milestone 11](milestone11/research-proposal.md): how much of one product should one store order for a day? 1,057 stores, 576 products, June 2023 to July 2025.
+Split by store before looking: 123 for screening, 299 for development, 635 held out and unread.
+
+- The best quantity really changes: the best order of each 28 days beats the best fixed one by 26% in the median product, against 3% with the days shuffled.
+- A moving quantile over seven days already follows that. Switching between memory lengths gains nothing beyond luck. Knowing price and weekday saves 8%.
+- Taking sales for demand costs 147% more; a rule that uses only "sold out or not" costs 3% more than knowing demand.
+- **48.6% of days have a sell-out**, where the card says about 20%. Demand is known only on the other days. Units are normalised and there are no costs.
+
+Scripts and outputs: `experiments/real_data_screening/fresh_retail*`. No method of ours has been run on it.
+
 ## Sources and licences
 
 The data is not in this repository. Checks: `experiments/real_data_screening/`.
@@ -166,3 +178,4 @@ The data is not in this repository. Checks: `experiments/real_data_screening/`.
   non-commercial, for academics. Its site could not be reached from here.
 - SPROUT: *CARROT: A Cost Aware Rate Optimal Router*, [arXiv:2502.03261](https://arxiv.org/abs/2502.03261); [data](https://huggingface.co/datasets/CARROT-LLM-Routing/SPROUT). Prices were taken from a search excerpt of the authors' model card, matched by order; all 13 were later checked against Table 2 of the paper and agree.
 - [RouterBench](https://huggingface.co/datasets/withmartian/routerbench), [AutoBench router benchmark](https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10) (CC BY 4.0).
+- [FreshRetailNet-LT](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-LT), CC BY 4.0; its authors are not named yet. Related paper on the 50K version: [arXiv:2505.16319](https://arxiv.org/abs/2505.16319).

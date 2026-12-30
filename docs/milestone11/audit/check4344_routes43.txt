@@ -1,0 +1,4 @@
+routes43: 18 units; floored 0.144. p-values not adjusted
+  against linucb 0.99    -69.9%  BCa [-121, -41]  t p=0.0023  Wilcoxon p=0.0000  sign flips p=0.0000  behind in 1  leaving one out -71 to -66%
+  against linucb 0.995   -67.7%  BCa [-109, -38]  t p=0.0017  Wilcoxon p=0.0003  sign flips p=0.0001  behind in 2  leaving one out -69 to -65%
+  against linucb 0.998   -61.6%  BCa [-133, -27]  t p=0.0225  Wilcoxon p=0.0040  sign flips p=0.0026  behind in 4  leaving one out -64 to -54%

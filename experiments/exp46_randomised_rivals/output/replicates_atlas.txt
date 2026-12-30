@@ -1,0 +1,9 @@
+=== atlas: floored 0.690; rivals, mean of 5 (each replicate) ===
+  own 0.995 1.0     1.721  (1.661, 1.720, 1.755, 1.669, 1.799)
+  shared 0.995 2.0  2.704  (2.736, 2.658, 2.709, 2.718, 2.697)
+  own 0.998 0.5     1.086  (1.110, 1.121, 1.096, 1.041, 1.063)
+  shared 0.999 1.0  1.221  (1.228, 1.231, 1.265, 1.189, 1.194)
+floored - own 0.995 1.0                               -59.9% [-118.4%,  -18.5%]  p=0.0006  better       not worse
+floored - shared 0.995 2.0                            -74.5% [-160.5%,  -20.0%]  p=0.0002  better       not worse
+floored - own 0.998 0.5 (hindsight)                   -36.5% [ -52.0%,  -21.9%]  p=0.0006  better       not worse
+floored - shared 0.999 1.0 (hindsight)                -43.5% [ -67.6%,  -22.7%]  p=0.0006  better       not worse

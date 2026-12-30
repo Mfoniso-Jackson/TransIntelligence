@@ -1,0 +1,11 @@
+935 series; last 7 days, any quantity: 15.1% of mean demand; best fixed quantity: 19.7
+ 8 orders from 0.4 to 2.5 times the warm-up mean: 16.7 (+10.5%)
+ 8 orders from 0.25 to 4.0 times the warm-up mean: 16.2 (+7.3%)
+ 8 orders from 0.1 to 6.0 times the warm-up mean: 16.7 (+10.6%)
+12 orders from 0.4 to 2.5 times the warm-up mean: 16.6 (+9.5%)
+12 orders from 0.25 to 4.0 times the warm-up mean: 15.9 (+4.9%)
+12 orders from 0.1 to 6.0 times the warm-up mean: 15.9 (+5.2%)
+16 orders from 0.4 to 2.5 times the warm-up mean: 16.5 (+9.1%)
+16 orders from 0.25 to 4.0 times the warm-up mean: 15.7 (+4.0%)
+16 orders from 0.1 to 6.0 times the warm-up mean: 15.6 (+3.1%)
+share of days on which the wanted order lies outside the range: {'0.4-2.5': np.float64(0.15), '0.25-4': np.float64(0.047), '0.1-6': np.float64(0.014)}

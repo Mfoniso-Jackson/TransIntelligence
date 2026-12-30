@@ -1804,6 +1804,16 @@ is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not s
 
 *Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 58%, 43% against an extension of ours, and 11% against that extension's best setting in hindsight.
 
+## 7zp. Experiment 46 — Rivals that explore at random (Phase 10)
+
+**Question.** Is the lead over discounted LinUCB only a lead over optimism?
+
+**Result.** Every linear rival so far explored by optimism, and Werge et al. (2026) found randomised versions much better in their simulations. Here two randomised
+discounted bandits did not take the lead away: the manager had 21 to 24% less regret in simulated domains on new seeds, and 45 to 75% less on the two network data sets where a lead is
+claimed (reused data). With the rivals tuned on the test itself, 18 to 34%. Randomising was never shown to be better than optimism. A wider grid also cuts experiment 43's lead over LinUCB with
+hindsight from 49 to 40%. Choosing language models was not covered. Full account:
+`experiments/exp46_randomised_rivals/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed

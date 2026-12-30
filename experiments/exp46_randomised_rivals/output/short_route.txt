@@ -1,0 +1,7 @@
+without (156, '7106-7131'), 0.33 ms: 64 pairs, 18 groups {'floored': 0.313, 'own 0.995 1.0': 0.948, 'shared 0.995 2.0': 1.399, 'own 0.998 0.5': 0.619, 'shared 0.999 1.0': 0.737}
+tuned in development
+floored - own 0.995 1.0                               -66.9% [-127.2%,  -25.5%]  p=0.0001  better       not worse
+floored - shared 0.995 2.0                            -77.6% [-135.4%,  -37.3%]  p=0.0000  better       not worse
+best in hindsight
+floored - own 0.998 0.5                               -49.4% [ -73.3%,  -26.8%]  p=0.0007  better       not worse
+floored - shared 0.999 1.0                            -57.5% [ -87.6%,  -31.6%]  p=0.0007  better       not worse

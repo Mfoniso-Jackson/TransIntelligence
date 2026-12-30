@@ -34,6 +34,8 @@ Self-modelling beyond stale answers (Phase 9), reliable transfer across domains 
 
 ## Research
 
+**What may be claimed, and what may not:** [docs/milestone11/evidence-ledger.md](docs/milestone11/evidence-ledger.md).
+
 See [docs/master-context.md](docs/master-context.md) for the founding research brief (vision, phased roadmap, working style) this program operationalizes.
 
 A first draft of a paper on what survived outside the simulator is in [docs/paper/draft.md](docs/paper/draft.md).

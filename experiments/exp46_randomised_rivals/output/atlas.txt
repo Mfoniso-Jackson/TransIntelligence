@@ -1,0 +1,72 @@
+=== atlas: 65 runs, 18 units; regret in % of the best latency ===
+  floored                 0.690
+  optimism 0.999 2.0      0.937
+  optimism 0.998 2.0      0.958
+  optimism 0.995 1.0      1.014
+  optimism 0.999 1.0      1.020
+  optimism 0.998 1.0      1.040
+  own 0.998 0.5           1.045
+  optimism 0.999 0.5      1.053   tuned in development
+  optimism 0.995 0.5      1.120
+  own 0.999 0.5           1.123
+  own 0.999 0.25          1.125
+  optimism 0.998 0.5      1.125
+  optimism 0.995 2.0      1.173
+  optimism 0.99 1.0       1.183
+  own 0.999 1.0           1.207
+  shared 0.999 1.0        1.210
+  shared 0.998 0.5        1.218
+  optimism 0.99 0.5       1.235
+  shared 0.999 0.5        1.241
+  optimism 0.999 0.25     1.253
+  optimism 0.998 0.25     1.269
+  shared 0.998 1.0        1.279
+  own 0.995 0.5           1.299
+  own 0.998 1.0           1.320
+  own 0.998 0.25          1.331
+  shared 0.995 0.5        1.334
+  shared 0.999 2.0        1.353
+  shared 0.995 0.25       1.369
+  own 0.995 0.25          1.379
+  shared 0.99 0.5         1.381
+  own 0.999 2.0           1.388
+  optimism 0.995 0.25     1.389
+  shared 0.999 0.25       1.403
+  shared 0.998 0.25       1.405
+  own 0.99 0.5            1.438
+  optimism 0.99 0.25      1.518
+  optimism 0.98 0.5       1.554
+  optimism 0.99 2.0       1.660
+  own 0.99 0.25           1.663
+  shared 0.998 2.0        1.676
+  optimism 0.98 1.0       1.684
+  shared 0.995 1.0        1.704
+  shared 0.99 0.25        1.729
+  own 0.995 1.0           1.751   tuned in development
+  own 0.998 2.0           1.822
+  shared 0.98 0.5         1.967
+  own 0.98 0.25           2.007
+  shared 0.99 1.0         2.034
+  own 0.98 0.5            2.113
+  shared 0.98 0.25        2.321
+  own 0.99 1.0            2.403
+  optimism 0.98 2.0       2.435
+  shared 0.995 2.0        2.782   tuned in development
+  optimism 0.98 0.25      2.814
+  shared 0.98 1.0         2.848
+  own 0.995 2.0           2.947
+  own 0.98 1.0            3.272
+  shared 0.99 2.0         4.214
+  own 0.99 2.0            4.681
+  shared 0.98 2.0         6.649
+  own 0.98 2.0            7.875
+tuned in development (Holm over the first two)
+floored - own 0.995 1.0                               -60.6% [-119.9%,  -18.1%]  p=0.0001  better       not worse
+floored - shared 0.995 2.0                            -75.2% [-161.1%,  -21.1%]  p=0.0000  better       not worse
+others (Holm over these lines)
+floored - optimism 0.999 0.5                          -34.5% [ -77.6%,   -3.7%]  p=0.1588  inconclusive not worse
+floored - optimism 0.999 2.0 (best in hindsight)      -26.4% [ -46.8%,   -7.4%]  p=0.0849  inconclusive not worse
+floored - own 0.998 0.5 (best in hindsight)           -34.0% [ -48.4%,  -20.0%]  p=0.0017  better       not worse
+floored - shared 0.999 1.0 (best in hindsight)        -43.0% [ -64.4%,  -23.5%]  p=0.0016  better       not worse
+own 0.995 1.0 - optimism 0.999 0.5                     66.2% [ -14.2%,  167.4%]  p=0.2310  inconclusive NOT SHOWN
+shared 0.995 2.0 - optimism 0.999 0.5                 164.1% [  12.9%,  390.0%]  p=0.1588  inconclusive NOT SHOWN

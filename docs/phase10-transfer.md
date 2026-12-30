@@ -11,6 +11,14 @@ routes did not repeat: discounted LinUCB is level there (experiment 42). With a
 second fix it was clearly better on a third set (experiment 43), and, unchanged, on
 networks outside AWS (experiment 44).
 
+## Experiment 46: rivals that explore at random
+
+Every linear rival so far explored by optimism, and Werge et al. (2026) found randomised versions much better in their simulations. Here two randomised
+discounted bandits did not take the lead away: the manager had 21 to 24% less regret in simulated domains on new seeds, and 45 to 75% less on the two network data sets where a lead is
+claimed (reused data). With the rivals tuned on the test itself, 18 to 34%. Randomising was never shown to be better than optimism. A wider grid also cuts experiment 43's lead over LinUCB with
+hindsight from 49 to 40%. Choosing language models was not covered.
+[Full account](../experiments/exp46_randomised_rivals/RESULTS.md).
+
 ## Experiment 44: the lead holds beyond AWS
 
 A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between independently hosted RIPE Atlas servers, fifty days each. The manager had

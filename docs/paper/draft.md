@@ -166,13 +166,17 @@ left it and never tried it again, though the rule of section 3 exists to prevent
 
 **The repair** (exp. 43) tries an option again soon after a bad surprise, then at doubling intervals, and retries every option within a small budget.
 It was developed in simulation and frozen before four more regions were read. There it halved our method's regret (-47% [-64, -31]) and cost
-nothing detectable in simulated domains (+2% [-1, 5]). The lead over LinUCB remained when that was tuned on the test data (-49% [-79, -22]), and over DAL likewise
+nothing detectable in simulated domains (+2% [-1, 5]). The lead over LinUCB remained when that was tuned on the test data (-49% [-79, -22]; -40% [-71, -11] on the wider grid of exp. 46), and over DAL likewise
 (-34% [-49, -19]; with DAL as stated, -37% [-89, -1], p = .22). This was the third set of routes, after two without a significant lead. GLR-klUCB was not run there. The gain is about 0.3 ms on 134 ms.
 
 **The repeat** (exp. 44) left AWS. RIPE Atlas anchors are small servers hosted by independent organisations. We used 65 pairs in 18 separate groups, for fifty days, with the group as the
 unit. Our method was frozen; rivals were tuned on other anchors, where one had looked better than ours. We expected not to beat them. Ours had 28% [11, 47] less regret than the
 tuned LinUCB and 36% [14, 63] less than a tuned sliding window. Against DAL as stated, which did better than the version we had tuned, the lead of 26% [2, 51] is not significant (p = .12). With settings chosen on the test itself,
 LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without one very short route, whose percentages are extreme, these two leads are about 40% but not significant (p = .09). The lead comes from the 35 pairs in which the best route changes. In the other 30, a LinUCB with long memory was better in all but one. That the repair is what helped was not shown (-55% [-164, +12]).
+
+**Rivals that explore at random** (exp. 46). All the linear rivals above explore by optimism, and in the simulations of Werge et al. [2026] randomised versions did much better. We ran two on top of our discounted LinUCB,
+after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 44 to 75% less.
+With their best settings on the test data the leads over the better style were 18 to 41%, all significant. (Each rival is the mean of five runs with separate random draws. We had first given all worlds the same draws, which an automated review noticed; no conclusion changed.) Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
 
 ## 5. The combined agent, in simulation
 
@@ -247,7 +251,7 @@ real answers: the best model declines for a while, or becomes five times dearer.
 - The simulated domains favour what we thought of. On real data, change was observed only in the network links; for language models it was simulated, and
   call costs in experiment 41 were estimated.
 - Choices between experiments were adaptive. Corrections cover each experiment, not the whole sequence.
-- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. Our discounted and windowed LinUCB explore by optimism, with the bonus tuned and the noise estimated; randomised versions, which did much better in the simulations of Werge et al. [2026], were not run and might be stronger rivals. DAL was run only in our rebuild, as stated and with an extension of ours. At
+- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. Randomised rivals were run on simulated domains and network routes (section 4), not on language models. DAL was run only in our rebuild, as stated and with an extension of ours. At
   the exploration rate its authors state, forced tries are not repeated within our horizons. In experiment 37, Besson et al.'s method was our adaptation; in experiment 42 it was the author's code.
 - The routes of experiments 38, 42 and 43 come from one provider and the same dates. Experiment 44 repeats the last lead on other networks, but it is latency again.
 - Short records: 18 to 20 blocks or groups of network data, 10 blocks of clicks, 10 to 17 streams of questions.
@@ -261,7 +265,7 @@ change, and our data cannot say. Records of that would be worth more than anothe
 
 ## Reproducibility
 
-Code, commits, seeds and outputs: the project repository, experiments 33 to 45. No third-party data or code is redistributed; sources are in
+Code, commits, seeds and outputs: the project repository, experiments 33 to 46. No third-party data or code is redistributed; sources are in
 `docs/real-data.md`. The code is under the MIT licence. **[TODO]** Archive a release.
 
 ## Before submission [TODO]
@@ -273,7 +277,7 @@ Code, commits, seeds and outputs: the project repository, experiments 33 to 45. 
 
 ## References
 
-Checked December 2026. No mark: main text read, appendices not. *: read in full with appendices, as text extracted from the PDF, so figures were not seen and some equations and tables were garbled. †: not read; the bibliographic record was confirmed through search results, from indexes, authors' pages or preprints.
+Checked December 2026. No mark: main text read, appendices not. *: read in full with appendices, as text extracted from the PDF, so figures were not seen and some equations and tables were garbled. ‡: abstract, and as described by Werge et al. †: not read; the bibliographic record was confirmed through search results, from indexes, authors' pages or preprints.
 
 - *Alegre, Bazzan, da Silva. Minimum-Delay Adaptation in Non-Stationary Reinforcement Learning via Online High-Confidence Change-Point Detection. AAMAS 2021. [arXiv:2105.09452](https://arxiv.org/abs/2105.09452)
 - Bao, Tian, Zhang, Chen et al. OrcaRouter. 2026. [arXiv:2605.30736](https://arxiv.org/abs/2605.30736)
@@ -287,6 +291,7 @@ Checked December 2026. No mark: main text read, appendices not. *: read in full 
 - Gornet, Sinopoli. Restless Bandit Problem with Rewards Generated by a Linear Gaussian Dynamical System. 2024. [arXiv:2405.09584](https://arxiv.org/abs/2405.09584)
 - †Howard. Information Value Theory. IEEE Trans. Systems Science and Cybernetics 2(1), 1966.
 - *Hu, Bieker, Li, Jiang et al. RouterBench. 2024. [arXiv:2403.12031](https://arxiv.org/abs/2403.12031)
+- ‡Kim, Tewari. Randomized Exploration for Non-Stationary Stochastic Linear Bandits. UAI 2020. [arXiv:1912.05695](https://arxiv.org/abs/1912.05695)
 - †Lai, Robbins. Asymptotically Efficient Adaptive Allocation Rules. Advances in Applied Mathematics 6, 1985, 4-22.
 - Li, Zhang, Guo, Wang et al. LLMRouterBench. 2026. [arXiv:2601.07206](https://arxiv.org/abs/2601.07206)
 - Liu, Van Roy, Xu. Nonstationary Bandit Learning via Predictive Sampling. AISTATS 2023. [arXiv:2205.01970](https://arxiv.org/abs/2205.01970) (the extended version of June 2026 was read)
