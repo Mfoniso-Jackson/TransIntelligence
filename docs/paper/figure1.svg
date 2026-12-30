@@ -1,113 +1,113 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" width="960" height="790" role="img" aria-label="Regret of our method relative to each rival, by test" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="24.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The advantage did not travel in a straight line</text>
 <text x="24.0" y="48.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Regret of our method relative to each rival, with 95% intervals. Experiment numbers in brackets.</text>
-<text x="599.1" y="74.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">← ours better</text>
-<text x="619.1" y="74.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">rival better →</text>
-<line x1="441.8" x2="441.8" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
-<text x="441.8" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−100%</text>
-<line x1="525.5" x2="525.5" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
-<text x="525.5" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−50%</text>
-<line x1="609.1" x2="609.1" y1="84" y2="724" stroke="#666666" stroke-width="1"/>
-<text x="609.1" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
-<line x1="692.7" x2="692.7" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
-<text x="692.7" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+50%</text>
-<line x1="776.4" x2="776.4" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
-<text x="776.4" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+100%</text>
+<text x="579.4" y="74.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">← ours better</text>
+<text x="599.4" y="74.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">rival better →</text>
+<line x1="409.0" x2="409.0" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="409.0" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−100%</text>
+<line x1="499.2" x2="499.2" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="499.2" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−50%</text>
+<line x1="589.4" x2="589.4" y1="84" y2="724" stroke="#666666" stroke-width="1"/>
+<text x="589.4" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="679.6" x2="679.6" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="679.6" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="769.8" x2="769.8" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="769.8" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+100%</text>
 <line x1="860.0" x2="860.0" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
 <text x="860.0" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+150%</text>
 <text x="24.0" y="102.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">At home, in the first simulator</text>
 <text x="36.0" y="124.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">linear (33)</text>
 <text x="208.0" y="124.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
-<line x1="535.5" x2="542.2" y1="120" y2="120" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="538.8" cy="120" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="510.0" x2="517.3" y1="120" y2="120" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="513.6" cy="120" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="124.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−42%</text>
 <text x="36.0" y="150.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">nonlinear (33)</text>
 <text x="208.0" y="150.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
-<line x1="470.3" x2="476.9" y1="146" y2="146" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="473.6" cy="146" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="439.7" x2="446.9" y1="146" y2="146" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="443.3" cy="146" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="150.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−81%</text>
 <text x="24.0" y="190.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Other simulated domains</text>
 <text x="36.0" y="212.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">sources (33)</text>
 <text x="208.0" y="212.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
-<line x1="756.3" x2="839.9" y1="208" y2="208" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="798.1" cy="208" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="748.2" x2="838.4" y1="208" y2="208" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="793.3" cy="208" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="212.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+113%</text>
 <text x="36.0" y="238.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">congestion (33)</text>
 <text x="208.0" y="238.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
-<line x1="682.7" x2="729.5" y1="234" y2="234" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="706.1" cy="234" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="668.8" x2="719.3" y1="234" y2="234" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="694.0" cy="234" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="238.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+58%</text>
 <text x="36.0" y="264.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">order routing (33)</text>
 <text x="208.0" y="264.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
-<line x1="627.5" x2="686.0" y1="260" y2="260" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="655.9" cy="260" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="609.3" x2="672.4" y1="260" y2="260" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="639.9" cy="260" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="264.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+28%</text>
 <text x="24.0" y="304.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Generated domains, after a redesign</text>
 <text x="36.0" y="326.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">six kinds of change (34)</text>
 <text x="208.0" y="326.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, retuned</text>
-<line x1="580.7" x2="607.4" y1="322" y2="322" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="592.4" cy="322" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<line x1="558.7" x2="587.6" y1="322" y2="322" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="571.4" cy="322" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="936.0" y="326.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−10%</text>
 <text x="36.0" y="352.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">ten kinds of change (35)</text>
 <text x="208.0" y="352.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, retuned</text>
-<line x1="572.3" x2="579.0" y1="348" y2="348" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="575.6" cy="348" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="549.7" x2="556.9" y1="348" y2="348" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="553.3" cy="348" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="352.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−20%</text>
 <text x="24.0" y="392.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Real network links and routes</text>
 <text x="36.0" y="414.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">one region (37)</text>
 <text x="208.0" y="414.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB as named</text>
-<line x1="537.2" x2="579.0" y1="410" y2="410" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="558.9" cy="410" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="520.9" x2="553.3" y1="410" y2="410" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="535.3" cy="410" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="414.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−30%</text>
 <text x="36.0" y="440.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">one region (37)</text>
 <text x="208.0" y="440.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, second setting</text>
-<line x1="659.3" x2="724.5" y1="436" y2="436" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="691.1" cy="436" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="643.5" x2="712.1" y1="436" y2="436" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="677.8" cy="436" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="440.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+49%</text>
 <text x="36.0" y="466.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four regions, revised (38)</text>
 <text x="208.0" y="466.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, second setting</text>
-<line x1="466.9" x2="615.8" y1="462" y2="462" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="545.5" cy="462" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<line x1="466.7" x2="600.2" y1="462" y2="462" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="520.9" cy="462" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="936.0" y="466.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−38%</text>
 <text x="36.0" y="492.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four regions, revised (38)</text>
 <text x="208.0" y="492.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, long memory</text>
-<line x1="461.9" x2="624.1" y1="488" y2="488" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="552.2" cy="488" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<line x1="468.5" x2="611.1" y1="488" y2="488" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="528.1" cy="488" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="936.0" y="492.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−34%</text>
 <text x="36.0" y="518.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four other regions (42)</text>
 <text x="208.0" y="518.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, second setting</text>
-<line x1="513.7" x2="676.0" y1="514" y2="514" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="585.7" cy="514" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<line x1="502.8" x2="665.2" y1="514" y2="514" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="564.2" cy="514" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="936.0" y="518.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−14%</text>
 <text x="36.0" y="544.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four other regions (42)</text>
 <text x="208.0" y="544.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, long memory</text>
-<line x1="547.2" x2="707.8" y1="540" y2="540" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="612.4" cy="540" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<line x1="526.3" x2="697.6" y1="540" y2="540" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="593.0" cy="540" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="936.0" y="544.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+2%</text>
 <text x="36.0" y="570.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four more, repaired (43)</text>
 <text x="208.0" y="570.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, second setting</text>
-<line x1="435.1" x2="552.2" y1="566" y2="566" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="495.3" cy="566" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="454.1" x2="492.0" y1="566" y2="566" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="466.7" cy="566" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="570.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−68%</text>
 <text x="36.0" y="596.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">four more, repaired (43)</text>
 <text x="208.0" y="596.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, long memory</text>
-<line x1="421.7" x2="574.0" y1="592" y2="592" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="505.4" cy="592" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="459.5" x2="520.9" y1="592" y2="592" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="477.6" cy="592" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="596.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−62%</text>
 <text x="36.0" y="622.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">independent networks (44)</text>
 <text x="208.0" y="622.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, second setting</text>
-<line x1="528.8" x2="580.7" y1="618" y2="618" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="555.6" cy="618" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="481.2" x2="562.4" y1="618" y2="618" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="531.7" cy="618" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="622.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−32%</text>
 <text x="36.0" y="648.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">independent networks (44)</text>
 <text x="208.0" y="648.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, long memory</text>
-<line x1="520.4" x2="580.7" y1="644" y2="644" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="552.2" cy="644" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="477.6" x2="556.9" y1="644" y2="644" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="528.1" cy="644" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="648.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−34%</text>
 <text x="24.0" y="688.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Fresh food in 179 shops: cost, not regret</text>
 <text x="36.0" y="710.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">daily orders (48)</text>
 <text x="208.0" y="710.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, retuned</text>
-<line x1="618.6" x2="620.0" y1="706" y2="706" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
-<circle cx="619.1" cy="706" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="599.7" x2="601.1" y1="706" y2="706" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="600.2" cy="706" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="710.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+6%</text>
 <circle cx="30" cy="768" r="5" fill="#257de0"/>
 <text x="42.0" y="772.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">significant after correction</text>

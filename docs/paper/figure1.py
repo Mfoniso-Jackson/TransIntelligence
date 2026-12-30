@@ -1,4 +1,5 @@
 """Draws figure1.svg from numbers recorded in the experiments' output files.
+Intervals for real networks are those of the ratio, from docs/milestone12/audit/rerun_units.txt.
 
 Run: python docs/paper/figure1.py
 """
@@ -17,21 +18,21 @@ GROUPS = [
         ("six kinds of change (34)", "LinUCB, retuned", -10, -17, -1, False),
         ("ten kinds of change (35)", "LinUCB, retuned", -20, -22, -18, True)]),
     ("Real network links and routes", [
-        ("one region (37)", "LinUCB as named", -30, -43, -18, True),
-        ("one region (37)", "LinUCB, second setting", 49, 30, 69, True),
-        ("four regions, revised (38)", "LinUCB, second setting", -38, -85, 4, False),
-        ("four regions, revised (38)", "LinUCB, long memory", -34, -88, 9, False),
-        ("four other regions (42)", "LinUCB, second setting", -14, -57, 40, False),
-        ("four other regions (42)", "LinUCB, long memory", 2, -37, 59, False),
-        ("four more, repaired (43)", "LinUCB, second setting", -68, -104, -34, True),
-        ("four more, repaired (43)", "LinUCB, long memory", -62, -112, -21, True),
-        ("independent networks (44)", "LinUCB, second setting", -32, -48, -17, True),
-        ("independent networks (44)", "LinUCB, long memory", -34, -53, -17, True)]),
+        ("one region (37)", "LinUCB as named", -30, -38, -20, True),
+        ("one region (37)", "LinUCB, second setting", 49, 30, 68, True),
+        ("four regions, revised (38)", "LinUCB, second setting", -38, -68, 6, False),
+        ("four regions, revised (38)", "LinUCB, long memory", -34, -67, 12, False),
+        ("four other regions (42)", "LinUCB, second setting", -14, -48, 42, False),
+        ("four other regions (42)", "LinUCB, long memory", 2, -35, 60, False),
+        ("four more, repaired (43)", "LinUCB, second setting", -68, -75, -54, True),
+        ("four more, repaired (43)", "LinUCB, long memory", -62, -72, -38, True),
+        ("independent networks (44)", "LinUCB, second setting", -32, -60, -15, True),
+        ("independent networks (44)", "LinUCB, long memory", -34, -62, -18, True)]),
     ("Fresh food in 179 shops: cost, not regret", [
         ("daily orders (48)", "LinUCB, retuned", 6, 5.7, 6.5, True)]),
 ]
 SURFACE, INK, MUTED, GRID, MARK = "#ffffff", "#191919", "#666666", "#e3e3e3", "#257de0"
-LEFT, RIGHT, LOW, HIGH, ROW, WIDTH = 400, 860, -125, 150, 26, 960
+LEFT, RIGHT, LOW, HIGH, ROW, WIDTH = 400, 860, -105, 150, 26, 960
 
 
 def x(value: float) -> float:

@@ -1,6 +1,8 @@
 # 2. Is the paper ready?
 
-Reviewer-style reading of [draft 3](../paper/draft.md). **Verdict: the numbers stand; the paper is not ready to submit.** What is missing is mostly outside the text: authors, an outside reader, and a venue that accepts how it was made.
+> **Later the same day:** points 1 to 9 were applied in [draft 4](../paper/draft.md) ([plan](paper-revision-plan.md)). Doing point 1 for the paper's own tables brought up something new: by the ratio interval, experiment 38's "not worse" would have narrowly failed (12% against a limit of 10%). The paper says so. What follows describes draft 3.
+
+Reviewer-style reading of draft 3. **Verdict: the numbers stand; the paper is not ready to submit.** What is missing is mostly outside the text: authors, an outside reader, and a venue that accepts how it was made.
 
 ## Assessment
 

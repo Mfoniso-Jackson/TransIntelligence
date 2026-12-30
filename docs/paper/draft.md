@@ -1,17 +1,15 @@
 # A shrinking advantage: following one adaptive agent from its author's simulator to real decision logs
 
-**Draft 3, 30 December 2026. Not submitted, not reviewed by anyone outside the project.**
-Authors: *to be completed.*
+**Draft 4, 30 December 2026. Not submitted, not reviewed by anyone outside the project.** Items marked **[TODO]** are open.
+Authors: *to be completed.*[^ai]
 
-> Note for the author, to remove before submission: the code, experiments and this text were
-> produced with an AI coding assistant. Venues require this to be disclosed.
-> Items marked **[TODO]** are open.
+[^ai]: **Use of AI [TODO: authors to correct until it is true].** An AI coding assistant wrote the code, ran the experiments, and drafted most of this text and many of the hypotheses, at the direction of the authors, who approved each stage. The authors take responsibility for the content.
 
 ## Abstract
 
 Methods for acting in a changing world are mostly evaluated in simulators written by their authors. We follow one line of adaptive decision
-methods through fourteen experiments in which its surroundings became less and less our own: other simulated domains, real network and click
-logs, about 120,000 questions answered by language models, and the sales of 179 shops. From the first experiment outside our simulator on, hypotheses, settings and decision rules were committed before evaluation.
+methods through fifteen experiments in which its surroundings became less and less our own: other simulated domains, real network and click
+logs, about 120,000 questions answered by language models, and the sales of 179 shops. From the first experiment outside our simulator on, hypotheses, settings and decision rules were committed before evaluation, except in one that corrects a rival.
 
 At home the method had up to 81% less regret than a standard rival, discounted LinUCB. The first time it left home it had 28 to 113% *more*.
 Redesigned, it had 20% less over ten generated kinds of change, but on real network links another setting of the same rival beat it by a third.
@@ -25,7 +23,7 @@ real ones. The choice of which rival to name decided verdicts. And twice a rival
 
 An agent whose options change must notice when what it knows has gone out of
 date, and pay to find out. There are many methods for this, most with
-guarantees, and most tested on synthetic data (Gerogiannis et al. [2026] make the same
+guarantees, and most tested on synthetic data (Gerogiannis et al. [2026a] make the same
 observation). How much of a measured advantage is left when the test is no longer the
 author's own is rarely reported for a single method.
 
@@ -57,7 +55,7 @@ unknown dynamics; Werge et al. [2026] give weighted Bayesian posteriors for line
 Our main rival, discounted LinUCB, is due to Russac et al. [2019]. They tune its forgetting from a known horizon and amount of change; later papers report a flaw in the proof and a weaker rate [Wei and Luo 2021; Werge et al. 2026].
 Not having to know the rate has been treated
 with guarantees by Cheung et al. [2019] (a sliding window whose length a second bandit chooses, at a rate short of optimal) and Wei and Luo [2021] (a black-box reduction with the optimal rate for bandits, and no experiments), and
-by Gerogiannis et al. [2026] (DAL: any stationary bandit plus a change detector). DAL's guarantee is for abrupt changes that lie far enough apart, and its authors report the best results on nine real data sets.
+by Gerogiannis et al. [2026a] (DAL: any stationary bandit plus a change detector). DAL's guarantee is for abrupt changes that lie far enough apart, and its authors report the best results on nine real data sets. A longer version [Gerogiannis et al. 2026b] adds conditions for drifting environments and a forced exploration steered by the bandit, which its authors find better. We learned of it late and **have not run it**; it may be stronger than what we compare with.
 Besson et al. [2022] combine a detector with forced exploration, tested on synthetic data.
 
 **What to recheck.** We value a retry by the expected improvement of the
@@ -80,6 +78,10 @@ routers, a commercial one among them, fail to reliably beat the best single mode
 **Strong simple baselines.** Bietti et al. [2021] found a greedy method
 close behind the best contextual bandit on over 500 datasets, though further behind when every method was tuned to each dataset. Uniform exploration mostly hurt, a warning for forced retries like ours. All the datasets were stationary, which they call a key limitation.
 
+**Whether adapting pays.** Žliobaitė et al. [2015] treat adaptation as an investment whose gain must exceed its cost. Regol et al. [2025] forecast the performance of a model
+to decide whether to retrain it. Dasari [2026] found, over 3,933 runs, that no retraining policy beat never retraining by a practical margin when the model already learns from every sample. Vaquet and Hinder [2026] found that under mild drift
+false alarms and needless updates do harm. What we observe in sections 4 and 6 agrees with them.
+
 **Ordering under changing demand.** Chen et al. [2025] detect changes in demand and restart, also when sell-outs hide it. Hong et al. [2026] order one product with the data that we use, by predicting or generating demand from context.
 
 ## 3. Method and rules of evaluation
@@ -100,6 +102,10 @@ test once. Checks made afterwards do not have that separation: a rival given its
 repaired rule of experiment 41, which met data already used. They are marked where they appear. Differences are paired by seed, block or stream, with bootstrap 95% intervals and permutation tests, corrected by Holm's
 method within an experiment. "Not worse" means that the interval excludes a loss of 10%, or 0.5 points in section 6.
 In experiment 48 the margin is 5%.
+
+**Two intervals.** The intervals we committed to divide a resampled *difference* by the rival's *observed* mean. With few units and a rival whose regret varies a lot, they can pass -100%, which no ratio of regrets can.
+For the real networks, where this happens, we reran the players and give a second interval that resamples both methods together (10,000 draws). The rerun repeated every committed interval to within 0.1 points. Both
+intervals exclude zero in the same comparisons. One verdict would change: in experiment 38 "not worse" by the 10% margin held against one LinUCB with an upper limit of 9%, and the second interval ends at 12%. Verdicts and p-values in the text are the committed ones.
 Commits, failures and corrections are in the repository. That is our own record, not a registration with a third party. Experiment 45, a correction, has its plan and results in one commit.
 
 **The method changed along the way**, in answer to failures. Table 1 therefore follows a line of methods, not one frozen system. Within an experiment nothing
@@ -109,23 +115,23 @@ was changed after evaluation began, except for reruns after bugs, which are reco
 
 **Table 1. The advantage at growing distance.** Regret relative to the rival; negative is better for ours.
 
-| where | rival | difference |
-|---|---|---|
-| home, linear and nonlinear (exp. 33) | discounted LinUCB | -42%, -81% |
-| three other simulated domains (33) | the same | **+28%, +58%, +113%** |
-| generated domains, first redesign (34) | the same, retuned | -10% [-17, -1], not significant |
-| generated domains, ten kinds, four of them new (35) | the same | -20% [-22, -18] |
-| real network links in one region (37) | LinUCB as named in H1 | -30% [-43, -18] |
-| real network links in one region (37) | LinUCB, second setting | **+49%** [30, 69] |
-| real routes between regions, revised (38) | LinUCB, two strongest | -38% [-85, 4], -34% [-88, 9], not significant |
-| routes between four other regions (42) | the same two | -14% [-57, 40], **+2%** [-37, 59], not significant |
-| routes between four more regions, second repair (43) | the same two | -68% [-104, -34], -62% [-112, -21] |
-| routes between independent networks, nothing retuned (44) | the same two | -32% [-48, -17], -34% [-53, -17] |
-| fresh food in 179 shops (48), *cost instead of regret* | fading average (LinUCB, retuned) | **+6%** [6, 7] |
+| where | our method was | rival | difference [95% CI as committed] | [95% CI of the ratio] |
+|---|---|---|---|---|
+| home, linear and nonlinear (exp. 33) | predecessor | discounted LinUCB | -42%, -81% | |
+| three other simulated domains (33) | predecessor | the same | **+28%, +58%, +113%** | |
+| generated domains, first redesign (34) | drift tracker | the same, retuned | -10% [-17, -1], not significant | |
+| generated domains, ten kinds, four of them new (35) | tracker, unchecked answers go stale | the same | -20% [-22, -18] | |
+| real network links in one region (37) | the same | LinUCB as named in H1 | -30% [-43, -18] | [-38, -20] |
+| real network links in one region (37) | the same | LinUCB, second setting | **+49%** [30, 69] | [30, 68] |
+| real routes between regions, revised (38) | first repair | LinUCB, two strongest | -38% [-85, 4], -34% [-88, 9], not significant | [-68, 6], [-67, 12] |
+| routes between four other regions (42) | first repair | the same two | -14% [-57, 40], **+2%** [-37, 59], not significant | [-48, 42], [-35, 60] |
+| routes between four more regions, second repair (43) | second repair | the same two | -68% [-104, -34], -62% [-112, -21] | [-75, -54], [-72, -38] |
+| routes between independent networks, nothing retuned (44) | second repair, frozen | the same two | -32% [-48, -17], -34% [-53, -17] | [-60, -15], [-62, -18] |
+| fresh food in 179 shops (48), *cost instead of regret* | second repair | fading average (LinUCB, retuned) | **+6%** [6, 7] | |
 
 ![Figure 1: regret of our method relative to each rival, with 95% intervals](figure1.svg)
 
-*Figure 1. Table 1 as a picture, one row per rival. The last row is cost, not regret.*
+*Figure 1. Table 1 as a picture, one row per rival. For the real networks the lines are the intervals of the ratio. The last row is cost, not regret.*
 
 *The nonlinear home comparison favours our method, which is told the form of the response. The first three rows of the table test
 a change-detecting predecessor, the others the drift tracker.*
@@ -141,10 +147,10 @@ In simulation our method had beaten that same setting by 29%.
 best beat all learners. On randomised video clicks, the other real data of experiment 37, our method had the lowest
 average loss but was significantly better than only one of six rivals.
 
-**Rivals we did not write** (exp. 42). GLR-klUCB [Besson et al. 2022] was run in its author's package, DAL [Gerogiannis et al. 2026] in our rebuild,
+**Rivals we did not write** (exp. 42). GLR-klUCB [Besson et al. 2022] was run in its author's package, DAL [Gerogiannis et al. 2026a] in our rebuild,
 since we found no code. GLR-klUCB was tuned on our development data for each arena. DAL has the settings its authors state, except where marked.
 
-**Table 2. Regret of our method relative to published rivals** [95% CI].
+**Table 2. Regret of our method relative to published rivals** [95% CI as committed]; for real routes also {95% CI of the ratio}.
 
 | arena | rival | settings chosen beforehand | rival's best setting on the test data |
 |---|---|---|---|
@@ -152,9 +158,11 @@ since we found no code. GLR-klUCB was tuned on our development data for each are
 | | DAL (rebuilt), as stated | -58% [-65, -52] | |
 | | DAL (rebuilt), our extension | -43% [-48, -39] | -11% [-18, -5] |
 | | discounted LinUCB | -31% [-39, -24] | -17% [-23, -10] |
-| real routes | GLR-klUCB | -75% [-119, -38] | -13% [-43, 31] |
-| | DAL (rebuilt), as stated | -25% [-47, -5], p = .07 | -6% [-39, 41] |
-| | discounted LinUCB | +2% [-37, 59] | +16% [-30, 81] |
+| real routes | GLR-klUCB | -75% [-119, -38] {-86, -54} | -13% [-43, 31] {-42, 32} |
+| | DAL (rebuilt), as stated | -25% [-47, -5] {-44, -6}, p = .07 | -6% [-39, 41] {-41, 39} |
+| | discounted LinUCB | +2% [-37, 59] {-35, 60} | +16% [-30, 81] {-28, 89} |
+
+*In simulated domains, regret is taken as a share of random play's. By mean regret instead, the lead over LinUCB in hindsight is 16%, not 17%.*
 
 **The DAL rows are corrected.** We first ran DAL with a detector far stricter than its paper recommends for practice, and reported leads of 40 and 36%, both significant. We noticed when we read
 that paper in full (exp. 45). In their experiments the authors also let the detector watch the learner's own choices of options outside the set that is tried on purpose. In our tests every option is in that set, so this adds nothing, and
@@ -169,12 +177,12 @@ left it and never tried it again, though the rule of section 3 exists to prevent
 **The repair** (exp. 43) tries an option again soon after a bad surprise, then at doubling intervals, and retries every option within a small budget.
 It was developed in simulation and frozen before four more regions were read. There it halved our method's regret (-47% [-64, -31]) and cost
 nothing detectable in simulated domains (+2% [-1, 5]). The lead over LinUCB remained when that was tuned on the test data (-49% [-79, -22]; -40% [-71, -11] on the wider grid of exp. 46), and over DAL likewise
-(-34% [-49, -19]; with DAL as stated, -37% [-89, -1], p = .22). This was the third set of routes, after two without a significant lead. GLR-klUCB was not run there. The gain is about 0.3 ms on 134 ms.
+(-34% [-49, -19]; with DAL as stated, -37% [-89, -1], p = .22). This was the third set of routes, after two without a significant lead, and the method had been changed after each: **the next experiment, not this one, is the clean test.** GLR-klUCB was not run there. The gain is about 0.3 ms on 134 ms.
 
 **The repeat** (exp. 44) left AWS. RIPE Atlas anchors are small servers hosted by independent organisations. We used 65 pairs in 18 separate groups, for fifty days, with the group as the
-unit. Our method was frozen; rivals were tuned on other anchors, where one had looked better than ours. We expected not to beat them. Ours had 28% [11, 47] less regret than the
+unit. Eighteen is few, and one route of a third of a millisecond weighs heavily in the percentages. Our method was frozen; rivals were tuned on other anchors, where one had looked better than ours. We expected not to beat them. Ours had 28% [11, 47] less regret than the
 tuned LinUCB and 36% [14, 63] less than a tuned sliding window. Against DAL as stated, which did better than the version we had tuned, the lead of 26% [2, 51] is not significant (p = .12). With settings chosen on the test itself,
-LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without one very short route, whose percentages are extreme, these two leads are about 40% but not significant (p = .09). The lead comes from the 35 pairs in which the best route changes. In the other 30, a LinUCB with long memory was better in all but one. That the repair is what helped was not shown (-55% [-164, +12]).
+LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without one very short route, whose percentages are extreme, these two leads are about 40% but not significant (p = .09). The lead comes from the 35 pairs in which the best route changes. In the other 30, a LinUCB with long memory was better in all but one. That the repair is what helped was not shown (-55% [-164, +12]; of the ratio [-89, +15]).
 
 Eighteen units are few, so we checked both leads over the three LinUCBs in other ways afterwards. They hold under a t-test (largest p = .023, not adjusted), Wilcoxon's test and bias-corrected intervals, and whichever unit is left out.
 
@@ -273,8 +281,8 @@ real answers: the best model declines for a while, or becomes five times dearer.
 An adaptive method that looked strong where it was made was beaten elsewhere and repaired twice. It ended with a clear lead over LinUCB on network routes, repeated on independent networks and worth fractions of a millisecond. For language models it had a small lead over good learners and no
 demonstrated one over a running average. In ordering fresh food it lost to a fading average.
 
-Its clearest gains came where only the chosen option is seen and the best one changes now and then. Where the best rarely changed, or every option could be judged each time (in the shops partly by a guess), something simpler did as well or better. That is a pattern in our own few cases, not a tested rule. Testing it, on records
-of how real options change, would be worth more than another method.
+Its clearest gains came where only the chosen option is seen and the best one changes now and then. Where the best rarely changed, or every option could be judged each time (in the shops partly by a guess), something simpler did as well or better. That is a pattern in our own few cases, not a tested rule, and it agrees with earlier work on when
+adapting pays (section 2).
 
 ## Reproducibility
 
@@ -284,9 +292,9 @@ Code, commits, seeds and outputs: the project repository, experiments 33 to 48 (
 ## Before submission [TODO]
 
 - **Title, for the author to choose.** "A shrinking advantage" leaves out that the lead came back on routes. A candidate: "Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs".
-- Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run. Ask the DAL authors for their code.
+- Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run, with the newer DAL. Ask its authors for their code.
 - **Authors, and a reader outside the project**, who reruns at least one table. Table 2's simulated rows need no data.
-- **Disclosure.** Ask the venue first: some require that ideas, claims and results come from people. A text for the authors to correct until it is true: *"An AI coding assistant wrote the code, ran the experiments, and drafted most of this text and many of the hypotheses, at the direction of the authors, who approved each stage. The authors take responsibility for the content."*
+- **Disclosure.** Ask the venue first: some expect ideas, claims and results to come from people. The proposed text is the footnote on the first page.
 - Those marked † were checked against index records only. Read them, or cite them only for priority.
 
 ## References
@@ -299,10 +307,12 @@ Checked December 2026. No mark: main text read, appendices not. *: read in full 
 - *Bietti, Agarwal, Langford. A Contextual Bandit Bake-off. JMLR 2021. [arXiv:1802.04064](https://arxiv.org/abs/1802.04064)
 - Chen, Lyu, Yuan, Zhou. Learning When to Restart: Nonstationary Newsvendor from Uncensored to Censored Demand. 2025. [arXiv:2509.18709](https://arxiv.org/abs/2509.18709) (algorithms and case studies read, not the proofs)
 - *Cheung, Simchi-Levi, Zhu. Learning to Optimize under Non-Stationarity. AISTATS 2019. [arXiv:1810.03024](https://arxiv.org/abs/1810.03024)
+- Dasari. When to Retrain: An Empirical Study of Retraining Policies for Streaming ML Under Concept Drift, Budget, and Latency Constraints. 2026. [arXiv:2608.19488](https://arxiv.org/abs/2608.19488) (most read)
 - †da Silva, Basso, Bazzan, Engel. Dealing with Non-Stationary Environments Using Context Detection. ICML 2006, 217-224.
 - †Doya, Samejima, Katagiri, Kawato. Multiple Model-Based Reinforcement Learning. Neural Computation 14(6), 2002, 1347-1369.
 - Feng, Huang, Zhang, Magliacane. Factored Adaptation for Non-Stationary Reinforcement Learning. NeurIPS 2022. [arXiv:2203.16582](https://arxiv.org/abs/2203.16582)
-- Gerogiannis, Huang, Bose, Veeravalli. DAL: A Practical Prior-Free Black-Box Framework for Piecewise Stationary Bandits. ICML 2026. [arXiv:2501.19401](https://arxiv.org/abs/2501.19401)
+- Gerogiannis, Huang, Bose, Veeravalli. DAL: A Practical Prior-Free Black-Box Framework for Piecewise Stationary Bandits. ICML 2026 (a). [arXiv:2501.19401](https://arxiv.org/abs/2501.19401)
+- Gerogiannis, Huang, Bose, Veeravalli. Detection Augmented Learning In Non-Stationary Bandit Environments. 2026 (b). [arXiv:2610.25782](https://arxiv.org/abs/2610.25782) (abstract and parts read)
 - Gornet, Sinopoli. Restless Bandit Problem with Rewards Generated by a Linear Gaussian Dynamical System. 2024. [arXiv:2405.09584](https://arxiv.org/abs/2405.09584)
 - Hong, Huang, Li. Contextual Decision Making: Predictive or Generative. 2026. [arXiv:2610.32584](https://arxiv.org/abs/2610.32584) (case study read)
 - †Howard. Information Value Theory. IEEE Trans. Systems Science and Cybernetics 2(1), 1966.
@@ -315,13 +325,16 @@ Checked December 2026. No mark: main text read, appendices not. *: read in full 
 - *Nagabandi, Finn, Levine. Deep Online Learning via Meta-Learning: Continual Adaptation for Model-Based RL. ICLR 2019. [arXiv:1812.07671](https://arxiv.org/abs/1812.07671)
 - †Raftery, Kárný, Ettler. Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill. Technometrics 52(1), 2010, 52-66.
 - *Russac, Vernade, Cappé. Weighted Linear Bandits for Non-Stationary Environments. NeurIPS 2019. [arXiv:1909.09146](https://arxiv.org/abs/1909.09146) (discounted LinUCB)
+- Regol, Schwinn, Sprague, Coates, Markovich. When to Retrain a Machine Learning Model. ICML 2025. [arXiv:2505.14903](https://arxiv.org/abs/2505.14903) (method and conclusions read)
 - †Ryzhov, Powell, Frazier. The Knowledge Gradient Algorithm for a General Class of Online Learning Problems. Operations Research 60(1), 2012, 180-195.
 - *Somerstep, Polo, de Oliveira, Mangal et al. CARROT: A Cost Aware Rate Optimal Router (SPROUT data). 2025. [arXiv:2502.03261](https://arxiv.org/abs/2502.03261)
 - Taberner-Miller. ParetoBandit. 2026. [arXiv:2604.00136](https://arxiv.org/abs/2604.00136) (method and set-up read)
 - Urteaga, Wiggins. Sequential Monte Carlo Bandits. 2018. [arXiv:1808.02933](https://arxiv.org/abs/1808.02933)
+- Vaquet, Hinder. Does Better Drift Detection Always Yield Better Models? An Empirical Study on Stream Learning. 2026. [arXiv:2611.37631](https://arxiv.org/abs/2611.37631)
 - *Wei, Luo. Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach. COLT 2021. [arXiv:2102.05406](https://arxiv.org/abs/2102.05406)
 - *Werge, Wu, Akgül, Kandemir. Weighted Sequential Bayesian Inference for Non-Stationary Linear Contextual Bandits. UAI 2026. [arXiv:2307.03587](https://arxiv.org/abs/2307.03587)
 - Xu, Yu, Turner, Regan. Thompson Sampling in Dynamic Systems for Contextual Bandit Problems. 2013. [arXiv:1310.5008](https://arxiv.org/abs/1310.5008)
 - *Zhang, Li, Yang, Lu. Tackling Non-Stationarity in Reinforcement Learning via Causal-Origin Representation. ICML 2024. [arXiv:2306.02747](https://arxiv.org/abs/2306.02747)
+- Žliobaitė, Budka, Stahl. Towards Cost-Sensitive Adaptation: When Is It Worth Updating Your Predictive Model? Neurocomputing, 2015. [preprint](https://centaur.reading.ac.uk/38834/1/NEUCOM-D-13-01447R2.pdf)
 
 Data: KuaiRand ([arXiv:2208.08696](https://arxiv.org/abs/2208.08696)); R2-Bench ([arXiv:2602.02823](https://arxiv.org/abs/2602.02823)); EmbedLLM ([arXiv:2410.02223](https://arxiv.org/abs/2410.02223)); RoutingCompendium ([data](https://huggingface.co/datasets/Wikit/RoutingCompendium-perf)); [FreshRetailNet-LT](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-LT) (CC BY 4.0); CALM (see `docs/real-data.md`); [RIPE Atlas](https://atlas.ripe.net/) anchor measurements, July and August 2025, used under its terms (research; commercial use needs the RIPE NCC's permission).

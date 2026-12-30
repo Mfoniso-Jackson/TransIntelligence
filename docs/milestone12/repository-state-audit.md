@@ -20,13 +20,14 @@ The brief's baseline is confirmed: 46 and 48 merged, 47 designed but never run (
 | 46 | clean clone, all five arenas (Milestone 11) | identical |
 | 48 | the headroom table only (this audit) | identical. The main comparison has been run once |
 | 36 | full rerun (this audit) | identical, all 51 lines. A first try had been cut off by a time limit |
-| 33-35, 37-45 | not rerun in this audit | tests cover the code, not the published numbers |
+| 37, 38, 42 to 45 | the real-network comparisons with the rivals quoted in the paper ([script](audit/rerun_units.py), [output](audit/rerun_units.txt)) | every difference and interval repeated, to within 0.1 points |
+| 33 to 35, 39 to 41; simulated parts and clicks of the others | not rerun in this audit | tests cover the code, not the published numbers |
 
 All reruns used this environment. Nobody outside the project has rerun anything. Real-data tables need downloads; a fetch script exists for the AWS data (one archive verified) and for RIPE Atlas.
 
 ## Inconsistencies found
 
-Nothing in existing results was changed. These are proposed corrections.
+Nothing in existing results was changed. **Items 1 to 6 have since been corrected**; 7 is now explained in the README, not changed in code.
 
 1. The paper's abstract says "fourteen experiments". Sections 4 to 6 use experiments 33 to 46 and 48: **fifteen**.
 2. The abstract says that from the first experiment outside our simulator on, everything was committed beforehand. Section 3 and the ledger say that **experiment 45's plan and results share one commit**.

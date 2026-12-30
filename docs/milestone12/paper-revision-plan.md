@@ -1,6 +1,6 @@
 # 3. Revision plan for the paper
 
-Nothing here has been applied. Order matters: A needs no decision, B does.
+**A1 to A7 were applied on 30 December 2026, with the user's approval** (draft 4). For A2 the real-network comparisons were rerun, since their scores per unit had not been saved; simulated rows keep only the committed intervals, which are narrow. B and C are open.
 
 | | Change | From | Effort (assistant) |
 |---|---|---|---|

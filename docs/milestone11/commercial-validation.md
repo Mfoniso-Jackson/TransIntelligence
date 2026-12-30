@@ -27,9 +27,9 @@ Nothing built here has a demonstrated commercial advantage. The clearest real re
 |---|---|---|---|---|---|---|
 | **Fresh-food ordering** | 5 | 4 | 5 | 4 | 3 | **21** |
 | Infrastructure | 4 | 2 | 5 | 4 | 2 | 17 |
-| Enterprise decisions | 2 | 3 | 2 | 3 | 3 | 13 |
 | Predictive maintenance | 3 | 5 | 2 | 1 | 4 | 15 |
 | Scheduling | 3 | 4 | 2 | 2 | 3 | 14 |
+| Enterprise decisions | 2 | 3 | 2 | 3 | 3 | 13 |
 
 First place stands if any one criterion is dropped. In the earlier blueprint "enterprise decisions" led with 72 of 100, mostly on the strength of choosing AI models, which experiment 41 has since ruled out.
 
