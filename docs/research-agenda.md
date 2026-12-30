@@ -9,9 +9,9 @@ project vision (see `docs/architecture.md`, `docs/intelligence-model.md`):
 vision motivates the program, this document constrains near-term work to
 what can actually be measured.
 
-All forty-three experiments below have now run. For a standalone summary of
+All forty-four experiments below have now run. For a standalone summary of
 what they actually established — without reading this document's
-incremental updates or forty-three separate `RESULTS.md` files — see
+incremental updates or forty-four separate `RESULTS.md` files — see
 [docs/findings.md](findings.md).
 
 Distinguish four categories throughout:
@@ -1790,6 +1790,16 @@ significant; the lead holds, at 49%, over LinUCB tuned on the test data. In ten 
 It is the first significant lead over every simple rival we named on real data, from one provider, and is worth about 0.2% of latency. Full account:
 `experiments/exp43_never_locked_out/RESULTS.md`.
 
+## 7zo. Experiment 44 — The lead holds beyond AWS (Phase 10)
+
+**Question.** Does experiment 43's lead hold on another operator's networks, with nothing retuned?
+
+**Result.** A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between independently hosted RIPE Atlas servers, fifty days each. The manager had
+32 to 42% less regret than three discounted LinUCBs and 28 to 44% less than three rivals tuned on this kind of data, all significant. With rivals tuned on the test itself the lead is
+26 to 28%, not significant against DAL. It comes from the pairs where the best route changes; where one route is always best, a LinUCB with long memory does better. The gain
+is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here. Full account:
+`experiments/exp44_ripe_atlas/RESULTS.md`.
+
 ## 8. Sequencing
 
 1. ~~Experiment 2 first~~ — **done**, see §6. Result: `sensitivity()` failed
@@ -2063,7 +2073,7 @@ It is the first significant lead over every simple rival we named on real data, 
   borrows from (§8a of `related-work.md`) solves a much harder version of
   this problem than what was actually tested here, and both follow-ups
   show exactly where that gap matters.
-- **All forty-three experiments are now done** (§5-7zn). If this program is
+- **All forty-four experiments are now done** (§5-7zo). If this program is
   written up externally, the honest headline is: reference-frame
   conditioning helps within a bounded noise/coverage regime (experiment 1),
   a naive frame-dependence detector can fail in exactly the common case and

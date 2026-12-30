@@ -19,6 +19,8 @@ Most public data fails the third or fourth.
 | **AWS zone links, Virginia** (CALM) | all measured together | yes | **yes, in 3 to 4 of 6 zones** | 793,329 steps | **use: the test of change** |
 | **KuaiRand-Pure**, random log | random | yes, 12 to 25% clicks | not by day | 1,186,059 rows | **use: a real control** |
 | AWS zone links, Frankfurt (CALM) | all measured together | yes | no: one link always best | yes | no |
+| **RIPE Atlas, pings between anchors** | all measured together | yes | **yes, in 19 of 61 pairs** | years, every 4 minutes | **use: the test on other networks** |
+| RIPE Atlas, pings to DNS root servers | all measured together | yes | rarely: in 9 of 11 places one or two equal servers lead | years, every 4 minutes | no |
 | Zozo Open Bandit, random log | random, uniform | yes | cannot be told from clustered clicks | no | no |
 | LLM provider latency (llmlatency.dev) | all measured together | yes | a little | 39 to 158 daily values per region | no; better with the raw probes |
 | Yahoo Today Module (R6) | random | not checked | said to | 45.8 million rows | needs an application by the user |
@@ -54,6 +56,33 @@ informative state, unless recent readings or the hour are used as one.
 
 Quality: about 900 zero readings in 13 million, to be dropped; the link
 between a and f lacks about nine days.
+
+## RIPE Atlas, pings between anchors
+
+Screened on 30 December 2026, for a repeat of experiment 43 away from AWS. RIPE Atlas is a public measurement network. Its anchors are small servers hosted by
+independent organisations, and every anchor pings every other each 240 seconds. The choice is that of experiments 38 to 43: go direct, or through
+a third place. 565 anchors, in 407 networks and 79 countries, have been connected since before 2024.
+
+Twelve, drawn at random, were screened over April to June 2025 (`experiments/exp44_ripe_atlas/`): 61 pairs had enough data. Six routes per pair were picked on
+the first ten days and judged on the other eighty.
+
+| compared with the best single route in hindsight | mean over 61 pairs | range |
+|---|---|---|
+| early favourite, never changed | +0.35% | |
+| last hour's best | -0.97% | -8.3% to +0.3% |
+| each hour's best | -1.10% | -8.9% to +0.1% |
+
+In 19 pairs the leading route leads under 90% of the hours, and in most of the others following the leader is worth nothing. So it tests both sides: noticing
+change, and not paying for vigilance where there is none.
+
+**What it can show.** Whether experiment 43's lead holds on independent networks, other dates and a slower rhythm.
+
+**What it cannot.** It is latency again, not another kind of decision. No traffic is really forwarded: a route through a third place is the sum of two pings. Pairs
+share anchors, so they are not independent; a test should use separate groups of anchors, and treat the group as the unit.
+
+**Rules for use.** The twelve screened anchors are development data. Positions 12 to 171 were the test of [experiment 44](../experiments/exp44_ripe_atlas/RESULTS.md) and are used up; the other 393 have not been looked at. The drawn order is stored in `anchors.json`, because
+drawing again gives another one. The [terms](https://atlas.ripe.net/assets/legal/RIPEAtlasServiceTermsandConditionsV3.4.pdf) (version 3.4, article 4.5) allow research;
+**commercial use needs prior permission from the RIPE NCC**. The data are not copied here.
 
 ## KuaiRand-Pure
 
