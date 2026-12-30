@@ -2,6 +2,9 @@
 
 30 December 2026. **For review. No method has been run on it.** Screening results are in the [proposal](research-proposal.md).
 
+> **Amended before any held-out store was opened**, after work on development stores: five changes, listed at the top of
+> [`run.py`](../../experiments/exp48_fresh_food/run.py). The text below is as first written.
+
 ## Choice of domain
 
 | | Inventory: fresh food | Predictive maintenance | Operational scheduling |

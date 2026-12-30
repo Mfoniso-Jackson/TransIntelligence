@@ -10,7 +10,7 @@ Authors: *to be completed.*
 ## Abstract
 
 Methods for acting in a changing world are mostly evaluated in simulators written by their authors. We follow one adaptive decision
-method through twelve experiments in which its surroundings became less and less our own: other simulated domains, real network and click
+method through thirteen experiments in which its surroundings became less and less our own: other simulated domains, real network and click
 logs, and about 120,000 questions answered by language models. Hypotheses, settings and decision rules were committed before
 each evaluation.
 
@@ -19,7 +19,7 @@ Redesigned, it had 20% less over ten generated kinds of change, but on real netw
 beat it by a third. After two repairs it had 62 to 70% less regret on fresh routes. Frozen, it then had 32 to 42% less on independent networks, and 28% less than a
 LinUCB tuned there: a gain of a fraction of a millisecond. Of two published methods for changing conditions, one stayed far behind in simulated domains even with
 hindsight, and the other, extended by us and tuned in hindsight, came within 11%. In choosing language models our method kept a lead of about 0.6 points of 100 over learners built for change, and no
-significant lead over a running average.
+significant lead over a running average. In ordering fresh food, where every option can be judged daily, it lost to a fading average by 6%.
 
 The mechanisms are known; we claim no new algorithm. We offer the record and three lessons. Simulated advantages predicted neither the size nor the order of
 real ones. The choice of which rival to name decided a verdict. And twice a rival that we had built ourselves turned out to be weaker than it should have been.
@@ -178,6 +178,10 @@ LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without on
 after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 44 to 75% less.
 With their best settings on the test data the leads over the better style were 18 to 41%, all significant. (Each rival is the mean of five runs with separate random draws. We had first given all worlds the same draws, which an automated review noticed; no conclusion changed.) Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
 
+**Where every outcome is known** (exp. 48). Real sales of 498 fresh products in 179 stores, replayed: how much to order each day, with prices for waste and shortage that we assumed. After a sell-out larger orders were judged by a guess, chosen on other stores
+and open to all learners, so nothing was left to explore and only forgetting was compared. We expected to lose, and did: ours cost 6.1% [5.7, 6.5] more than a fading average whose memory was set on other stores, and was cheaper in 1% of stores. Against the memory we had
+used on routes it would have won by 12.5%.
+
 ## 5. The combined agent, in simulation
 
 Two worlds in which actions have prices and lasting effects: keeping stock and maintaining a machine. One of three watched sources also
@@ -260,12 +264,12 @@ real answers: the best model declines for a while, or becomes five times dearer.
 ## 9. Conclusion
 
 An adaptive method that looked strong where it was made was beaten elsewhere and repaired twice. It ended with a clear lead over LinUCB on network routes, repeated on independent networks and worth fractions of a millisecond, and on language models with a small lead over good learners and no
-demonstrated one over a running average. Whether adaptation is worth its trouble depends on how often real options
+demonstrated one over a running average. In ordering fresh food it lost to a fading average. Whether adaptation is worth its trouble depends on how often real options
 change, and our data cannot say. Records of that would be worth more than another method.
 
 ## Reproducibility
 
-Code, commits, seeds and outputs: the project repository, experiments 33 to 46. No third-party data or code is redistributed; sources are in
+Code, commits, seeds and outputs: the project repository, experiments 33 to 48 (47 was designed and not run). No third-party data or code is redistributed; sources are in
 `docs/real-data.md`. The code is under the MIT licence. **[TODO]** Archive a release.
 
 ## Before submission [TODO]

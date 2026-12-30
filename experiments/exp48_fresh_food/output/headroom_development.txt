@@ -1,0 +1,4 @@
+640 series, 257 stores; last 7 days 15.07% of mean demand
+best memory per 28 days, hindsight      -5.7%
+from luck alone (placebo)               -11.4%
+gain beyond luck -5.7% [-6.2, -5.2] of cost: H3 supported
