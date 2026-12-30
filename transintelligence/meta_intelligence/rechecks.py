@@ -62,7 +62,9 @@ class BoundedRechecks:
         best = max(worth, key=worth.get)
         if self.first_look is not None:
             self._note_surprise(models)
-            self._expected = best, worth[best] - self.surprise * beliefs[best].total_sigma, time
+            mean, spread = beliefs[best].mean, self.surprise * beliefs[best].total_sigma
+            # the worse end of the expected range: outcomes and utilities may have different units
+            self._expected = best, min(self.utility(mean - spread), self.utility(mean + spread)), time
         pursued = self._pursued
         if pursued is not None and pursued != best and pursued in worth and self._row < self.follow_ups:
             last = models.last_outcome(pursued)

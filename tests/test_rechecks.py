@@ -96,6 +96,22 @@ def test_a_former_best_is_looked_at_soon_and_then_ever_less_often():
     assert back[300:].count("a") > 5600
 
 
+def test_with_a_curved_utility_a_surprise_is_still_judged_in_standard_deviations():
+    def closeness(y):
+        return -y * y
+    models, rng = DriftingModelManager(), random.Random(0)
+    investigator = BoundedRechecks(Never(), closeness, 1e-6, first_look=10)
+    for t in range(600):
+        if t >= 40:
+            investigator.propose(0.0, models, "ab", t)
+        action = "ab"[t % 2] if t < 40 else "a"
+        models.observe(Transition(0.0, action, (0.0 if action == "a" else 5.0) + rng.gauss(0, 0.1), t))
+    assert not investigator._wait
+    models.observe(Transition(0.0, "a", 0.5, 600))
+    investigator.propose(0.0, models, "ab", 601)
+    assert "a" in investigator._wait
+
+
 @pytest.mark.parametrize("budget, follow_ups", ((0.0, 5), (-1.0, 5), (1.0, -1)))
 def test_useless_settings_are_refused(budget, follow_ups):
     with pytest.raises(ValueError):
