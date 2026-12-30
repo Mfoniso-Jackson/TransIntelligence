@@ -2,6 +2,9 @@
 
 About `docs/paper/draft.md`, "A shrinking advantage", second draft.
 
+> **Update, 30 December 2026.** Draft 3 includes experiment 48 as one short section, since it is a single clear loss and not a second paper. The checks from the audit and a proposed AI disclosure are in. Open:
+> the venue's answer on AI-assisted work, authors, title, an outside reader, an archived release.
+
 ## Recommendation
 
 **Keep it one paper, and keep it a case study.** Finish it without waiting for the next benchmark. If the ordering experiments succeed or fail clearly, they are a second paper, about when adaptation pays.

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 728" width="960" height="728" role="img" aria-label="Regret of our method relative to each rival, by test" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="24.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The advantage did not travel in a straight line</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" width="960" height="790" role="img" aria-label="Regret of our method relative to each rival, by test" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="24.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The advantage did not travel in a straight line</text>
 <text x="24.0" y="48.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Regret of our method relative to each rival, with 95% intervals. Experiment numbers in brackets.</text>
 <text x="599.1" y="74.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">← ours better</text>
 <text x="619.1" y="74.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">rival better →</text>
-<line x1="441.8" x2="441.8" y1="84" y2="662" stroke="#e3e3e3" stroke-width="1"/>
-<text x="441.8" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−100%</text>
-<line x1="525.5" x2="525.5" y1="84" y2="662" stroke="#e3e3e3" stroke-width="1"/>
-<text x="525.5" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−50%</text>
-<line x1="609.1" x2="609.1" y1="84" y2="662" stroke="#666666" stroke-width="1"/>
-<text x="609.1" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
-<line x1="692.7" x2="692.7" y1="84" y2="662" stroke="#e3e3e3" stroke-width="1"/>
-<text x="692.7" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+50%</text>
-<line x1="776.4" x2="776.4" y1="84" y2="662" stroke="#e3e3e3" stroke-width="1"/>
-<text x="776.4" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+100%</text>
-<line x1="860.0" x2="860.0" y1="84" y2="662" stroke="#e3e3e3" stroke-width="1"/>
-<text x="860.0" y="680.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+150%</text>
+<line x1="441.8" x2="441.8" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="441.8" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−100%</text>
+<line x1="525.5" x2="525.5" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="525.5" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−50%</text>
+<line x1="609.1" x2="609.1" y1="84" y2="724" stroke="#666666" stroke-width="1"/>
+<text x="609.1" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="692.7" x2="692.7" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="692.7" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="776.4" x2="776.4" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="776.4" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+100%</text>
+<line x1="860.0" x2="860.0" y1="84" y2="724" stroke="#e3e3e3" stroke-width="1"/>
+<text x="860.0" y="742.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">+150%</text>
 <text x="24.0" y="102.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">At home, in the first simulator</text>
 <text x="36.0" y="124.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">linear (33)</text>
 <text x="208.0" y="124.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs discounted LinUCB</text>
@@ -103,7 +103,13 @@
 <line x1="520.4" x2="580.7" y1="644" y2="644" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
 <circle cx="552.2" cy="644" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="936.0" y="648.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">−34%</text>
-<circle cx="30" cy="706" r="5" fill="#257de0"/>
-<text x="42.0" y="710.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">significant after correction</text>
-<circle cx="222" cy="706" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
-<text x="234.0" y="710.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">not significant</text></svg>
+<text x="24.0" y="688.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Fresh food in 179 shops: cost, not regret</text>
+<text x="36.0" y="710.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">daily orders (48)</text>
+<text x="208.0" y="710.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">vs LinUCB, retuned</text>
+<line x1="618.6" x2="620.0" y1="706" y2="706" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="619.1" cy="706" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="936.0" y="710.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">+6%</text>
+<circle cx="30" cy="768" r="5" fill="#257de0"/>
+<text x="42.0" y="772.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">significant after correction</text>
+<circle cx="222" cy="768" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="234.0" y="772.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">not significant</text></svg>
