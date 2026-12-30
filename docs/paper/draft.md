@@ -16,7 +16,7 @@ logs, about 120,000 questions answered by language models, and the sales of 179 
 At home the method had up to 81% less regret than a standard rival, discounted LinUCB. The first time it left home it had 28 to 113% *more*.
 Redesigned, it had 20% less over ten generated kinds of change, but on real network links another setting of the same rival beat it by a third.
 After two repairs it had 62 to 70% less regret on fresh routes and, frozen, 32 to 42% less on independent networks: a fraction of a millisecond. In choosing language models it led learners built for change
-by about 0.6 points of 100, and a running average by no significant margin. In ordering fresh food, where every option can be judged daily, a fading average beat it by 6%.
+by about 0.6 points of 100, and a running average by no significant margin. In ordering fresh food, where every option could be judged daily, though after a sell-out only by a guess about the missed demand, a fading average beat it by 6%.
 
 The mechanisms are known; we claim no new algorithm. We offer the record and its lessons. Simulated advantages predicted neither the size nor the order of
 real ones. The choice of which rival to name decided verdicts. And twice a rival that we had built ourselves turned out to be weaker than it should have been.
@@ -182,7 +182,7 @@ Eighteen units are few, so we checked both leads over the three LinUCBs in other
 after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 44 to 75% less.
 With their best settings on the test data the leads over the better style were 18 to 41%, all significant. (Each rival is the mean of five runs with separate random draws. We had first given all worlds the same draws, which an automated review noticed; no conclusion changed.) Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
 
-**Where every option can be judged** (exp. 48). How much of a fresh product should a shop order each day? We replayed the sales of 498 products in 179 shops that nobody here had looked at, on days without a sell-out by the shop itself, at prices for waste and shortage that we assumed.
+**Where every option can be judged, partly by a guess** (exp. 48). How much of a fresh product should a shop order each day? We replayed the sales of 498 products in 179 shops that nobody here had looked at, on days without a sell-out by the shop itself, at prices for waste and shortage that we assumed.
 If a method's own order sold out, larger orders were judged by a guess about the missed demand. The guess was chosen on other shops, where demand was known, and was open to all learners. Nothing was then left to explore, and only forgetting was compared.
 
 We forecast a loss, and it came: ours cost 6.1% [5.7, 6.5] more than a fading average with one fixed memory, and was cheaper in 1% of shops. Following demand did pay: quick rules cost 33 to 44% less than the first month's order kept throughout. Learning *how fast* to follow it did not. Against the memory
@@ -273,7 +273,7 @@ real answers: the best model declines for a while, or becomes five times dearer.
 An adaptive method that looked strong where it was made was beaten elsewhere and repaired twice. It ended with a clear lead over LinUCB on network routes, repeated on independent networks and worth fractions of a millisecond. For language models it had a small lead over good learners and no
 demonstrated one over a running average. In ordering fresh food it lost to a fading average.
 
-Its clearest gains came where only the chosen option is seen and the best one changes now and then. Where the best rarely changed, or every option could be judged each time, something simpler did as well or better. That is a pattern in our own few cases, not a tested rule. Testing it, on records
+Its clearest gains came where only the chosen option is seen and the best one changes now and then. Where the best rarely changed, or every option could be judged each time (in the shops partly by a guess), something simpler did as well or better. That is a pattern in our own few cases, not a tested rule. Testing it, on records
 of how real options change, would be worth more than another method.
 
 ## Reproducibility
