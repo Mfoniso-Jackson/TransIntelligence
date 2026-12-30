@@ -1,0 +1,33 @@
+=== routes42: 108 runs, 18 units; regret in % of the best latency ===
+  floored                 0.134
+  robust                  0.232
+  dal 4.0 30.0 forced     0.247
+  dal 4.0 10.0 forced     0.255
+  dal 0.4 30.0 forced     0.292
+  dal 0.4 10.0 forced     0.303
+  dal 4.0 1.0 forced      0.309   as stated
+  dal 4.0 3.0 forced      0.313
+  dal 0.4 1.0 forced      0.356
+  dal 0.4 3.0 forced      0.360
+  doubting                0.551
+  dal 4.0 100.0 forced    0.827
+  dal 0.4 100.0 forced    0.834
+  dal 0.4 1.0 all         1.396
+  dal 0.4 3.0 all         1.396
+  dal 4.0 1.0 all         1.401   as stated
+  dal 4.0 3.0 all         1.402
+  dal 0.4 10.0 all        1.407
+  dal 4.0 10.0 all        1.413
+  dal 0.4 30.0 all        1.532
+  dal 4.0 30.0 all        1.534
+  dal 0.4 100.0 all       2.364
+  dal 4.0 100.0 all       2.383
+floored - dal 4.0 1.0 forced                          -56.7% [-103.2%,  -23.5%]  p=0.0010  better       not worse
+floored - dal 4.0 1.0 all                             -90.5% [-110.4%,  -70.9%]  p=0.0002  better       not worse
+floored - dal 4.0 30.0 forced (best in hindsight)     -45.9% [ -58.8%,  -34.0%]  p=0.0002  better       not worse
+doubting - dal 4.0 1.0 forced                          78.5% [  29.2%,  125.0%]  p=0.0166  WORSE        NOT SHOWN
+doubting - dal 4.0 1.0 all                            -60.7% [ -83.1%,  -38.4%]  p=0.0007  better       not worse
+doubting - dal 4.0 30.0 forced (best in hindsight)    122.8% [  83.1%,  165.2%]  p=0.0002  WORSE        NOT SHOWN
+robust - dal 4.0 1.0 forced                           -24.9% [ -46.6%,   -5.3%]  p=0.0725  inconclusive not worse
+robust - dal 4.0 1.0 all                              -83.5% [-102.9%,  -65.0%]  p=0.0002  better       not worse
+robust - dal 4.0 30.0 forced (best in hindsight)       -6.3% [ -39.1%,   41.1%]  p=0.8576  inconclusive NOT SHOWN

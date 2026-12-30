@@ -1779,6 +1779,8 @@ tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again. Full account:
 `experiments/exp42_authors_code/RESULTS.md`.
 
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
+
 ## 7zn. Experiment 43 — Never locked out (Phase 10)
 
 **Question.** Can the manager be kept from leaving the best option for good, and at what cost?
@@ -1799,6 +1801,8 @@ It is the first significant lead over every simple rival we named on real data, 
 26 to 28%, not significant against DAL. It comes from the pairs where the best route changes; where one route is always best, a LinUCB with long memory does better. The gain
 is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here. Full account:
 `experiments/exp44_ripe_atlas/RESULTS.md`.
+
+*Corrected by [experiment 45](../experiments/exp45_dal_as_stated/RESULTS.md):* our DAL was too weak. As its authors state it, the lead over DAL on real routes and on RIPE Atlas is not significant, and in simulated domains it is 43%, or 11% against DAL's best setting in hindsight.
 
 ## 8. Sequencing
 

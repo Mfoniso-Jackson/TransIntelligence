@@ -786,9 +786,9 @@ Search of December 2026, for experiments 34 to 41 (abstracts read, unless noted)
   [arXiv:2102.05406](https://arxiv.org/abs/2102.05406), and a practical form in Gerogiannis et al. (DAL), [arXiv:2501.19401](https://arxiv.org/abs/2501.19401).
   Neighbours: Urteaga, Wiggins, [arXiv:1808.02933](https://arxiv.org/abs/1808.02933); Gornet, Sinopoli, [arXiv:2405.09584](https://arxiv.org/abs/2405.09584);
   Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587).
-  Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild) were run in experiment 42. Urteaga and Wiggins also learn unknown
+  Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild, corrected in experiment 45) were run in experiment 42. Urteaga and Wiggins also learn unknown
   dynamics, which is close to ours; not run.
-- **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985 (from memory, to be checked).
+- **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985, 4-22 (record checked, paper not read).
 - **Nor is the retry rule.** It is a knowledge gradient (Ryzhov, Powell, Frazier, Operations Research 60(1), 2012, from search results). Seeking
   less of what soon goes out of date is the idea of predictive sampling (Liu, Van Roy, Xu, AISTATS 2023, [arXiv:2205.01970](https://arxiv.org/abs/2205.01970)).
 - **Agents that combine causal structure with adaptation** exist: Feng et al. (FANS-RL), NeurIPS 2022, [arXiv:2203.16582](https://arxiv.org/abs/2203.16582);

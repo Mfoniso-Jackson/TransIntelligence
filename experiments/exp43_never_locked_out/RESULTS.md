@@ -1,5 +1,7 @@
 # Experiment 43: an option left in a bad spell is found again
 
+> **Correction (experiment 45).** Our rebuild of DAL used too strict a detector. With the setting its authors state, the hindsight lead over DAL is 34%, not 40%, and still significant. The text below is as first written.
+
 **In one line:** two small retry rules cure the lock-out found in experiment 42, and with them the manager had 62 to 70%
 less regret than three discounted LinUCBs on new real routes. That is the first significant lead over every simple rival we
 named on real data. It is worth about 0.2% of latency.
