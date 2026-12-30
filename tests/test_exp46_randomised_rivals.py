@@ -25,7 +25,8 @@ def test_no_spread_is_the_greedy_bandit():
 def test_doubt_makes_it_try_the_worse_action_sometimes():
     for shared in (False, True):
         sure, unsure = _fed(RandomisedLinear("ab", 0.99, 1.0, shared)), RandomisedLinear("ab", 0.99, 1.0, shared)
-        unsure.observe(0.0, "a", 1.0)
+        for _ in range(20):  # "a" is better known: a shared draw cannot part equally known actions
+            unsure.observe(0.0, "a", 1.0)
         unsure.observe(0.0, "b", 0.5)
         assert sum(sure.choose(0.0, _within) == "b" for _ in range(500)) == 0
         assert 0 < sum(unsure.choose(0.0, _within) == "b" for _ in range(500)) < 500
