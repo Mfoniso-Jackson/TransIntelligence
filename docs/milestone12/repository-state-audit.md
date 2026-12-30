@@ -19,7 +19,7 @@ The brief's baseline is confirmed: 46 and 48 merged, 47 designed but never run (
 |---|---|---|
 | 46 | clean clone, all five arenas (Milestone 11) | identical |
 | 48 | the headroom table only (this audit) | identical. The main comparison has been run once |
-| 36 | full rerun | **not finished when this was written.** A first try hit a time limit after 9 minutes; a second was still running after 16. No difference was found and none is ruled out |
+| 36 | full rerun (this audit) | identical, all 51 lines. A first try had been cut off by a time limit |
 | 33-35, 37-45 | not rerun in this audit | tests cover the code, not the published numbers |
 
 All reruns used this environment. Nobody outside the project has rerun anything. Real-data tables need downloads; a fetch script exists for the AWS data (one archive verified) and for RIPE Atlas.
