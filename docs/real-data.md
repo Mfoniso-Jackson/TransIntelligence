@@ -164,5 +164,5 @@ The data is not in this repository. Checks: `experiments/real_data_screening/`.
 - [LLM latency tracker](https://huggingface.co/datasets/llmlatency/llm-latency-tracker), CC BY 4.0.
 - Yahoo R6: [program description](https://library.mcmaster.ca/data/yahoo-webscope-program-datasets);
   non-commercial, for academics. Its site could not be reached from here.
-- SPROUT: *CARROT: A Cost Aware Rate Optimal Router*, [arXiv:2502.03261](https://arxiv.org/abs/2502.03261); [data](https://huggingface.co/datasets/CARROT-LLM-Routing/SPROUT). Prices are from a search excerpt of the authors' model card, matched by order.
+- SPROUT: *CARROT: A Cost Aware Rate Optimal Router*, [arXiv:2502.03261](https://arxiv.org/abs/2502.03261); [data](https://huggingface.co/datasets/CARROT-LLM-Routing/SPROUT). Prices were taken from a search excerpt of the authors' model card, matched by order; all 13 were later checked against Table 2 of the paper and agree.
 - [RouterBench](https://huggingface.co/datasets/withmartian/routerbench), [AutoBench router benchmark](https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10) (CC BY 4.0).
