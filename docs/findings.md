@@ -1264,6 +1264,13 @@ hindsight from 49 to 40%. Choosing language models was not covered.
 
 → [experiments/exp46_randomised_rivals/RESULTS.md](../experiments/exp46_randomised_rivals/RESULTS.md)
 
+## Experiment 48 — Ordering fresh food
+
+Milestone 11's new benchmark: how much of a fresh product to order each day, on real sales from stores nobody here had opened. **The recommended manager lost**: 6.1% [5.7, 6.5] more cost than a
+fading average with a fixed memory, cheaper in 1% of 179 stores. We had expected that. Demand moves constantly and every order can be judged each evening, with a guess after sell-outs, so there is nothing to explore and one short memory suits nearly every product.
+Prices were assumed, and only days without a sell-out count. The manager is not recommended for ordering. (Experiment 47, randomised rivals on AI-model data, was designed and not run.)
+See [the results](../experiments/exp48_fresh_food/RESULTS.md).
+
 ## What isn't tested yet
 
 - Transfer to domains with larger states or lasting effects of actions,

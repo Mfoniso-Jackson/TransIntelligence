@@ -1,5 +1,9 @@
 # Implementation roadmap
 
+> **Status, 30 December 2026.** Approved. WP 0 to 6 are done: tests run on every push; the network data can be fetched
+> (`experiments/real_data_screening/fetch_calm.py`); **experiment 48 ran and our manager lost** ([results](../../experiments/exp48_fresh_food/RESULTS.md)). WP 7 waits: the search for earlier work is in
+> [prior-work.md](prior-work.md).
+
 30 December 2026. **Starts only after approval.** Efforts are working time of the AI assistant in this repository, mostly computing; waiting for reviews and answers comes on top.
 
 | WP | Work | Needs | Effort | Done when | Main risk |

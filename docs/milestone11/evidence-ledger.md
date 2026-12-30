@@ -1,4 +1,4 @@
-# Evidence ledger, experiments 1 to 46
+# Evidence ledger, experiments 1 to 48
 
 30 December 2026. **This is the authoritative list of what the project may claim.** A claim that is not here, or is stated more strongly than here,
 should not be made. Add a row for each new experiment; change a class only with a dated note at the end.
@@ -41,6 +41,7 @@ Negative means less regret for ours.
 | 17 | The mechanisms are new | **Unsupported** | - | The literature search found each part in earlier work |
 | 18 | It transfers *what it has learned* between domains | **Untested** | - | Only settings and mechanisms were carried over. Experiment 3's early evidence was mostly a confound |
 | 19 | It is worth money to anyone | **Untested** | - | No customer, no costs, no live trial |
+| 21 | It orders fresh food better than simple rules | **Contradicted** | real sales records, replayed | [48](../../experiments/exp48_fresh_food/RESULTS.md): +6.1% [+5.7, +6.5] cost against a fading average, 179 unopened stores; cheaper in 1% of them. One retailer, assumed prices |
 | 20 | It works when feedback is delayed or missing | **Partial** | A | Sparse and delayed scenarios in 21 to 32 for the older governors; late outcomes are put in order by the present manager, which has tests and no experiment |
 
 ## DAL, after experiment 45
@@ -75,6 +76,7 @@ DAL is always "our rebuild". No code by its authors was found.
 | 43 | the lock-out is repaired | 3 LinUCBs, before the repair | 4 other AWS regions; new | 18 blocks, 40 seeds | claims 1, 2 | held | same provider and dates; third set of routes |
 | 44 | holds beyond AWS | 6 rivals, 3 tuned here | RIPE Atlas, 65 pairs; new | 18 groups | claims 1 to 4; repair itself -55% [-164, +12], ns | held but for H3 | latency again; one 0.33 ms pair weighs much |
 | 45 | none: a correction | DAL as stated | as 42 to 44; **reused** | as there | above | claims withdrawn | still a rebuild |
+| 48 | ordering fresh food | LinUCB, discount 0.8 | real sales, **new** | 179 stores | sign flips, t | **failed, as expected** | one retailer, assumed prices, days without a sell-out |
 | 46 | rivals exploring at random | two randomised LinUCBs | simulation: new seeds; networks: **reused** | 60 seeds, 18, 18 | [audit](experiment46-independent-audit.md) | held | reused data cannot confirm |
 
 ## Experiments 21 to 32: the governors, in our first simulator (type A)
