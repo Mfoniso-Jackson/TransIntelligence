@@ -1,7 +1,11 @@
 import json
 
-from experiments.exp44_ripe_atlas import data, run
-from experiments.exp44_ripe_atlas.fetch import ANCHORS
+import pytest
+
+pytest.importorskip("numpy")
+
+from experiments.exp44_ripe_atlas import data, run  # noqa: E402
+from experiments.exp44_ripe_atlas.fetch import ANCHORS  # noqa: E402
 
 
 def test_test_groups_are_disjoint_and_were_not_screened():
