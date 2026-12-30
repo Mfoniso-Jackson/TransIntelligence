@@ -7,7 +7,8 @@ routes are **withdrawn**, and the lead in simulated domains stands but falls fro
 Experiments 42 to 44 rebuilt DAL (Gerogiannis et al., ICML 2026), for which we found no code. Reading the main text in full, for the paper, showed two things.
 - **An error of ours.** We used the long theoretical form of the detector's threshold. Section 3.2 sets log(n^(3/2) sqrt(T)) for practice: about 8 where ours was about 50
   (10 outcomes, 5000 steps). Our tuned factors of 0.03 to 0.3 fell on both sides of it.
-- **An open reading.** Algorithm 1 shows the detector forced tries only. Remark 3.1 allows the inner bandit's choices too, for actions outside the covering set.
+- **An open reading.** Algorithm 1 shows the detector forced tries only. Remark 3.1 allows the inner bandit's choices too, for actions outside the covering set,
+  and says that the authors' own experiments use this variant.
   Here every option is in that set. We ran both: `forced` and `all`.
 
 The exploration rate was as printed, and still means that forced tries are not repeated within our horizons.

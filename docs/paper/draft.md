@@ -151,7 +151,8 @@ since we found no code. GLR-klUCB was tuned on our development data for each are
 | | discounted LinUCB | +2% [-37, 59] | +16% [-30, 81] |
 
 **The DAL rows are corrected.** We first ran DAL with a detector far stricter than its paper recommends for practice, and reported leads of 40 and 36%, both significant. We noticed when we read
-that paper in full (exp. 45). The paper also leaves open whether the detector sees every outcome or only forced tries. The table takes the reading that did better in each arena. The correction reuses the test data.
+that paper in full (exp. 45). One point stays open. In their experiments the authors let the detector also watch the learner's own choices of options outside the set that is tried on purpose. In our tests every option is in that set, so it is unclear
+whether the detector should see every outcome or only forced tries. We ran both, and the table takes the reading that did better in each arena. The correction reuses the test data.
 
 The left column alone would have been a success on both arenas. The right one shows that on real routes it was mostly tuning, and that no good
 method can be told from another there. In simulated domains the lead stands, though over DAL it is small. We designed those.
