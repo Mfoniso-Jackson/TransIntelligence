@@ -1,13 +1,23 @@
 # Phase 10: transfer across domains
 
-**Status: milestone reached in simulation, not confirmed on real data.** The governors did not transfer
+**Status: milestone reached in simulation; on real data, one significant lead, small in size, from one provider.** The governors did not transfer
 (experiment 33). Their simpler successor, which expects gradual change,
 narrowly missed the milestone (experiment 34) and then reached it
 (experiment 35). It is the recommended model manager. Inside the full agent it
 also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
 manager held its own on new real routes (experiment 38), which a second set of
-routes did not repeat: discounted LinUCB is level there (experiment 42).
+routes did not repeat: discounted LinUCB is level there (experiment 42). With a
+second fix it was clearly better on a third set (experiment 43).
+
+## Experiment 43: never locked out
+
+After a bad spell the manager could leave the best option for good (experiment 42). `BoundedRechecks` looks again soon
+after a bad surprise, then ever less often, and retries every option within a small budget. On six new pairs of real
+regions that halved the manager's regret (-47% [-64, -31]) and put it 62 to 70% below three discounted LinUCBs, all
+significant; the lead holds, at 49%, over LinUCB tuned on the test data. In ten simulated domains it cost nothing detectable (+1.9% [-1.4, +5.1]).
+It is the first significant lead over every simple rival we named on real data, from one provider, and is worth about 0.2% of latency.
+[Full account](../experiments/exp43_never_locked_out/RESULTS.md).
 
 ## Experiment 42: rivals in their authors' own code
 

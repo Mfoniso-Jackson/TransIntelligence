@@ -124,7 +124,11 @@ from data before the change.
 `DriftingModelManager` ([phase10-transfer.md](phase10-transfer.md)) is a
 simpler alternative to both governors that expects gradual change. It is the
 recommended manager since experiment 35, used with `ShortLivedAnswers` and
-`SelfModelInvestigator`. The governors remain available, and are needed where
+`SelfModelInvestigator`, and since experiment 43 with the latter wrapped in
+`BoundedRechecks(inner, utility, budget=3e-4, first_look=30)` (`rechecks.py`). That retries an
+option soon after a bad surprise, then ever less often, and every option within a budget. `budget` is in
+units of the outcome per step, so scale outcomes first. It needs a manager with `last_outcome(action)`,
+which `DriftingModelManager` has. The governors remain available, and are needed where
 revisions must be recorded, priced or rolled back.
 
 `PerActionGovernor` is another `ModelManager`. Each action has its own

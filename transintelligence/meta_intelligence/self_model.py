@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 from collections import deque
 from dataclasses import dataclass
-from typing import Callable, Hashable, Protocol, Sequence
+from typing import Any, Callable, Hashable, Protocol, Sequence
 
 from transintelligence.agents.interfaces import Probe
 from transintelligence.prediction import Prediction, Transition
@@ -144,10 +144,11 @@ class SelfModelInvestigator(_Investigator):
             return None
         own = self.assess(models)
         now = {a: self.utility(p.mean) for a in actions for p in (models.predict(state, a),) if p is not None}
-        best, forecasts, usual_cost = max(now.values()), [], dict.fromkeys(now, 0.0)
-        for s in self._states:
-            predictions = {a: models.predict(s, a) for a in now}
-            forecasts.append(predictions)
+        best, forecasts, usual_cost = max(now.values()), {}, dict.fromkeys(now, 0.0)
+        for s in self._states:  # often repeated, or all the same where there is no state
+            if s not in forecasts:
+                forecasts[s] = {a: models.predict(s, a) for a in now}
+            predictions = forecasts[s]
             worths = {a: self.utility(p.mean) for a, p in predictions.items()}
             top = max(worths.values())
             for a, worth in worths.items():
@@ -155,12 +156,16 @@ class SelfModelInvestigator(_Investigator):
         n, remaining = len(self._states), self.self_model.horizon(time, self.total_steps)
         # Not what a greedy agent would do anyway, and no dearer here than usual.
         gain = {a: 0.0 for a in now if 0 < best - now[a] <= usual_cost[a] / n}
-        for predictions in forecasts if gain else ():
-            means = {a: p.mean for a, p in predictions.items()}
-            variances = {a: self._variance(p, own[a]) for a, p in predictions.items()}
+        gains: dict[Any, dict[Hashable, float]] = {}
+        for s in self._states if gain else ():
+            if s not in gains:
+                predictions = forecasts[s]
+                means = {a: p.mean for a, p in predictions.items()}
+                variances = {a: self._variance(p, own[a]) for a, p in predictions.items()}
+                gains[s] = {a: expected_value_of_probing(means, variances, a, predictions[a].aleatoric_sigma ** 2,
+                                                         self.batch, self.utility) for a in gain}
             for a in gain:
-                gain[a] += expected_value_of_probing(means, variances, a, predictions[a].aleatoric_sigma ** 2,
-                                                     self.batch, self.utility)
+                gain[a] += gains[s][a]
         net = {a: g * remaining / n - (best - now[a]) * self.batch for a, g in gain.items()}
         if not net:
             return None

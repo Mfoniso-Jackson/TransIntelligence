@@ -1,0 +1,15 @@
+=== old38: regret in % of the best route's latency, all pairs, then each ===
+                                            London-Ohio       London-Singapore        London-Saopaulo         Ohio-Singapore          Ohio-Saopaulo     Singapore-Saopaulo
+floored                         0.124                  0.097                  0.271                  0.145                  0.059                  0.115                  0.057
+robust floored                  0.125                  0.056                  0.216                  0.272                  0.038                  0.123                  0.044
+linucb 0.998                    0.340                  0.199                  0.818                  0.123                  0.087                  0.774                  0.042
+linucb 0.995                    0.358                  0.185                  0.791                  0.181                  0.060                  0.880                  0.050
+linucb 0.99                     0.375                  0.177                  0.687                  0.172                  0.073                  1.090                  0.052
+probe every 100, median of 3    0.659                  0.879                  0.870                  0.518                  0.348                  1.044                  0.294
+probe every 300, median of 3    0.929                  1.421                  1.149                  0.771                  0.500                  1.234                  0.497
+floored - robust floored                               -0.7% [ -42.0%,   28.2%]  p=0.9874  inconclusive NOT SHOWN
+floored - linucb 0.99                                 -66.9% [-112.9%,  -30.6%]  p=0.0002  better       not worse
+floored - linucb 0.995                                -65.3% [-103.3%,  -36.6%]  p=0.0002  better       not worse
+floored - linucb 0.998                                -63.6% [-108.1%,  -31.7%]  p=0.0004  better       not worse
+floored - probe every 100, median of 3                -81.2% [ -96.6%,  -69.6%]  p=0.0001  better       not worse
+floored - probe every 300, median of 3                -86.6% [-116.6%,  -65.1%]  p=0.0001  better       not worse

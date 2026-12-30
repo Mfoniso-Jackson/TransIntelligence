@@ -118,6 +118,8 @@ minutes right after the warm-up, 230 to 250 ms instead of 154. Our method moved 
 again in five days**, though it retried worse routes nine times. A real defect: a retry is valued by its next 60 choices, and what a glitch taught is doubted too slowly.
 `doubting` came back after about 2000 steps. Leaving the block out would favour ours and is not a result.
 
+*Later:* experiment 43 fixes the lock-out found here; with the fix the manager leads on new routes.
+
 ## Limitations
 
 - DAL is our rebuild. As printed, its exploration rate means one round of forced tries in more steps than our tests

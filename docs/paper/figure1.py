@@ -22,10 +22,12 @@ GROUPS = [
         ("four regions, revised (38)", "LinUCB, second setting", -38, -85, 4, False),
         ("four regions, revised (38)", "LinUCB, long memory", -34, -88, 9, False),
         ("four other regions (42)", "LinUCB, second setting", -14, -57, 40, False),
-        ("four other regions (42)", "LinUCB, long memory", 2, -37, 59, False)]),
+        ("four other regions (42)", "LinUCB, long memory", 2, -37, 59, False),
+        ("four more, repaired (43)", "LinUCB, second setting", -68, -104, -34, True),
+        ("four more, repaired (43)", "LinUCB, long memory", -62, -112, -21, True)]),
 ]
 SURFACE, INK, MUTED, GRID, MARK = "#ffffff", "#191919", "#666666", "#e3e3e3", "#257de0"
-LEFT, RIGHT, LOW, HIGH, ROW, WIDTH = 400, 860, -100, 150, 26, 960
+LEFT, RIGHT, LOW, HIGH, ROW, WIDTH = 400, 860, -125, 150, 26, 960
 
 
 def x(value: float) -> float:
@@ -50,7 +52,7 @@ def draw() -> str:
             y += ROW
     bottom = y - 8
     axis = []
-    for v in range(LOW, HIGH + 1, 50):
+    for v in range(-100, HIGH + 1, 50):
         axis += [f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{top}" y2="{bottom}" stroke="{MUTED if v == 0 else GRID}" stroke-width="1"/>',
                  text(x(v), bottom + 18, f"{v:+d}%".replace("-", "\u2212") if v else "0", 12, MUTED, "middle")]
     head = [text(24, 28, "The advantage did not travel in a straight line", 17, weight="600"),

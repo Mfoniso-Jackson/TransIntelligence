@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first forty-two experiments in
+A standalone summary of what the first forty-three experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading forty-two `RESULTS.md` files and the
+who wants the result without reading forty-three `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1231,6 +1231,16 @@ tuned beforehand, but not with hindsight, and **experiment 38 was not repeated**
 One five-day block shows a defect: after a slow spell at the start, the manager never tried the best route again.
 
 → [experiments/exp42_authors_code/RESULTS.md](../experiments/exp42_authors_code/RESULTS.md)
+
+## Experiment 43 — Never locked out
+
+After a bad spell the manager could leave the best option for good (experiment 42). `BoundedRechecks` looks again soon
+after a bad surprise, then ever less often, and retries every option within a small budget. On six new pairs of real
+regions that halved the manager's regret (-47% [-64, -31]) and put it 62 to 70% below three discounted LinUCBs, all
+significant; the lead holds, at 49%, over LinUCB tuned on the test data. In ten simulated domains it cost nothing detectable (+1.9% [-1.4, +5.1]).
+It is the first significant lead over every simple rival we named on real data, from one provider, and is worth about 0.2% of latency.
+
+→ [experiments/exp43_never_locked_out/RESULTS.md](../experiments/exp43_never_locked_out/RESULTS.md)
 
 ## What isn't tested yet
 

@@ -788,6 +788,7 @@ Search of December 2026, for experiments 34 to 41 (abstracts read, unless noted)
   Werge et al., [arXiv:2307.03587](https://arxiv.org/abs/2307.03587).
   Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild) were run in experiment 42. Urteaga and Wiggins also learn unknown
   dynamics, which is close to ours; not run.
+- **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985 (from memory, to be checked).
 - **Nor is the retry rule.** It is a knowledge gradient (Ryzhov, Powell, Frazier, Operations Research 60(1), 2012, from search results). Seeking
   less of what soon goes out of date is the idea of predictive sampling (Liu, Van Roy, Xu, AISTATS 2023, [arXiv:2205.01970](https://arxiv.org/abs/2205.01970)).
 - **Agents that combine causal structure with adaptation** exist: Feng et al. (FANS-RL), NeurIPS 2022, [arXiv:2203.16582](https://arxiv.org/abs/2203.16582);
