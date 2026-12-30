@@ -11,14 +11,14 @@ Authors: *to be completed.*
 
 Methods for acting in a changing world are mostly evaluated in simulators
 written by their authors. We follow one adaptive decision method through
-eleven experiments in which its surroundings became less and less our own: from the
+twelve experiments in which its surroundings became less and less our own: from the
 simulator it was developed in, to other simulated domains, to generated domains with
 held-out kinds of change, to real network and click logs, to about 120,000
 questions answered by commercial and open language models. Hypotheses, settings and decision
 rules were committed before each evaluation. At home, the method had up to 81% less regret than a
 standard rival, discounted LinUCB. The first time it left home it had 28 to 113% *more*.
 Redesigned, it had 20% less over ten generated kinds of change. On real network links another
-setting of the same rival, also chosen in simulation, beat it by a third; after one repair the two were level on fresh routes, and after a second our method had 62 to 70% less regret on others, a gain of about 0.2% of latency. Two published methods for changing conditions,
+setting of the same rival, also chosen in simulation, beat it by a third; after one repair the two were level on fresh routes, and after a second our method had 62 to 70% less regret on others, a gain of about 0.2% of latency. Frozen, it then had 28 to 44% less on independent networks, against rivals tuned there. Two published methods for changing conditions,
 one in its author's code, fell well behind in simulated domains and, before the second repair, were level on real routes once tuned in hindsight. On language-model routing it kept
 a lead of about 0.6 points of 100 over learners built for change, and no significant lead over
 a running average started from twenty sample questions. The mechanisms are known ones; we claim no new algorithm. What we offer is the record, and
@@ -115,6 +115,7 @@ was changed after evaluation began, except for reruns after bugs, which are reco
 | real routes between regions, revised (38) | LinUCB, two strongest | -38% [-85, 4], -34% [-88, 9], not significant |
 | routes between four other regions (42) | the same two | -14% [-57, 40], **+2%** [-37, 59], not significant |
 | routes between four more regions, second repair (43) | the same two | -68% [-104, -34], -62% [-112, -21] |
+| routes between independent networks, nothing retuned (44) | the same two | -32% [-48, -17], -34% [-53, -17] |
 
 ![Figure 1: regret of our method relative to each rival, with 95% intervals](figure1.svg)
 
@@ -158,6 +159,11 @@ left it and never tried it again, though the rule of section 3 exists to prevent
 It was developed in simulation and frozen before four more regions were read. There it halved our method's regret (-47% [-64, -31]) and cost
 nothing detectable in simulated domains (+2% [-1, 5]). The lead over LinUCB remained when that was tuned on the test data (-49% [-79, -22]), and over DAL likewise
 (-40% [-53, -27]). This was the third set of routes, after two without a significant lead. GLR-klUCB was not run there. The gain is about 0.3 ms on 134 ms.
+
+**The repeat** (exp. 44) left AWS. RIPE Atlas anchors are small servers hosted by independent organisations. We used 65 pairs in 18 separate groups, for fifty days, with the group as the
+unit. Our method was frozen; three rivals were tuned on other anchors, and in development had looked better than ours. We expected not to beat them. Ours had 28% [11, 47] less regret than the
+tuned LinUCB, 36% [14, 63] less than a tuned sliding window and 44% [19, 83] less than DAL. With settings chosen on the test itself, rivals were still 26 to 28% behind, for DAL not significantly
+(p = .06). The lead comes from the 35 pairs in which the best route changes. In the other 30, a LinUCB with long memory was better in all but one. That the repair is what helped was not shown (-55% [-164, +12]).
 
 ## 5. The combined agent, in simulation
 
@@ -233,24 +239,24 @@ real answers: the best model declines for a while, or becomes five times dearer.
 - Choices between experiments were adaptive. Corrections cover each experiment, not the whole sequence.
 - Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. DAL was run only in our rebuild, whose exploration
   had to be scaled up to act at all at our horizons. In experiment 37, Besson et al.'s method was our adaptation; in experiment 42 it was the author's code.
-- The routes of experiments 38, 42 and 43 come from one provider and the same dates. The last lead needs a repeat elsewhere.
-- Short records: 18 to 20 blocks of network data, 10 blocks of clicks, 10 to 17 streams of questions.
+- The routes of experiments 38, 42 and 43 come from one provider and the same dates. Experiment 44 repeats the last lead on other networks, but it is latency again.
+- Short records: 18 to 20 blocks or groups of network data, 10 blocks of clicks, 10 to 17 streams of questions.
 - No regret bound for our method.
 
 ## 9. Conclusion
 
-An adaptive method that looked strong where it was made was beaten elsewhere and repaired twice. It ended with a clear lead on network routes that is worth little, and on language models with a small lead over good learners and no
+An adaptive method that looked strong where it was made was beaten elsewhere and repaired twice. It ended with a clear lead on network routes, repeated on independent networks and worth fractions of a millisecond, and on language models with a small lead over good learners and no
 demonstrated one over a running average. Whether adaptation is worth its trouble depends on how often real options
 change, and our data cannot say. Records of that would be worth more than another method.
 
 ## Reproducibility
 
-Code, commits, seeds and outputs: the project repository, experiments 33 to 43. No third-party data or code is redistributed; sources are in
+Code, commits, seeds and outputs: the project repository, experiments 33 to 44. No third-party data or code is redistributed; sources are in
 `docs/real-data.md`. The code is under the MIT licence. **[TODO]** Archive a release.
 
 ## Before submission [TODO]
 
-- The title fits the story less well since experiment 43. Decide after a repeat on another provider's data.
+- The title fits the story less well since experiment 43. The repeat (experiment 44) held. A candidate: "Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs".
 - Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run. Ask the DAL authors for their code.
 - Authors, disclosure of AI assistance, and a reader outside the project.
 - Read the starred papers in full, and check the † entries.

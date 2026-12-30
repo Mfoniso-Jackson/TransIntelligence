@@ -24,7 +24,9 @@ GROUPS = [
         ("four other regions (42)", "LinUCB, second setting", -14, -57, 40, False),
         ("four other regions (42)", "LinUCB, long memory", 2, -37, 59, False),
         ("four more, repaired (43)", "LinUCB, second setting", -68, -104, -34, True),
-        ("four more, repaired (43)", "LinUCB, long memory", -62, -112, -21, True)]),
+        ("four more, repaired (43)", "LinUCB, long memory", -62, -112, -21, True),
+        ("independent networks (44)", "LinUCB, second setting", -32, -48, -17, True),
+        ("independent networks (44)", "LinUCB, long memory", -34, -53, -17, True)]),
 ]
 SURFACE, INK, MUTED, GRID, MARK = "#ffffff", "#191919", "#666666", "#e3e3e3", "#257de0"
 LEFT, RIGHT, LOW, HIGH, ROW, WIDTH = 400, 860, -125, 150, 26, 960

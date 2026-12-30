@@ -1,8 +1,8 @@
 # Findings
 
-A standalone summary of what the first forty-three experiments in
+A standalone summary of what the first forty-four experiments in
 [research-agenda.md](research-agenda.md) actually established, for anyone
-who wants the result without reading forty-three `RESULTS.md` files and the
+who wants the result without reading forty-four `RESULTS.md` files and the
 incremental updates to the agenda itself. Each section below is a compressed
 version of a much more detailed writeup — follow the links for the numbers,
 the code, and the caveats a one-paragraph summary can't carry.
@@ -1241,6 +1241,15 @@ significant; the lead holds, at 49%, over LinUCB tuned on the test data. In ten 
 It is the first significant lead over every simple rival we named on real data, from one provider, and is worth about 0.2% of latency.
 
 → [experiments/exp43_never_locked_out/RESULTS.md](../experiments/exp43_never_locked_out/RESULTS.md)
+
+## Experiment 44 — The lead holds beyond AWS
+
+A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between independently hosted RIPE Atlas servers, fifty days each. The manager had
+32 to 42% less regret than three discounted LinUCBs and 28 to 44% less than three rivals tuned on this kind of data, all significant. With rivals tuned on the test itself the lead is
+26 to 28%, not significant against DAL. It comes from the pairs where the best route changes; where one route is always best, a LinUCB with long memory does better. The gain
+is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here.
+
+→ [experiments/exp44_ripe_atlas/RESULTS.md](../experiments/exp44_ripe_atlas/RESULTS.md)
 
 ## What isn't tested yet
 

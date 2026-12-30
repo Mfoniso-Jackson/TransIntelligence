@@ -80,7 +80,7 @@ change, and not paying for vigilance where there is none.
 **What it cannot.** It is latency again, not another kind of decision. No traffic is really forwarded: a route through a third place is the sum of two pings. Pairs
 share anchors, so they are not independent; a test should use separate groups of anchors, and treat the group as the unit.
 
-**Rules for use.** The twelve screened anchors are development data; the other 553 have not been looked at. The drawn order is stored in `anchors.json`, because
+**Rules for use.** The twelve screened anchors are development data. Positions 12 to 171 were the test of [experiment 44](../experiments/exp44_ripe_atlas/RESULTS.md) and are used up; the other 393 have not been looked at. The drawn order is stored in `anchors.json`, because
 drawing again gives another one. The [terms](https://atlas.ripe.net/assets/legal/RIPEAtlasServiceTermsandConditionsV3.4.pdf) (version 3.4, article 4.5) allow research;
 **commercial use needs prior permission from the RIPE NCC**. The data are not copied here.
 

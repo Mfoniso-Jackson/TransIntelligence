@@ -1,6 +1,6 @@
 # Phase 10: transfer across domains
 
-**Status: milestone reached in simulation; on real data, one significant lead, small in size, from one provider.** The governors did not transfer
+**Status: milestone reached in simulation; on real data, a significant but small lead on network routes, repeated on independent networks.** The governors did not transfer
 (experiment 33). Their simpler successor, which expects gradual change,
 narrowly missed the milestone (experiment 34) and then reached it
 (experiment 35). It is the recommended model manager. Inside the full agent it
@@ -8,7 +8,16 @@ also works where actions have lasting effects (experiment 36). On real
 network latencies a simpler method did better (experiment 37); with a fix the
 manager held its own on new real routes (experiment 38), which a second set of
 routes did not repeat: discounted LinUCB is level there (experiment 42). With a
-second fix it was clearly better on a third set (experiment 43).
+second fix it was clearly better on a third set (experiment 43), and, unchanged, on
+networks outside AWS (experiment 44).
+
+## Experiment 44: the lead holds beyond AWS
+
+A repeat of experiment 43 away from AWS, with nothing retuned: 65 routes between independently hosted RIPE Atlas servers, fifty days each. The manager had
+32 to 42% less regret than three discounted LinUCBs and 28 to 44% less than three rivals tuned on this kind of data, all significant. With rivals tuned on the test itself the lead is
+26 to 28%, not significant against DAL. It comes from the pairs where the best route changes; where one route is always best, a LinUCB with long memory does better. The gain
+is 0.2 to 0.5 ms on 125. That the repair of experiment 43 is what helps is not shown here.
+[Full account](../experiments/exp44_ripe_atlas/RESULTS.md).
 
 ## Experiment 43: never locked out
 
