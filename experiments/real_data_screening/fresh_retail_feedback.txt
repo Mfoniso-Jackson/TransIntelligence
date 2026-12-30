@@ -1,0 +1,5 @@
+935 series; demand always known, last 7 days: 15.3% of mean demand
+sales taken for demand                 37.8 (+147%)
+a sold-out day counts 30% more         16.7 (+9%)
+a sold-out day counts 60% more         17.0 (+11%)
+one step up if sold out, else down     15.7 (+3%)
