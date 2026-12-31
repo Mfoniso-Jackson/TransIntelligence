@@ -717,7 +717,9 @@ baselines. Phase 9 still has none.)
   Bazzan, Engel, *Dealing with Non-Stationary Environments Using Context
   Detection*, ICML 2006 (RL-CD), keeps one partial model per context,
   switches by prediction quality and adds a model when none fits. The
-  governor's keep, recall and add behaviour is a variant of this idea.
+  governor's keep, recall and add behaviour is a variant of this idea. Both were
+  read in full in December 2026. Doya et al. blend a fixed number of models; RL-CD
+  assumes a few recurring contexts and does worse when they change quickly.
 - **Concept drift.** Gama, Žliobaitė, Bifet, Pechenizkiy, Bouchachia, *A
   Survey on Concept Drift Adaptation*, ACM Computing Surveys 46(4), 2014.
   Windowing, detect-and-reset and the abrupt/gradual distinction are
@@ -739,7 +741,7 @@ baselines. Phase 9 still has none.)
   allowance for outliers is the contaminated normal: Tukey, *A Survey of
   Sampling from Contaminated Distributions*, 1960.
 - **Value of information.** Howard, *Information Value Theory*, IEEE
-  Trans. Systems Science and Cybernetics 2(1), 1966.
+  Trans. Systems Science and Cybernetics 2(1), 1966, 22-26 (not read).
 - **Multiple comparisons.** Holm, *A Simple Sequentially Rejective
   Multiple Test Procedure*, Scandinavian Journal of Statistics 6(2), 1979.
 
@@ -773,7 +775,9 @@ made against it. The experimental findings are the contribution.**
 - **Filters at several rates of change.** Harrison, Stevens, *Bayesian
   Forecasting*, 1976; Raftery, Kárný, Ettler, *Online Prediction Under Model
   Uncertainty via Dynamic Model Averaging*, Technometrics 52(1), 2010.
-  `DriftingModelManager` picks one rate where they average over several.
+  They average over models under one fixed forgetting factor, and suggest a grid
+  of factors without trying it. `DriftingModelManager` is that grid, serving the
+  best rate instead of averaging. (Raftery et al. read in full, December 2026.)
 - **Kalman filters for changing bandits.** Xu et al., *Thompson Sampling in
   Dynamic Systems for Contextual Bandit Problems*, arXiv:1310.5008, 2013.
   Close to experiment 34's method, which differs in learning the rate and in
@@ -791,8 +795,8 @@ reference list of [paper/draft.md](paper/draft.md); ten were later read in full,
   versions beat optimism by a wide margin in simulation. Two randomised discounted rivals (after Kim, Tewari, [arXiv:1912.05695](https://arxiv.org/abs/1912.05695)) were run in experiment 46; with few actions and little context they were never shown to be better than optimism.
   Besson et al.'s GLR-klUCB (author's code) and DAL (our rebuild, corrected in experiment 45) were run in experiment 42. Urteaga and Wiggins also learn unknown
   dynamics, which is close to ours; not run.
-- **Retrying every option within a budget** (experiment 43) is forced exploration, as in Lai, Robbins, Advances in Applied Mathematics 6, 1985, 4-22 (record checked, paper not read).
-- **Nor is the retry rule.** It is a knowledge gradient (Ryzhov, Powell, Frazier, Operations Research 60(1), 2012, from search results). Seeking
+- **Retrying every option within a budget** (experiment 43) is forced exploration, as in Besson et al. (above). An earlier version credited Lai and Robbins, 1985; that paper could not be opened to check, so the credit was removed.
+- **Nor is the retry rule.** It is a knowledge gradient (Ryzhov, Powell, Frazier, Operations Research 60(1), 2012; main text read), who treat rewards that do not change. Seeking
   less of what soon goes out of date is the idea of predictive sampling (Liu, Van Roy, Xu, AISTATS 2023, [arXiv:2205.01970](https://arxiv.org/abs/2205.01970)).
 - **Agents that combine causal structure with adaptation** exist: Feng et al. (FANS-RL), NeurIPS 2022, [arXiv:2203.16582](https://arxiv.org/abs/2203.16582);
   Zhang et al. (COREP), [arXiv:2306.02747](https://arxiv.org/abs/2306.02747). See also Alegre et al., AAMAS 2021, [arXiv:2105.09452](https://arxiv.org/abs/2105.09452). None was run here.

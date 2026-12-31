@@ -34,7 +34,7 @@ Reviewer-style reading of draft 3. **Verdict: the numbers stand; the paper is no
 7. **Two hindsight figures** for LinUCB in simulated domains (-17% as a share of random play, -16% by mean regret): name the measure each time.
 8. **"When adapting pays"** is offered as our pattern, but others have shown it: [Žliobaitė et al. 2015](https://centaur.reading.ac.uk/38834/1/NEUCOM-D-13-01447R2.pdf), [Regol et al. 2025](https://arxiv.org/abs/2505.14903), [Dasari 2026](https://arxiv.org/abs/2608.19488), [Vaquet and Hinder 2026](https://arxiv.org/abs/2611.37631). Cite them.
 9. **Practical size.** Half a millisecond, 0.6 points of 100. Keep both in the abstract.
-10. **Seven references are cited unread** (marked †).
+10. **Seven references are cited unread** (marked †). *Since then: four read, one dropped, two left.*
 
 ## The experiments the brief names
 
