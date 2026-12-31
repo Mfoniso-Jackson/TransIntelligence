@@ -1,9 +1,9 @@
 # Publication strategy
 
-About `docs/paper/draft.md`, "A shrinking advantage", second draft.
+About `docs/paper/draft.md`, then titled "A shrinking advantage", second draft (retitled "Lost and partly regained" on 31 December 2026).
 
 > **Update, 30 December 2026.** Draft 3 includes experiment 48 as one short section, since it is a single clear loss and not a second paper. The checks from the audit and a proposed AI disclosure are in. Open:
-> the venue's answer on AI-assisted work, authors, title, an outside reader, an archived release.
+> the venue's answer on AI-assisted work, authors, an outside reader, an archived release.
 
 > **Milestone 12.** Pull request #23 is merged, and TMLR's pages have since been read: see [outside review and venues](../milestone12/external-review-protocol.md), which replaces the section on venues below.
 

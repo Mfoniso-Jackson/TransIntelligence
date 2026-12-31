@@ -11,7 +11,7 @@
 | A5 | Weight of the short route, and "43 followed three changes", next to the numbers | audit 5, 6 | minutes |
 | A6 | Disclosure as a first-page footnote | [TMLR](https://jmlr.org/tmlr/faq.html) | minutes |
 | A7 | Ledger, README and strategy corrections from the [state audit](repository-state-audit.md) | audit | minutes |
-| B1 | Title | author | - |
+| B1 | Title. **Chosen 31 December 2026:** "Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs" | author | - |
 | B2 | Authors who can defend every section | author | - |
 | B3 | Outside reader reruns one table | author | the reader's day |
 | B4 | Venue, after asking about AI-assisted work | author | - |
