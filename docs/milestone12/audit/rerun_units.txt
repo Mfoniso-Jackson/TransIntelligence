@@ -1,0 +1,38 @@
+
+links37: doubting against, 20 units
+  linucb                          -30.3%  committed [  -42.7,  -17.5]   ratio [ -38.4,  -19.6]
+  linucb_away                      48.6%  committed [   29.7,   69.0]   ratio [  30.0,   67.6]
+
+routes38: robust against, 18 units
+  linucb_away                     -37.6%  committed [  -84.8,    4.2]   ratio [ -68.4,    6.4]
+  linucb_long                     -34.4%  committed [  -87.6,    9.2]   ratio [ -66.7,   12.1]
+
+routes42: robust against, 18 units
+  dal as stated                   -24.9%  committed [  -46.6,   -5.3]   ratio [ -44.0,   -5.7]
+  linucb_away                     -13.7%  committed [  -56.6,   39.5]   ratio [ -48.2,   42.3]
+  linucb_long                       2.5%  committed [  -36.9,   58.8]   ratio [ -35.1,   59.7]
+  glr                             -74.5%  committed [ -118.8,  -38.0]   ratio [ -86.4,  -54.2]
+  glr, hindsight                  -13.1%  committed [  -42.9,   30.6]   ratio [ -42.0,   32.1]
+  dal, hindsight                   -6.3%  committed [  -39.1,   41.1]   ratio [ -40.7,   38.6]
+  linucb, hindsight                15.9%  committed [  -30.1,   81.2]   ratio [ -27.7,   88.9]
+
+routes43: floored against, 18 units
+  dal as stated                   -37.2%  committed [  -89.4,   -0.9]   ratio [ -55.1,   -2.4]
+  doubting                        -47.4%  committed [  -64.4,  -31.0]   ratio [ -53.1,  -39.5]
+  linucb 0.99                     -69.9%  committed [ -111.5,  -35.9]   ratio [ -76.9,  -57.0]
+  linucb 0.995                    -67.7%  committed [ -104.4,  -33.5]   ratio [ -75.1,  -54.2]
+  linucb 0.998                    -61.6%  committed [ -111.9,  -20.7]   ratio [ -72.3,  -37.7]
+  linucb, hindsight               -48.9%  committed [  -79.4,  -22.1]   ratio [ -58.5,  -32.1]
+  linucb, hindsight, wider grid   -39.5%  committed [  -70.8,  -11.2]   ratio [ -51.9,  -17.9]
+  dal, hindsight                  -33.5%  committed [  -49.4,  -19.4]   ratio [ -41.9,  -22.8]
+
+atlas44: floored against, 18 units
+  dal as stated                   -25.5%  committed [  -50.6,   -2.4]   ratio [ -54.1,   -5.0]
+  doubting                        -55.3%  committed [ -164.1,   11.7]   ratio [ -88.5,   14.7]
+  linucb 0.99                     -41.7%  committed [  -67.8,  -22.3]   ratio [ -67.6,  -20.3]
+  linucb 0.995                    -32.0%  committed [  -47.8,  -16.8]   ratio [ -59.8,  -14.8]
+  linucb 0.998                    -33.7%  committed [  -52.7,  -16.6]   ratio [ -62.4,  -17.9]
+  linucb tuned                    -28.0%  committed [  -46.7,  -10.8]   ratio [ -56.2,  -10.3]
+  window tuned                    -36.2%  committed [  -63.3,  -13.7]   ratio [ -63.1,  -17.0]
+  linucb, hindsight               -26.4%  committed [  -46.8,   -7.4]   ratio [ -56.2,  -10.0]
+  window, hindsight               -28.4%  committed [  -50.8,   -9.9]   ratio [ -59.3,  -12.1]
