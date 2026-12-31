@@ -4,6 +4,7 @@ Each row: what the paper says, the output file, and a pattern that must match on
 Run: python docs/milestone12/audit/check_paper.py
 """
 import re
+import sys
 from pathlib import Path
 
 E = Path(__file__).resolve().parents[3] / "experiments"
@@ -48,14 +49,15 @@ ROWS = [
 ]
 
 
-def main() -> None:
+def main() -> int:
     bad = 0
     for name, k, file, pattern in ROWS:
         lines = [x for x in (D[k] / file).read_text().splitlines() if re.search(pattern, x)]
         bad += not lines
         print("ok     " if lines else "MISSING", f"{name:<40} exp{k}/{file:<24}", lines[0].strip()[:95] if lines else "")
     print(len(ROWS), "numbers checked,", bad, "not found by the pattern")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
