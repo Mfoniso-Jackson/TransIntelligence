@@ -7,7 +7,7 @@ from pathlib import Path
 
 # where, rival, difference, low, high (percent of the rival's regret), significant after correction
 GROUPS = [
-    ("At home, in the first simulator", [
+    ("First simulator", [
         ("linear (33)", "discounted LinUCB", -42, -44, -40, True),
         ("nonlinear (33)", "discounted LinUCB", -81, -83, -79, True)]),
     ("Other simulated domains", [
@@ -60,8 +60,8 @@ def draw() -> str:
     for v in range(-100, HIGH + 1, 50):
         axis += [f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{top}" y2="{bottom}" stroke="{MUTED if v == 0 else GRID}" stroke-width="1"/>',
                  text(x(v), bottom + 18, f"{v:+d}%".replace("-", "\u2212") if v else "0", 12, MUTED, "middle")]
-    head = [text(24, 28, "The advantage did not travel in a straight line", 17, weight="600"),
-            text(24, 48, "Regret of our method relative to each rival, with 95% intervals. Experiment numbers in brackets.", 13, MUTED),
+    head = [text(24, 28, "Regret of our method relative to its rivals", 17, weight="600"),
+            text(24, 48, "Lines are 95% intervals. Experiment numbers in brackets.", 13, MUTED),
             text(x(0) - 10, 74, "\u2190 ours better", 12, MUTED, "end"), text(x(0) + 10, 74, "rival better \u2192", 12, MUTED)]
     ly = bottom + 44
     key = [f'<circle cx="30" cy="{ly}" r="5" fill="{MARK}"/>', text(42, ly + 4, "significant after correction", 12, MUTED),
