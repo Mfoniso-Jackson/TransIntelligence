@@ -1,6 +1,6 @@
-# A shrinking advantage: following one adaptive agent from its author's simulator to real decision logs
+# Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs
 
-**Draft 4, 30 December 2026. Not submitted, not reviewed by anyone outside the project.** Items marked **[TODO]** are open.
+**Draft 4, 31 December 2026. Not submitted, not reviewed by anyone outside the project.** Items marked **[TODO]** are open.
 Authors: *to be completed.*[^ai]
 
 [^ai]: **Use of AI [TODO: authors to correct until it is true].** An AI coding assistant wrote the code, ran the experiments, and drafted most of this text and many of the hypotheses, at the direction of the authors, who approved each stage. The authors take responsibility for the content.
@@ -291,7 +291,6 @@ Code, commits, seeds and outputs: the project repository, experiments 33 to 48 (
 
 ## Before submission [TODO]
 
-- **Title, for the author to choose.** "A shrinking advantage" leaves out that the lead came back on routes. A candidate: "Lost and partly regained: following one adaptive agent from its author's simulator to real decision logs".
 - Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run, with the newer DAL. Ask its authors for their code.
 - **Authors, and a reader outside the project**, who reruns at least one table. Table 2's simulated rows need no data.
 - **Disclosure.** Ask the venue first: some expect ideas, claims and results to come from people. The proposed text is the footnote on the first page.
