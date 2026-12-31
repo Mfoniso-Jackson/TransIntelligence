@@ -11,7 +11,7 @@ Methods for acting in a changing world are mostly evaluated in simulators writte
 methods through fifteen experiments outside the simulator it was built in: other simulated domains, real network and click
 logs, about 120,000 questions answered by language models, and the sales of 179 shops. From the first experiment outside our simulator on, hypotheses, settings and decision rules were committed before evaluation, except in one that corrects a rival.
 
-Regret is what a method loses by not always choosing the best option. In the first simulator our method had up to 81% less of it than a standard rival, discounted LinUCB. In the first three domains outside it, it had 28 to 113% *more*.
+Regret is what a method loses by not always choosing the best option. In the first simulator our method had up to 81% less of it than a standard rival, discounted LinUCB, which gradually forgets old results. In the first three domains outside it, it had 28 to 113% *more*.
 Redesigned, it had 20% less over ten generated kinds of change, but on real network links another setting of the same rival beat it by a third.
 After two repairs it had 62 to 70% less regret on fresh routes and, frozen, 32 to 42% less on independent networks: a fraction of a millisecond. In choosing language models it led learners built for change
 by about 0.6 points of 100, and a running average by no significant margin. In ordering fresh food, where every option could be judged daily, though after a sell-out only by a guess about the missed demand, a fading average beat it by 6%.
@@ -20,6 +20,10 @@ The mechanisms are known and we claim no new algorithm. Advantages in simulation
 those on real data. In one experiment the verdict depended on which setting of the rival we had named beforehand. Two rivals that we had built ourselves turned out to be weaker than they should have been.
 
 ## 1. Introduction
+
+A *bandit* problem is one of repeated choice: at each step a learner picks one of several options and sees the result of that option only.
+It must balance trying options it is unsure of (exploring) against using the one that looks best (exploiting). In a *contextual* bandit it also sees some information before
+each choice. We study the case where the options change over time, called *non-stationary*.
 
 An agent whose options change has to notice when what it knows is out of
 date, and checking costs something. There are many methods for this, most with
@@ -47,14 +51,14 @@ lists what each part is a version of.
 ## 2. Related work
 
 **Tracking change at an unknown rate.** Our method keeps, for each action, a bank of
-Kalman filters that differ in assumed drift, and serves the one that has predicted best. Banks of filters
+Kalman filters (running estimates that weigh each new outcome against what is already known) that differ in assumed drift, that is, in how fast the truth is taken to change. It serves the one that has predicted best. Banks of filters
 are due to Magill [1965]; dynamic model averaging [Raftery et al. 2010] averages over
-models under one fixed forgetting factor. Its authors also suggest, without trying it, running a small grid of forgetting factors as if they were models. That is our bank, except that we serve the best rate where they would average. For bandits, Xu et al. [2013] combine Thompson sampling with dynamic models and study decay rates;
+models under one fixed forgetting factor. Its authors also suggest, without trying it, running a small grid of forgetting factors as if they were models. That is our bank, except that we serve the best rate where they would average. For bandits, Xu et al. [2013] combine Thompson sampling (choosing by a random draw from what is believed) with dynamic models and study decay rates;
 Urteaga and Wiggins [2018] use sequential Monte Carlo for changing rewards and average over unknown dynamics (on their one real data set, news clicks, the version that expects change did no better than the one that does not); Gornet and Sinopoli [2024] learn a predictor for linear Gaussian rewards with
-unknown dynamics; Werge et al. [2026] give weighted Bayesian posteriors for linear contextual bandits, with the forgetting rate set from a known amount of change; in their simulations, randomised exploration had far less regret than optimism.
+unknown dynamics; Werge et al. [2026] give weighted Bayesian posteriors for linear contextual bandits, with the forgetting rate set from a known amount of change; in their simulations, exploring by random draws had far less regret than optimism, which favours options that are still uncertain.
 Our main rival, discounted LinUCB, is due to Russac et al. [2019]. They tune its forgetting from a known horizon and amount of change; later papers report a flaw in the proof and a weaker rate [Wei and Luo 2021; Werge et al. 2026].
 Not having to know the rate has been treated
-with guarantees by Cheung et al. [2019] (a sliding window whose length a second bandit chooses, at a rate short of optimal) and Wei and Luo [2021] (a black-box reduction with the optimal rate for bandits, and no experiments), and
+with guarantees (proved limits on regret) by Cheung et al. [2019] (a sliding window whose length a second bandit chooses, at a rate short of optimal) and Wei and Luo [2021] (a black-box reduction with the optimal rate for bandits, and no experiments), and
 by Gerogiannis et al. [2026a] (DAL: any stationary bandit plus a change detector). DAL's guarantee is for abrupt changes that lie far enough apart, and its authors report the best results on nine real data sets. A longer version [Gerogiannis et al. 2026b] adds conditions for drifting environments and a forced exploration steered by the bandit, which its authors find better. We learned of it late and have not run it. It may be stronger than what we compare with.
 Besson et al. [2022] combine a detector with forced exploration, tested on synthetic data.
 
@@ -62,7 +66,7 @@ Besson et al. [2022] combine a detector with forced exploration, tested on synth
 decisions it will inform, over a limited horizon. That is a knowledge-gradient rule [Ryzhov et al. 2012], itself an instance
 of the value of information [Howard 1966]. Ryzhov et al. treat rewards that stay fixed, with known noise; applying the rule to rewards that drift is our adaptation, without their convergence results. That information which soon loses its use should be sought less is the central idea of
 predictive sampling [Liu et al. 2023], which has a regret bound; ours has none. Their experiments take the dynamics as known and leave learning them to future work; ours estimates them.
-Retrying every option now and then whatever its value, as our repaired method does (section 4), is forced exploration, which Besson et al. [2022] also use.
+Retrying every option now and then whatever its value, as our repaired method does (section 4), is called forced exploration, which Besson et al. [2022] also use.
 
 **Agents in changing worlds.** Doya et al. [2002] keep a fixed number of models and blend their actions by how well each predicts; they cite control work from 1995 that switches to the best predictor. Da Silva et
 al. [2006] use only the best model and add one when none predicts well; they report that it does worse when changes come quickly. Alegre et al. [2021] add change detection designed to bound false alarms, and return to an earlier model when its context recurs. Nagabandi et al. [2019] add and recall neural models, trained beforehand to adapt fast, without being told when the task changes.
@@ -87,7 +91,7 @@ false alarms and needless updates do harm. What we observe in sections 4 and 6 a
 ## 3. Method and rules of evaluation
 
 **Drift.** For each action we keep nine filters, one for each assumed drift rate. Each estimates the effect
-of the state, or of several context numbers, on the outcome. Rates are scored by one-step predictive likelihood. An unchecked answer
+of the state, or of several context numbers, on the outcome. Rates are scored by how probable they had made each new outcome (one-step predictive likelihood). An unchecked answer
 is assumed to go stale at no less than a minimum rate; this widens its uncertainty and leaves the answer alone.
 
 **Probing.** An action other than the current best is retried if its expected value of information, over a
@@ -97,13 +101,13 @@ short batch of trials and the last few states seen, exceeds what the retry gives
 state, and plans by dynamic programming over the learned effects.
 
 **Rivals.** LinUCB fits a linear model to each option and chooses the one with the highest optimistic estimate. *Discounted* LinUCB gives old outcomes less weight, and *sliding-window* LinUCB drops them.
-Each has a setting for how fast it forgets, and results depend on it.
+Each has a setting for how fast it forgets, and results depend on it. A setting chosen *in hindsight* is the one that turned out best on the test data itself, which no user could have known.
 
 **Rules.** For each experiment, hypotheses, seeds, settings and the decision they lead to were committed to version
 control before evaluation. In the committed comparisons, seeds or data used for tuning were not used for testing, and each real data set was used as a
 test once. Checks made afterwards do not have that separation: a rival given its best setting on the test data (Tables 2 and 3, section 6), and the
-repaired rule of experiment 41, which met data already used. They are marked where they appear. Differences are paired by seed, block or stream, with bootstrap 95% intervals and permutation tests, corrected by Holm's
-method within an experiment. "Not worse" means that the interval excludes a loss of 10%, or 0.5 points in section 6.
+repaired rule of experiment 41, which met data already used. They are marked where they appear. Differences are paired by seed, block or stream, where a block is a stretch of time and a stream is a sequence of questions. We give bootstrap 95% confidence intervals (CI) and p-values from permutation tests, corrected within an experiment
+for the number of comparisons by Holm's method. "Not worse" means that the interval excludes a loss of 10%, or 0.5 points in section 6.
 In experiment 48 the margin is 5%.
 
 **Intervals.** The intervals we committed to divide a resampled *difference* by the rival's *observed* mean. With few units and a rival whose regret varies a lot, they can pass -100%, which no ratio of regrets can.
@@ -111,7 +115,14 @@ For the real networks, where this happens, we reran the players and give a secon
 intervals exclude zero in the same comparisons. One verdict would change: in experiment 38 "not worse" by the 10% margin held against one LinUCB with an upper limit of 9%, and the second interval ends at 12%. Verdicts and p-values in the text are the committed ones.
 Commits, failures and corrections are in the repository. They were not registered with a third party. Experiment 45, a correction, has its plan and results in one commit.
 
-**Changes to the method.** We changed the method after failures, so Table 1 follows a line of methods and says which version was used. Within an experiment nothing
+**Changes to the method.** We changed the method after failures, so Table 1 follows a line of methods and says which version was used:
+
+- *Predecessor:* watches each option for sudden changes and then relearns it.
+- *Drift tracker:* the bank of filters above, which replaced it. From experiment 35 on, unchecked answers also go stale.
+- *First repair* (experiment 38): one extreme outcome can teach only a limited amount, and a retry is valued over its next 60 choices instead of 20.
+- *Second repair* (experiment 43): options are also retried after a bad surprise and within a small budget, as described in section 4.
+
+Within an experiment nothing
 was changed after evaluation began, except for reruns after bugs, which are recorded.
 
 ## 4. Results outside the first simulator
@@ -124,7 +135,7 @@ was changed after evaluation began, except for reruns after bugs, which are reco
 | three other simulated domains (33) | predecessor | the same | **+28%, +58%, +113%** | |
 | generated domains, first redesign (34) | drift tracker | the same, retuned | -10% [-17, -1], not significant | |
 | generated domains, ten kinds, four of them new (35) | tracker, unchecked answers go stale | the same | -20% [-22, -18] | |
-| real network links in one region (37) | the same | LinUCB as named in H1 | -30% [-43, -18] | [-38, -20] |
+| real network links in one region (37) | the same | LinUCB, setting named in our hypothesis | -30% [-43, -18] | [-38, -20] |
 | real network links in one region (37) | the same | LinUCB, second setting | **+49%** [30, 69] | [30, 68] |
 | real routes between regions, revised (38) | first repair | LinUCB, two strongest | -38% [-85, 4], -34% [-88, 9], not significant | [-68, 6], [-67, 12] |
 | routes between four other regions (42) | first repair | the same two | -14% [-57, 40], **+2%** [-37, 59], not significant | [-48, 42], [-35, 60] |
@@ -136,13 +147,13 @@ was changed after evaluation began, except for reruns after bugs, which are reco
 
 *Figure 1. The results of Table 1, one row per rival. For the real networks the lines are the intervals of the ratio. The last row is cost, not regret.*
 
-*In the first simulator the nonlinear comparison favours our method, which is told the form of the response. The first three rows of the table test
+*In the first simulator the nonlinear comparison favours our method, which is told the form of the response. The first two rows of the table test
 a change-detecting predecessor, the others the drift tracker.*
 
 **New simulated domains** (exp. 33 and 34). The loss in the new domains had a plausible cause: the predecessor looked for sudden changes, and the new domains drift all the
 time. Told that nothing drifts, the redesigned method had almost three times the regret (exp. 34), which supports this.
 
-**Real network links** (exp. 37). Two settings of LinUCB, both chosen in simulation, differed by a factor of two on real links. Our hypothesis named the
+**Real network links** (exp. 37). The data are response times measured within Amazon Web Services (AWS); later experiments use routes between its regions. The task is to choose the fastest link or route. Two settings of LinUCB, both chosen in simulation, differed by a factor of two on real links. Our hypothesis named the
 weaker one and passed. The other was a planned secondary comparison and reversed the verdict. Our rule allowed us to claim a win, but we did not.
 In simulation our method had beaten that same setting by 29%.
 
@@ -150,7 +161,7 @@ The good methods on network links differ by under 1% of latency. Where every opt
 best beat all learners. On randomised video clicks, the other real data of experiment 37, our method had the lowest
 average loss but was significantly better than only one of six rivals.
 
-**Rivals we did not write** (exp. 42). GLR-klUCB [Besson et al. 2022] was run in its author's package, DAL [Gerogiannis et al. 2026a] in our rebuild,
+**Published rivals** (exp. 42). GLR-klUCB [Besson et al. 2022] and DAL [Gerogiannis et al. 2026a] both watch for a change and start again when they detect one. GLR-klUCB was run in its author's package, DAL in our rebuild,
 since we found no code. GLR-klUCB was tuned on our development data, separately for simulated domains and real routes. DAL has the settings its authors state, except where marked.
 
 **Table 2. Regret of our method relative to published rivals** [95% CI as committed]; for real routes also {95% CI of the ratio}.
@@ -189,14 +200,14 @@ LinUCB and the sliding window were still 26 and 28% behind (p = .04). Without on
 
 Because there are only eighteen units, we checked both leads over the three LinUCBs in other ways afterwards. They hold under a t-test (largest p = .023, not adjusted), Wilcoxon's test and bias-corrected intervals, and whichever unit is left out.
 
-**Rivals that explore at random** (exp. 46). All the linear rivals above explore by optimism, and in the simulations of Werge et al. [2026] randomised versions did much better. We ran two on top of our discounted LinUCB,
+**Rivals that explore at random** (exp. 46). All the LinUCB rivals above explore by optimism, and in the simulations of Werge et al. [2026] randomised versions did much better. We ran two on top of our discounted LinUCB,
 after Kim and Tewari [2020]: one draw for each action, and one shared by all. In simulated domains, on new seeds, ours had 21 to 24% less regret than either, and on the route data of experiments 43 and 44, used before, 44 to 75% less.
 With their best settings on the test data the leads over the better style were 18 to 41%, all significant. (Each rival is the mean of five runs with separate random draws. We had first given all worlds the same draws, which an automated review noticed; no conclusion changed.) Randomising was never shown to be better than optimism here. Our worlds have few actions and at most one number of context, theirs many, so this does not contradict them.
 
-**Where every option can be judged, partly by a guess** (exp. 48). How much of a fresh product should a shop order each day? We replayed the sales of 498 products in 179 shops that nobody here had looked at, on days without a sell-out by the shop itself, at prices for waste and shortage that we assumed.
+**Where every option can be judged, partly by a guess** (exp. 48). How much of a fresh product should a shop order each day? We replayed the sales of 498 products in 179 shops that nobody here had looked at, on days when the shop itself did not sell out, at prices for waste and shortage that we assumed.
 If a method's own order sold out, larger orders were judged by a guess about the missed demand. The guess was chosen on other shops, where demand was known, and was open to all learners. Nothing was then left to explore, and only forgetting was compared.
 
-As we had forecast, our method lost. It cost 6.1% [5.7, 6.5] more than a fading average with one fixed memory, and was cheaper in 1% of shops. Following demand paid: quick rules cost 33 to 44% less than the first month's order kept throughout. Learning how fast to follow it did not pay. Against the memory
+As we had forecast, our method lost. It cost 6.1% [5.7, 6.5] more than a fading average (recent days count most) with one fixed memory, and was cheaper in 1% of shops. Following demand paid: quick rules cost 33 to 44% less than the first month's order kept throughout. Learning how fast to follow it did not pay. Against the memory
 that LinUCB had on our routes, ours would have won by 12.5%.
 
 ## 5. The combined agent, in simulation
@@ -204,7 +215,7 @@ that LinUCB had on our routes, ours would have won by 12.5%.
 We simulated two worlds in which actions have prices and lasting effects: keeping stock and maintaining a machine. One of three watched sources also
 pushes the state, and hands over midway. The effects of actions change by drift, jumps or outages.
 
-**Table 3. Regret, percent of what random play loses** (40 seeds; mean of six cells).
+**Table 3. Regret, percent of what random play loses** (40 seeds; mean of six cases: two worlds, three kinds of change).
 
 | | regret | cost of removing it [95% CI] |
 |---|---|---|
@@ -222,8 +233,7 @@ real problems need them. In stock-keeping with drift or jumps the plain regressi
 
 ## 6. Choosing language models
 
-A question arrives, a model is chosen, and only that model's score and cost are seen. Worth is score minus price times cost, in points
-of 100. All learners read the same six numbers per question, derived from its words on separate data. Two kinds of change are simulated on
+A question arrives, a model is chosen, and only that model's score and cost are seen. Worth is the answer's score minus its cost, weighted by how much cost matters, in points of 100. All learners read the same six numbers per question, derived from its words on separate data. Two kinds of change are simulated on
 real answers: the best model declines for a while, or becomes five times dearer.
 
 **Table 4. Our method's lead, in points** [95% CI].
@@ -250,7 +260,7 @@ real answers: the best model declines for a while, or becomes five times dearer.
   been used once by then, so this corrects a rival and is not a fresh test.
 - In experiments 40 and 41 every learner stayed below the best single model in hindsight, over 2000 and 3000
   questions. In experiment 39, two learners passed it on average over all 36,497 questions.
-- ParetoBandit's learner was rebuilt from the paper, without its budget pacer and offline start. The author's own code for the learner scored the same on
+- ParetoBandit's learner was rebuilt from the paper, without the parts that keep spending within a budget and start it from past data. The author's own code for the learner scored the same on
   these streams (56.23 and 56.21). This is not a comparison with the whole system.
 
 ## 7. What we learned about evaluating
@@ -272,12 +282,12 @@ real answers: the best model declines for a while, or becomes five times dearer.
 - The simulated domains favour what we thought of. On real data, change was observed in the network links and in sales; for language models it was simulated, and
   call costs in experiment 41 were estimated.
 - Choices between experiments were adaptive. Corrections cover each experiment, not the whole sequence.
-- Not run: the published agents of section 2, bandit over bandit, the black-box reductions, predictive sampling. Randomised rivals were run on simulated domains and network routes (section 4), not on language models. DAL was run only in our rebuild, as stated and with an extension of ours. At
+- Not run: the published agents of section 2, Cheung et al.'s bandit over bandit, Wei and Luo's reduction, predictive sampling. Randomised rivals were run on simulated domains and network routes (section 4), not on language models. DAL was run only in our rebuild, as stated and with an extension of ours. At
   the exploration rate its authors state, forced tries are not repeated within our horizons. In experiment 37, Besson et al.'s method was our adaptation; in experiment 42 it was the author's code.
 - The routes of experiments 38, 42 and 43 come from one provider and the same dates. Experiment 44 repeats the last lead on other networks, but it is latency again.
 - Short records, but for the shops: 18 to 20 blocks or groups of network data, 10 blocks of clicks, 10 to 17 streams of questions.
 - Experiment 48 has one retailer, assumed prices and the quieter days only, and assumes that demand does not depend on the order. Chen et al.'s method, which we rebuilt, did badly there, but it starts from the largest order and has under 600 days, so this says little about the method itself.
-- No regret bound for our method.
+- We have no proved limit on our method's regret.
 
 ## 9. Conclusion
 
