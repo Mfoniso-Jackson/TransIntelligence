@@ -16,7 +16,7 @@
 | B3 | Outside reader reruns one table | author | the reader's day |
 | B4 | Venue, after asking about AI-assisted work | author | - |
 | B5 | Shorten to about 12 pages, LaTeX, anonymised if the venue is double blind | after B4 | an hour or two |
-| C1 | Read the seven † papers or drop them | - | needs library access |
+| C1 | Read the seven † papers or drop them. **31 December 2026:** four read (Doya, da Silva, Raftery, Ryzhov) and section 2 corrected; Lai and Robbins dropped; Howard and Magill unread, kept for priority | - | the last two need library access |
 
 **Not planned:** new experiments. Two exceptions, if a reviewer asks: experiment 47, already designed, and DAL from its authors' code.
 

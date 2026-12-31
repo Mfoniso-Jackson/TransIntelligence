@@ -49,7 +49,7 @@ lists what each part is a version of.
 **Tracking change at an unknown rate.** Our method keeps, for each action, a bank of
 Kalman filters that differ in assumed drift, and serves the one that has predicted best. Banks of filters
 are due to Magill [1965]; dynamic model averaging [Raftery et al. 2010] averages over
-models under forgetting. For bandits, Xu et al. [2013] combine Thompson sampling with dynamic models and study decay rates;
+models under one fixed forgetting factor. Its authors also suggest, without trying it, running a small grid of forgetting factors as if they were models. That is our bank, except that we serve the best rate where they would average. For bandits, Xu et al. [2013] combine Thompson sampling with dynamic models and study decay rates;
 Urteaga and Wiggins [2018] use sequential Monte Carlo for changing rewards and average over unknown dynamics (on their one real data set, news clicks, the version that expects change did no better than the one that does not); Gornet and Sinopoli [2024] learn a predictor for linear Gaussian rewards with
 unknown dynamics; Werge et al. [2026] give weighted Bayesian posteriors for linear contextual bandits, with the forgetting rate set from a known amount of change; in their simulations, randomised exploration had far less regret than optimism.
 Our main rival, discounted LinUCB, is due to Russac et al. [2019]. They tune its forgetting from a known horizon and amount of change; later papers report a flaw in the proof and a weaker rate [Wei and Luo 2021; Werge et al. 2026].
@@ -60,12 +60,12 @@ Besson et al. [2022] combine a detector with forced exploration, tested on synth
 
 **What to recheck.** We value a retry by the expected improvement of the
 decisions it will inform, over a limited horizon. That is a knowledge-gradient rule [Ryzhov et al. 2012], itself an instance
-of the value of information [Howard 1966]. That information which soon loses its use should be sought less is the central idea of
+of the value of information [Howard 1966]. Ryzhov et al. treat rewards that stay fixed, with known noise; applying the rule to rewards that drift is our adaptation, without their convergence results. That information which soon loses its use should be sought less is the central idea of
 predictive sampling [Liu et al. 2023], which has a regret bound; ours has none. Their experiments take the dynamics as known and leave learning them to future work; ours estimates them.
-Retrying every option now and then whatever its value, as our repaired method does (section 4), is forced exploration, as old as Lai and Robbins [1985].
+Retrying every option now and then whatever its value, as our repaired method does (section 4), is forced exploration, an old device that Besson et al. [2022] also use.
 
-**Agents in changing worlds.** Keeping several models and switching between them goes back to Doya et al. [2002] and da Silva et
-al. [2006]; Alegre et al. [2021] add change detection designed to bound false alarms, and return to an earlier model when its context recurs. Nagabandi et al. [2019] add and recall neural models, trained beforehand to adapt fast, without being told when the task changes.
+**Agents in changing worlds.** Doya et al. [2002] keep a fixed number of models and blend their actions by how well each predicts; they cite control work from 1995 that switches to the best predictor. Da Silva et
+al. [2006] use only the best model and add one when none predicts well; they report that it does worse when changes come quickly. Alegre et al. [2021] add change detection designed to bound false alarms, and return to an earlier model when its context recurs. Nagabandi et al. [2019] add and recall neural models, trained beforehand to adapt fast, without being told when the task changes.
 Feng et al. [2022] and Zhang et al. [2024] combine causal structure with adaptation, which is the nearest to our combined agent. Zhang et al. learn a graph implicitly inside a neural policy and do not check it against the true causes; our agent chooses among three named candidates, a far smaller problem. **We
 have not run any of these.**
 
@@ -295,7 +295,7 @@ Code, commits, seeds and outputs: the project repository, experiments 33 to 48 (
 - Predictive sampling, and a bandit over bandit, are the nearest relatives not yet run, with the newer DAL. Ask its authors for their code.
 - **Authors, and a reader outside the project**, who reruns at least one table. Table 2's simulated rows need no data.
 - **Disclosure.** Ask the venue first: some expect ideas, claims and results to come from people. The proposed text is the footnote on the first page.
-- Those marked † were checked against index records only. Read them, or cite them only for priority.
+- The two marked † (Howard 1966, Magill 1965) were not read: no copy we could open. Both are cited only for priority. Read them, or keep it so.
 
 ## References
 
@@ -308,25 +308,24 @@ Checked December 2026. No mark: main text read, appendices not. *: read in full 
 - Chen, Lyu, Yuan, Zhou. Learning When to Restart: Nonstationary Newsvendor from Uncensored to Censored Demand. 2025. [arXiv:2509.18709](https://arxiv.org/abs/2509.18709) (algorithms and case studies read, not the proofs)
 - *Cheung, Simchi-Levi, Zhu. Learning to Optimize under Non-Stationarity. AISTATS 2019. [arXiv:1810.03024](https://arxiv.org/abs/1810.03024)
 - Dasari. When to Retrain: An Empirical Study of Retraining Policies for Streaming ML Under Concept Drift, Budget, and Latency Constraints. 2026. [arXiv:2608.19488](https://arxiv.org/abs/2608.19488) (most read)
-- †da Silva, Basso, Bazzan, Engel. Dealing with Non-Stationary Environments Using Context Detection. ICML 2006, 217-224.
-- †Doya, Samejima, Katagiri, Kawato. Multiple Model-Based Reinforcement Learning. Neural Computation 14(6), 2002, 1347-1369.
+- *da Silva, Basso, Bazzan, Engel. Dealing with Non-Stationary Environments Using Context Detection. ICML 2006, 217-224.
+- *Doya, Samejima, Katagiri, Kawato. Multiple Model-Based Reinforcement Learning. Neural Computation 14(6), 2002, 1347-1369.
 - Feng, Huang, Zhang, Magliacane. Factored Adaptation for Non-Stationary Reinforcement Learning. NeurIPS 2022. [arXiv:2203.16582](https://arxiv.org/abs/2203.16582)
 - Gerogiannis, Huang, Bose, Veeravalli. DAL: A Practical Prior-Free Black-Box Framework for Piecewise Stationary Bandits. ICML 2026 (a). [arXiv:2501.19401](https://arxiv.org/abs/2501.19401)
 - Gerogiannis, Huang, Bose, Veeravalli. Detection Augmented Learning In Non-Stationary Bandit Environments. 2026 (b). [arXiv:2610.25782](https://arxiv.org/abs/2610.25782) (abstract and parts read)
 - Gornet, Sinopoli. Restless Bandit Problem with Rewards Generated by a Linear Gaussian Dynamical System. 2024. [arXiv:2405.09584](https://arxiv.org/abs/2405.09584)
 - Hong, Huang, Li. Contextual Decision Making: Predictive or Generative. 2026. [arXiv:2610.32584](https://arxiv.org/abs/2610.32584) (case study read)
-- †Howard. Information Value Theory. IEEE Trans. Systems Science and Cybernetics 2(1), 1966.
+- †Howard. Information Value Theory. IEEE Trans. Systems Science and Cybernetics 2(1), 1966, 22-26.
 - *Hu, Bieker, Li, Jiang et al. RouterBench. 2024. [arXiv:2403.12031](https://arxiv.org/abs/2403.12031)
 - ‡Kim, Tewari. Randomized Exploration for Non-Stationary Stochastic Linear Bandits. UAI 2020. [arXiv:1912.05695](https://arxiv.org/abs/1912.05695)
-- †Lai, Robbins. Asymptotically Efficient Adaptive Allocation Rules. Advances in Applied Mathematics 6, 1985, 4-22.
 - Li, Zhang, Guo, Wang et al. LLMRouterBench. 2026. [arXiv:2601.07206](https://arxiv.org/abs/2601.07206)
 - Liu, Van Roy, Xu. Nonstationary Bandit Learning via Predictive Sampling. AISTATS 2023. [arXiv:2205.01970](https://arxiv.org/abs/2205.01970) (the extended version of June 2026 was read)
 - †Magill. Optimal Adaptive Estimation of Sampled Stochastic Processes. IEEE Trans. Automatic Control 10(4), 1965, 434-439.
 - *Nagabandi, Finn, Levine. Deep Online Learning via Meta-Learning: Continual Adaptation for Model-Based RL. ICLR 2019. [arXiv:1812.07671](https://arxiv.org/abs/1812.07671)
-- †Raftery, Kárný, Ettler. Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill. Technometrics 52(1), 2010, 52-66.
+- *Raftery, Kárný, Ettler. Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill. Technometrics 52(1), 2010, 52-66.
 - *Russac, Vernade, Cappé. Weighted Linear Bandits for Non-Stationary Environments. NeurIPS 2019. [arXiv:1909.09146](https://arxiv.org/abs/1909.09146) (discounted LinUCB)
 - Regol, Schwinn, Sprague, Coates, Markovich. When to Retrain a Machine Learning Model. ICML 2025. [arXiv:2505.14903](https://arxiv.org/abs/2505.14903) (method and conclusions read)
-- †Ryzhov, Powell, Frazier. The Knowledge Gradient Algorithm for a General Class of Online Learning Problems. Operations Research 60(1), 2012, 180-195.
+- Ryzhov, Powell, Frazier. The Knowledge Gradient Algorithm for a General Class of Online Learning Problems. Operations Research 60(1), 2012, 180-195.
 - *Somerstep, Polo, de Oliveira, Mangal et al. CARROT: A Cost Aware Rate Optimal Router (SPROUT data). 2025. [arXiv:2502.03261](https://arxiv.org/abs/2502.03261)
 - Taberner-Miller. ParetoBandit. 2026. [arXiv:2604.00136](https://arxiv.org/abs/2604.00136) (method and set-up read)
 - Urteaga, Wiggins. Sequential Monte Carlo Bandits. 2018. [arXiv:1808.02933](https://arxiv.org/abs/1808.02933)
