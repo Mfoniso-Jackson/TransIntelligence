@@ -2,6 +2,8 @@
 
 **A hypothesis. No customer, no price and no saving has been confirmed.**
 
+> **Added 1 January 2027.** Suppliers offer free trials that answer much the same question, so this looks weaker than when it was written. See [desk research](desk-research-bakeries.md). The text below is unchanged.
+
 > For bakeries with several branches that order by habit or spreadsheet, an audit of their own records shows what waste and empty shelves cost, what the simplest better rule would have saved, and whether forecasting software is worth buying.
 
 ## What the customer gets

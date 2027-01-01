@@ -1,6 +1,6 @@
 # 13. Ten conversations
 
-**None has taken place.** These are the user's to hold; the assistant contacts nobody. Answers go into the table at the end as they were said.
+**None has taken place.** These are the user's to hold; the assistant contacts nobody. Answers go into the table at the end as they were said. What bakeries have said in public, and four questions to ask first, is in [desk research](desk-research-bakeries.md).
 
 ## Whom to ask
 
