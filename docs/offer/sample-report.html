@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Sample report: does the forecasting tool beat a simple average?</title>
+<style>
+@page { size: A4; margin: 17mm 20mm 15mm }
+body { font: 10.6pt/1.46 Helvetica, Arial, sans-serif; color: #191919; margin: 0 auto; max-width: 170mm }
+h1 { font-size: 20pt; line-height: 1.2; margin: 2mm 0 3mm } h2 { font-size: 12.5pt; margin: 6mm 0 1.5mm } p, ul { margin: 0 0 2.5mm } ul { padding-left: 5mm } li { margin-bottom: 1mm }
+.top, .small { color: #666; font-size: 9pt } .answer { border-left: 4px solid #191919; padding: 1mm 0 1mm 5mm; margin: 4mm 0; font-size: 12pt }
+svg { width: 100%; font: 12px Helvetica, Arial, sans-serif; fill: #191919; margin-top: 2mm } .v { font-weight: bold }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 5px 0 12px } .page2 { break-before: page }
+table { border-collapse: collapse; width: 100%; font-size: 9.8pt; margin: 2mm 0 3mm } th, td { text-align: left; padding: 1.4mm 2mm 1.4mm 0; border-bottom: 1px solid #ddd; vertical-align: top }
+</style>
+<p class="top">SAMPLE REPORT · public data, no client involved · January 2027 · [your name and contact]</p>
+<h1>Does the forecasting tool beat a simple average?</h1>
+<p>Imagine a shop that orders fresh goods every day and wants to know how much will sell next week. Would a well-known free forecasting tool, Prophet, do better than an average that fits in a spreadsheet?</p>
+<div class="answer"><b>Not in this test.</b> As installed, the tool was clearly worse. Set up with care, it did about as well as the simple average. Keep the average, unless the tool saves work or does something else you need.</div>
+<h2>What we found</h2>
+<p>Units forecast wrongly, for every 100 sold. Lower is better. Average of 161 real shops.</p>
+<p class="small key"><i style="background:#257de0;margin-left:0"></i>fits in a spreadsheet<i style="background:#f47230"></i>forecasting tool</p>
+<svg viewBox="0 0 640 188" role="img" aria-label="Forecast error of six methods"><text x="180" y="22" text-anchor="end">Simple average, last 7 days</text><path d="M190 8h295.0q4 0 4 4v12q0 4 -4 4h-295.0z" fill="#257de0"/><text x="497.0" y="22" class="v">30.7%</text><text x="180" y="52" text-anchor="end">Prophet, set up with care</text><path d="M190 38h299.6q4 0 4 4v12q0 4 -4 4h-299.6z" fill="#f47230"/><text x="501.6" y="52" class="v">31.1%</text><text x="180" y="82" text-anchor="end">AutoETS, as installed</text><path d="M190 68h306.1q4 0 4 4v12q0 4 -4 4h-306.1z" fill="#f47230"/><text x="508.1" y="82" class="v">31.8%</text><text x="180" y="112" text-anchor="end">Simple average, last 28 days</text><path d="M190 98h313.5q4 0 4 4v12q0 4 -4 4h-313.5z" fill="#257de0"/><text x="515.5" y="112" class="v">32.6%</text><text x="180" y="142" text-anchor="end">Same day last week</text><path d="M190 128h361.0q4 0 4 4v12q0 4 -4 4h-361.0z" fill="#257de0"/><text x="563.0" y="142" class="v">37.4%</text><text x="180" y="172" text-anchor="end">Prophet, as installed</text><path d="M190 158h373.7q4 0 4 4v12q0 4 -4 4h-373.7z" fill="#f47230"/><text x="575.7" y="172" class="v">38.7%</text><path d="M190 0V184" stroke="#999"/></svg>
+<ul>
+<li><b>The tool as installed missed by 39 units in every 100; the simple average by 31.</b> That is 26% more error. The average won in 84% of shops.</li>
+<li><b>Careful set-up closed the gap.</b> The remaining difference, 1.5%, is too small to call: the true figure could be anywhere from 1% better to 4% worse.</li>
+<li><b>Which simple rule you compare with matters.</b> Against "the same day last week", a common yardstick, the carefully set-up tool looks 17% better. Against the better average, that advantage is gone.</li>
+<li><b>Shops differ.</b> The well set-up tool was at least 5% better in 35% of shops and at least 5% worse in 46%. Part of that is luck, so choosing shop by shop would need its own test.</li>
+</ul>
+<h2>What we would do</h2>
+<ul>
+<li>Use the 7-day average, adjusted for the day of the week.</li>
+<li>Do not use the tool with its standard settings on goods like these.</li>
+<li>If a supplier offers something better, ask for the same test: your own records, a fair simple rule, and weeks that the tool has not seen.</li>
+</ul>
+<div class="page2"></div>
+<h2>How we tested</h2>
+<table>
+<tr><th style="width:27%">Data</th><td>Daily sales of one fresh product in each of 161 shops of a Chinese grocery retailer, over about two years. Published by Dingdong for anyone to use.</td></tr>
+<tr><th>The test</th><td>We went back to 13 dates spread over the last year. Each time, every method saw only the sales up to that day and forecast the next seven. Then we compared with what sold: 8,533 days in all.</td></tr>
+<tr><th>Simple average</th><td>Average sales of the last seven days, adjusted for how this shop usually sells on that weekday. It was the best of eight simple rules we tried.</td></tr>
+<tr><th>The tool</th><td>Prophet 1.6.0, once with its standard settings and once with the best of eight other set-ups we tried. The tuned version also knew discounts and holidays, including those of the week ahead. We also ran a second free tool, AutoETS.</td></tr>
+<tr><th>Fair play</th><td>All settings were picked on 154 other shops. We wrote down the yardstick and the rule for the verdict before scoring these 161, and changed nothing afterwards.</td></tr>
+<tr><th>The rule</th><td>We recommend a tool only if it cuts the error by at least 5% and luck is an unlikely explanation.</td></tr>
+</table>
+<h2>What this does not show</h2>
+<ul>
+<li><b>It is not a verdict on Prophet in general.</b> It is meant for sales with strong, regular seasons. Fresh goods change from week to week, which suits a short average. Other products may give another answer.</li>
+<li><b>Days when the product sold out are left out,</b> because nobody knows how much would have sold. Those tend to be busy days.</li>
+<li><b>It says nothing about money.</b> That depends on what waste and empty shelves cost you. With your figures, we would include it.</li>
+<li><b>One retailer, one product per shop.</b> We had used sales from these shops before, for a different test. No forecasting tool had been run on them.</li>
+</ul>
+<h2>What you would get for your own shop</h2>
+<ul>
+<li>A report like this one, on your records and your tool, with a plain answer: keep it, change it or drop it.</li>
+<li>The calculation itself, so that someone else can check it.</li>
+<li>The same answer whoever it suits. We sell no software and take nothing from those who do.</li>
+</ul>
+<p>We would need an export of daily sales for a year or more, the days you ran out, and the tool's past forecasts if you have them. No customer details.</p>
+<p class="small" style="margin-top:6mm">An AI assistant wrote the code and drafted this text. [Your name] checked it and answers for it. Client records go into an AI tool only with the client's written permission. Code and full results: github.com/Mfoniso-Jackson/TransIntelligence, folder experiments/forecast_check. Data: FreshRetailNet-LT, Dingdong-Inc, licence CC BY 4.0; we selected shops and products and calculated the errors.</p>
+</html>

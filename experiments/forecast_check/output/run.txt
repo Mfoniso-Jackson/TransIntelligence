@@ -1,0 +1,18 @@
+161 test shops, 8533 shop-days
+
+method                                                         units wrong, %  sum of errors, %  cost, %
+average of 7 days, weekday                                              30.67              4.77    14.38
+the same, no yearly pattern                                             31.14              1.74    15.22
+Prophet as installed                                                    38.74              2.85    18.80
+AutoETS                                                                 31.81              2.43    15.42
+average of 28 days                                                      32.56              3.56    15.57
+same day last week                                                      37.44              2.79    18.16
+
+against 'average of 7 days, weekday': error larger by, 95% interval, share of shops where it is smaller
+the same, no yearly pattern                                      +1.5%  [-1.1, +4.3]      45%
+Prophet as installed                                            +26.3%  [+21.6, +31.3]      16%
+AutoETS                                                          +3.7%  [+1.8, +5.7]      37%
+average of 28 days                                               +6.2%  [+3.8, +8.6]      32%
+same day last week                                              +22.1%  [+19.7, +24.5]       3%
+
+VERDICT: no clear difference: keep the cheaper one
