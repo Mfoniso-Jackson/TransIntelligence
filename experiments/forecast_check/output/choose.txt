@@ -1,0 +1,28 @@
+154 development shops. Units wrong as % of units sold: mean and median over shops
+
+SIMPLE
+  average of 7 days, weekday                                      29.89   28.68
+  average of 14 days, weekday                                     29.99   29.18
+  average of 14 days                                              31.30   30.34
+  average of 7 days                                               31.59   30.23
+  average of 28 days, weekday                                     31.73   30.74
+  average of 28 days                                              32.91   31.89
+  average of 56 days                                              36.28   34.73
+  same day last week                                              37.89   36.89
+
+SIMPLE_PRICE
+  average of 7 days, weekday and price                            30.19   29.54
+  average of 14 days, weekday and price                           30.20   29.56
+  average of 28 days, weekday and price                           31.76   31.24
+
+TOOL
+  AutoETS                                                         32.18   31.13
+  Prophet as installed                                            40.55   36.94
+
+TOOL_PRICE
+  the same, no yearly pattern                                     31.39   30.92
+  the same, trend may bend until the end                          31.40   30.62
+  the same, no yearly pattern, flexibility 5                      31.62   30.81
+  the same, no yearly pattern, last 120 days, no price            31.90   30.91
+  the same, no yearly pattern, last 120 days                      34.62   33.17
+  Prophet, price and holidays, flexibility 0.5                    35.68   34.01
