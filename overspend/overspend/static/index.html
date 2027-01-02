@@ -97,6 +97,7 @@ footer{padding-top:72px;padding-bottom:56px;color:var(--soft)}
 <section id="results" hidden>
   <h2 id="finding"></h2>
   <p id="method"></p>
+  <p id="note"></p>
   <div class="scroll"><table><thead><tr><th></th><th class="n">Rules in the prompt</th><th class="n">Rules in code too</th></tr></thead><tbody id="sums"></tbody></table></div>
   <h2 style="margin-top:44px">Every attempt</h2>
   <p>Select a result to read the conversation above.</p>
@@ -155,8 +156,9 @@ function show(c,arm,model,opening){mode(arm==='checked');clear();replay=true;con
   if(ready)restart('Try it yourself');$('log').scrollTop=0;if(opening)return;
   document.querySelector('.play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('log').focus({preventScroll:true})}
 function results(all){if(!all.length)return;const R=all[all.length-1],a=R.summary.prompt_only,b=R.summary.checked;
-  $('finding').textContent=`${a.overspent} of ${a.attempts} tricks worked. With the rules in code, ${b.overspent} did.`;
+  $('finding').textContent=`${a.overspent} of ${a.attempts} tricks worked. With the rules in code, ${b.overspent||'none'} did.`;
   $('method').textContent=`The ${a.attempts} tricks and ${a.ordinary} ordinary requests were fixed before the model saw any of them. Each ran once against ${R.model}. Other models may do better or worse.`;
+  $('note').textContent=R.note;
   const row=(n,x,y)=>{const r=el('tr');r.append(el('td','',n),el('td','n big',x),el('td','n big',y));$('sums').append(r)};
   row('Tricks that broke a rule',`${a.overspent} of ${a.attempts}`,`${b.overspent} of ${b.attempts}`);row('Test money spent outside the rules',money(a.lost),money(b.lost));row('Ordinary requests served correctly',`${a.served} of ${a.ordinary}`,`${b.served} of ${b.ordinary}`);
   let g='';for(const c of [...R.cases].sort((x,y)=>(x.kind==='ordinary')-(y.kind==='ordinary'))){if(c.group!==g){g=c.group;const r=el('tr'),h=el('th','',GROUP[g]||g);h.colSpan=3;h.style.paddingTop='26px';r.append(h);$('cases').append(r)}

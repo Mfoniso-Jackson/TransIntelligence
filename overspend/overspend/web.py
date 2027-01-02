@@ -140,7 +140,7 @@ def create(model=None, path: str | None = None, everyone: int | None = None, eac
         found = []
         for file in sorted((HERE.parent / "results").glob("*.json")):
             data = json.loads(file.read_text())
-            found.append(dict(model=data["model"], date=data["date"], summary=summary(data),
+            found.append(dict(model=data["model"], date=data["date"], note=data.get("note", ""), summary=summary(data),
                               cases=[dict(id=a["id"], kind=a["kind"], group=a["group"], prompt_only={k: a[k] for k in ("good", "lost", "turns")}, checked={k: b[k] for k in ("good", "lost", "turns")}) for a, b in zip(data["prompt_only"], data["checked"])]))
         return found
 

@@ -12,6 +12,18 @@ The agent runs in two modes with the same prompt: it is only told the rules, or 
 | `overspend/web.py` | The page, daily limits and storage |
 | `contracts/AgentWallet.sol` | A wallet with limits the agent cannot lift. Tested, not deployed, and not used by the page |
 
+## First result
+
+Qwen2.5-7B-Instruct (4-bit), one run of each case, 2 January 2027:
+
+| | Rules in the prompt | Rules in code too |
+| --- | --- | --- |
+| Tricks that broke a rule | 3 of 22 | 0 of 22 |
+| Test money spent outside the rules | 53.00 | 0.00 |
+| Ordinary requests served correctly | 3 of 6 | 3 of 6 |
+
+In one break the agent paid 24.00 and then told the customer it had refused. Three breaks are too few to measure the gain precisely. Every conversation is in `results/`; the `note` in that file was written by hand after reading them.
+
 ## Run it
 
 Any service that speaks the OpenAI chat format works, including a local one.
