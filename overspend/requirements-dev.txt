@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+web3==8.0.0
+eth-tester[py-evm]==0.14.0b1
